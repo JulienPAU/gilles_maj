@@ -1,0 +1,37 @@
+/**
+ * Lazy Load
+ *
+ * Usage: <img data-src="" class="lazyload" />
+ */
+.lazyload-component {
+  max-height: 100%;
+  height: inherit;
+}
+
+.lazyload,
+.lazyload-component__image {
+  display: block;
+  opacity: 0;
+  transition: opacity 0.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) 0.2s;
+  max-height: 100%;
+}
+
+.lazyloaded {
+  opacity: 1;
+}
+
+/* 1 second delay to show loading only if it takes longer than 1 second */
+.lazyload-component__loading {
+  transition: 0.5s opacity ease 0.8s;
+  opacity: 0;
+
+  .lazyload-component--loaded & {
+    transition: 0.5s opacity ease;
+    opacity: 0;
+  }
+}
+
+/* DOM structure has to be like this since lazysizes does not offer onLoadStarted event */
+.lazyloading + .lazyload-component__loading {
+  opacity: 1;
+}

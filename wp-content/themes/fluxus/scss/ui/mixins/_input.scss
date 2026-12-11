@@ -1,0 +1,16 @@
+@mixin input {
+  color: #999;
+  border: 1px solid #d7d7d7;
+  border-top-color: #c5c5c5;
+  border-radius: 1px;
+  font-size: $input-font-size;
+  line-height: $input-line-height + 1;
+  box-sizing: border-box;
+  padding: 9px ($button-padding-x / 1.5);
+
+  &:hover,
+  &:focus {
+    color: $color-dark;
+    border-color: #c5c5c5;
+  }
+}

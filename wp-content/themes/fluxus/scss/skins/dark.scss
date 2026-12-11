@@ -1,0 +1,34 @@
+@import '../variables';
+
+$color-background: #000;
+$color-border: #555;
+$color-border-dark: #111;
+$color-navigation-link: #888;
+$color-navigation-active: #333;
+$color-content: $color-white;
+$color-content-secondary: #999;
+
+@import 'base';
+
+.logo-container {
+  align-items: flex-start;
+}
+
+.site-navigation {
+  .sub-menu {
+    border-top: 0 none;
+
+    .sub-menu {
+      background-color: rgba(0, 0, 0, 0.9);
+    }
+  }
+}
+
+.site-footer {
+  color: $color-content-secondary;
+
+  a,
+  a:hover {
+    color: $color-content-secondary;
+  }
+}

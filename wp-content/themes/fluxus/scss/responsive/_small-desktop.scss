@@ -1,0 +1,96 @@
+/**
+ * Small screen
+ */
+@media #{$media-lg} {
+  /**
+   * Smaller space for logo and sidebar.
+   */
+  .logo-container {
+    width: $sidebar-width-sm;
+  }
+
+  .sidebar {
+    max-width: $sidebar-width-sm;
+    min-width: $sidebar-width-sm;
+  }
+
+  .nav-tip {
+    display: none !important;
+  }
+
+  /**
+   * Compact main navigation.
+   */
+  .site-navigation {
+    a {
+      font-size: 12px;
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    .has-children {
+      & > a {
+        padding-right: 15px;
+      }
+
+      a:after {
+        font-size: 12px;
+        line-height: 15px;
+      }
+    }
+
+    li {
+      margin-right: 10px;
+    }
+
+    .sub-menu {
+      left: -3px;
+    }
+
+    .sub-menu-right {
+      left: auto;
+    }
+  }
+
+  /**
+   * Content.
+   */
+  .widget {
+    font-size: 12px;
+
+    a {
+      padding-bottom: 1px;
+    }
+  }
+
+  /* Disable pushed aside content. */
+  .aside-content {
+    font-size: 18px;
+    line-height: 28px;
+    margin: 0;
+    padding: 0 0 10px 20px;
+  }
+
+  .aside-content .position-absolute {
+    position: static;
+  }
+
+  .fluid-width-container {
+    max-width: none;
+  }
+
+  .single .post_format-post-format-quote .featured-media {
+    width: 100%;
+  }
+
+  .wp-caption-text {
+    width: 100%;
+    position: static;
+    margin: 0;
+    border: 0 none;
+  }
+
+  .horizontal-page .scroll-container .overview {
+    width: 175px;
+  }
+}

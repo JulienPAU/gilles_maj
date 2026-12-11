@@ -1,0 +1,32 @@
+/**
+ * Image with caption.
+ */
+.wp-caption,
+.wp-block-image figcaption,
+.wp-block-video figcaption,
+.wp-block-audio figcaption {
+  margin-bottom: 0;
+  @include caption();
+}
+
+.wp-caption {
+  max-width: 100%;
+  position: relative;
+  margin-top: 5px;
+
+  &.alignright .wp-caption-text {
+    text-align: right;
+  }
+
+  &.aligncenter .wp-caption-text {
+    text-align: center;
+  }
+
+  &.alignleft .wp-caption-text {
+    text-align: left;
+  }
+
+  img {
+    display: block;
+  }
+}

@@ -1,0 +1,16 @@
+@mixin cite {
+  font-family: $font-family-sans;
+  font-size: 13px;
+  font-style: normal;
+  color: $color-content-secondary;
+  letter-spacing: 0.04em;
+
+  a {
+    color: $color-content-secondary-link;
+    border-color: currentColor;
+
+    &:hover {
+      color: $color-content-secondary-link-hover;
+    }
+  }
+}

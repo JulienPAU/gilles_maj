@@ -1,0 +1,1909 @@
+# Copyright (C) 2018-2026 Catch Plugins
+# This file is distributed under the GNU General Public License v2 or later.
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Essential Content Types\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/tags/_s\n"
+"POT-Creation-Date: 2026-06-16 14:17+0545\n"
+"PO-Revision-Date: 2016-12-12 09:23-0500\n"
+"Last-Translator: Sakin Shrestha <info@catchplugins.com>\n"
+"Language-Team: Catch Plugins <info@catchplugins.com>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Poedit 3.9\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;esc_attr_e;esc_attr__;_nx;_x;esc_html_e;esc_html__;_ex:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_n_noop:1,2;__ngettext_noop:1,2;_c,_nc:4c,1,2\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: ..\n"
+
+#: ../admin/class-essential-content-types-admin.php:173
+#: ../admin/partials/dashboard-display.php:22
+msgid "Settings"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:178
+msgid "Upgrade To Premium"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:178
+msgid "opens in new tab"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:190
+#: ../admin/class-essential-content-types-admin.php:191
+#: ../admin/partials/essential-content-types-admin-display.php:21
+msgid "Essential Content Types"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:206
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:217
+#: ../includes/ctp-tabs-removal.php:66
+msgid "Invalid Nonce"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:221
+#: ../includes/ctp-tabs-removal.php:70
+msgid "Permission denied!"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:230
+#: ../includes/ctp-tabs-removal.php:79
+msgid "Invalid option."
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:243
+#: ../includes/ctp-tabs-removal.php:89
+msgid "Connection Error. Please try again."
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:253
+msgid "Support Forum"
+msgstr ""
+
+#: ../admin/class-essential-content-types-admin.php:254
+msgid "Rate"
+msgstr ""
+
+#: ../admin/class-featured-content.php:111
+msgid "Featured Content Items"
+msgstr ""
+
+#: ../admin/class-featured-content.php:113
+msgid "Featured Contents"
+msgstr ""
+
+#: ../admin/class-featured-content.php:114
+#: ../admin/class-featured-content.php:115
+#: ../admin/class-featured-content.php:343
+#: ../admin/partials/dashboard-display.php:113
+#: ../admin/partials/essential-content-types-admin-display.php:118
+#: ../admin/partials/essential-content-types-admin-display.php:335
+#: ../essential-content-types.php:246
+msgid "Featured Content"
+msgstr ""
+
+#: ../admin/class-featured-content.php:116
+msgid "All Contents"
+msgstr ""
+
+#: ../admin/class-featured-content.php:117 ../admin/class-portfolio.php:263
+#: ../admin/class-service.php:117 ../admin/class-testimonial.php:295
+msgid "Add New"
+msgstr ""
+
+#: ../admin/class-featured-content.php:118
+msgid "Add New Content"
+msgstr ""
+
+#: ../admin/class-featured-content.php:119
+msgid "Edit Content"
+msgstr ""
+
+#: ../admin/class-featured-content.php:120
+msgid "New Content"
+msgstr ""
+
+#: ../admin/class-featured-content.php:121
+msgid "View Content"
+msgstr ""
+
+#: ../admin/class-featured-content.php:122
+msgid "Search Contents"
+msgstr ""
+
+#: ../admin/class-featured-content.php:123
+msgid "No Contents found"
+msgstr ""
+
+#: ../admin/class-featured-content.php:124
+msgid "No Contents found in Trash"
+msgstr ""
+
+#: ../admin/class-featured-content.php:125 ../admin/class-service.php:125
+msgid "Filter contents list"
+msgstr ""
+
+#: ../admin/class-featured-content.php:126
+msgid "Content list navigation"
+msgstr ""
+
+#: ../admin/class-featured-content.php:127
+msgid "Contents list"
+msgstr ""
+
+#: ../admin/class-featured-content.php:171
+#: ../admin/class-featured-content.php:173
+msgid "Content Types"
+msgstr ""
+
+#: ../admin/class-featured-content.php:172
+msgid "Content Type"
+msgstr ""
+
+#: ../admin/class-featured-content.php:174
+msgid "All Content Types"
+msgstr ""
+
+#: ../admin/class-featured-content.php:175
+msgid "Edit Content Type"
+msgstr ""
+
+#: ../admin/class-featured-content.php:176
+msgid "View Content Type"
+msgstr ""
+
+#: ../admin/class-featured-content.php:177
+msgid "Update Content Type"
+msgstr ""
+
+#: ../admin/class-featured-content.php:178
+msgid "Add New Content Type"
+msgstr ""
+
+#: ../admin/class-featured-content.php:179
+msgid "New Content Type Name"
+msgstr ""
+
+#: ../admin/class-featured-content.php:180
+msgid "Parent Content Type"
+msgstr ""
+
+#: ../admin/class-featured-content.php:181
+msgid "Parent Content Type:"
+msgstr ""
+
+#: ../admin/class-featured-content.php:182
+msgid "Search Content Types"
+msgstr ""
+
+#: ../admin/class-featured-content.php:183
+msgid "Content type list navigation"
+msgstr ""
+
+#: ../admin/class-featured-content.php:184
+msgid "Content type list"
+msgstr ""
+
+#: ../admin/class-featured-content.php:202
+#: ../admin/class-featured-content.php:204
+msgid "Content Tags"
+msgstr ""
+
+#: ../admin/class-featured-content.php:203
+msgid "Content Tag"
+msgstr ""
+
+#: ../admin/class-featured-content.php:205
+msgid "All Content Tags"
+msgstr ""
+
+#: ../admin/class-featured-content.php:206
+msgid "Edit Content Tag"
+msgstr ""
+
+#: ../admin/class-featured-content.php:207
+msgid "View Content Tag"
+msgstr ""
+
+#: ../admin/class-featured-content.php:208
+msgid "Update Content Tag"
+msgstr ""
+
+#: ../admin/class-featured-content.php:209
+msgid "Add New Content Tag"
+msgstr ""
+
+#: ../admin/class-featured-content.php:210
+msgid "New Content Tag Name"
+msgstr ""
+
+#: ../admin/class-featured-content.php:211
+msgid "Search Content Tags"
+msgstr ""
+
+#: ../admin/class-featured-content.php:212
+msgid "Popular Content Tags"
+msgstr ""
+
+#: ../admin/class-featured-content.php:213 ../admin/class-portfolio.php:350
+#: ../admin/class-service.php:203
+msgid "Separate tags with commas"
+msgstr ""
+
+#: ../admin/class-featured-content.php:214 ../admin/class-portfolio.php:351
+#: ../admin/class-service.php:204
+msgid "Add or remove tags"
+msgstr ""
+
+#: ../admin/class-featured-content.php:215 ../admin/class-portfolio.php:352
+#: ../admin/class-service.php:205
+msgid "Choose from the most used tags"
+msgstr ""
+
+#: ../admin/class-featured-content.php:216 ../admin/class-portfolio.php:353
+#: ../admin/class-service.php:206
+msgid "No tags found."
+msgstr ""
+
+#: ../admin/class-featured-content.php:217
+msgid "Content tag list navigation"
+msgstr ""
+
+#: ../admin/class-featured-content.php:218
+msgid "Content tag list"
+msgstr ""
+
+#: ../admin/class-featured-content.php:243
+#, php-format
+msgid "Content updated. <a href=\"%s\">View item</a>"
+msgstr ""
+
+#: ../admin/class-featured-content.php:247 ../admin/class-food-menu.php:281
+#: ../admin/class-portfolio.php:383 ../admin/class-service.php:236
+#: ../admin/class-testimonial.php:361
+msgid "Custom field updated."
+msgstr ""
+
+#: ../admin/class-featured-content.php:248 ../admin/class-food-menu.php:282
+#: ../admin/class-portfolio.php:384 ../admin/class-service.php:237
+#: ../admin/class-testimonial.php:362
+msgid "Custom field deleted."
+msgstr ""
+
+#: ../admin/class-featured-content.php:249
+msgid "Content updated."
+msgstr ""
+
+#: ../admin/class-featured-content.php:253
+#, php-format
+msgid "Content restored to revision from %s"
+msgstr ""
+
+#: ../admin/class-featured-content.php:257
+#, php-format
+msgid "Content published. <a href=\"%s\">View content</a>"
+msgstr ""
+
+#: ../admin/class-featured-content.php:261
+msgid "Content saved."
+msgstr ""
+
+#: ../admin/class-featured-content.php:265
+#, php-format
+msgid ""
+"Content submitted. <a target=\"_blank\" href=\"%s\">Preview content</a>"
+msgstr ""
+
+#: ../admin/class-featured-content.php:271
+#, php-format
+msgid ""
+"Content scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" "
+"href=\"%2$s\">Preview content</a>"
+msgstr ""
+
+#: ../admin/class-featured-content.php:273 ../admin/class-food-menu.php:311
+#: ../admin/class-portfolio.php:411 ../admin/class-service.php:264
+#: ../admin/class-testimonial.php:389
+msgid "M j, Y @ G:i"
+msgstr ""
+
+#: ../admin/class-featured-content.php:278
+#, php-format
+msgid ""
+"Content item draft updated. <a target=\"_blank\" href=\"%s\">Preview "
+"content</a>"
+msgstr ""
+
+#: ../admin/class-featured-content.php:293
+msgid "Content"
+msgstr ""
+
+#: ../admin/class-featured-content.php:335 ../admin/class-portfolio.php:486
+#: ../admin/class-service.php:326 ../admin/class-testimonial.php:529
+msgid "Essential Content Types Plugin Options"
+msgstr ""
+
+#: ../admin/class-featured-content.php:351
+msgid "Contents"
+msgstr ""
+
+#: ../admin/class-featured-content.php:362
+msgid "Featured Content Archive Title"
+msgstr ""
+
+#: ../admin/class-featured-content.php:381
+msgid "Featured Content Archive Content"
+msgstr ""
+
+#: ../admin/class-featured-content.php:403
+msgid "Featured Content Archive Featured Image"
+msgstr ""
+
+#: ../admin/class-featured-content.php:664 ../admin/class-portfolio.php:791
+#: ../admin/class-service.php:628
+msgid "Types"
+msgstr ""
+
+#: ../admin/class-featured-content.php:696 ../admin/class-portfolio.php:823
+#: ../admin/class-service.php:660
+msgid "Tags"
+msgstr ""
+
+#: ../admin/class-featured-content.php:724 ../admin/class-portfolio.php:853
+#: ../admin/class-service.php:690
+#, php-format
+msgid "<span>Author:</span> <a href=\"%1$s\">%2$s</a>"
+msgstr ""
+
+#: ../admin/class-featured-content.php:780
+msgid ""
+"Your Featured Content Archive currently has no entries. You can start "
+"creating them on your dashboard."
+msgstr ""
+
+#: ../admin/class-food-menu.php:139
+msgid "Menu Item Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:141
+msgid "Menu Item Label"
+msgstr ""
+
+#: ../admin/class-food-menu.php:143
+msgid "Search Menu Item Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:144
+msgid "Popular Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:146
+msgid "All Menu Item Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:148
+msgid "Edit Menu Item Label"
+msgstr ""
+
+#: ../admin/class-food-menu.php:150
+msgid "View Menu Item Label"
+msgstr ""
+
+#: ../admin/class-food-menu.php:152
+msgid "Update Menu Item Label"
+msgstr ""
+
+#: ../admin/class-food-menu.php:154
+msgid "Add New Menu Item Label"
+msgstr ""
+
+#: ../admin/class-food-menu.php:156
+msgid "New Menu Item Label Name"
+msgstr ""
+
+#: ../admin/class-food-menu.php:157
+msgid "For example, spicy, favorite, etc. <br /> Separate Labels with commas"
+msgstr ""
+
+#: ../admin/class-food-menu.php:158
+msgid "Add or remove Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:159
+msgid "Choose from the most used Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:160
+msgid "Menu item label list navigation"
+msgstr ""
+
+#: ../admin/class-food-menu.php:161
+msgid "Menu item labels list"
+msgstr ""
+
+#: ../admin/class-food-menu.php:163
+msgid "No Labels found"
+msgstr ""
+
+#: ../admin/class-food-menu.php:172
+msgid "Menu Sections"
+msgstr ""
+
+#: ../admin/class-food-menu.php:174
+msgid "Menu Section"
+msgstr ""
+
+#: ../admin/class-food-menu.php:176
+msgid "Search Menu Sections"
+msgstr ""
+
+#: ../admin/class-food-menu.php:178
+msgid "All Menu Sections"
+msgstr ""
+
+#: ../admin/class-food-menu.php:180
+msgid "Parent Menu Section"
+msgstr ""
+
+#: ../admin/class-food-menu.php:182
+msgid "Parent Menu Section:"
+msgstr ""
+
+#: ../admin/class-food-menu.php:184
+msgid "Edit Menu Section"
+msgstr ""
+
+#: ../admin/class-food-menu.php:186
+msgid "View Menu Section"
+msgstr ""
+
+#: ../admin/class-food-menu.php:188
+msgid "Update Menu Section"
+msgstr ""
+
+#: ../admin/class-food-menu.php:190
+msgid "Add New Menu Section"
+msgstr ""
+
+#: ../admin/class-food-menu.php:192
+msgid "New Menu Sections Name"
+msgstr ""
+
+#: ../admin/class-food-menu.php:193
+msgid "Menu section list navigation"
+msgstr ""
+
+#: ../admin/class-food-menu.php:194
+msgid "Menu section list"
+msgstr ""
+
+#: ../admin/class-food-menu.php:215
+msgid "Items on your restaurant's menu"
+msgstr ""
+
+#: ../admin/class-food-menu.php:219 ../admin/class-food-menu.php:225
+msgid "Menu Items"
+msgstr ""
+
+#: ../admin/class-food-menu.php:221
+msgid "Menu Item"
+msgstr ""
+
+#: ../admin/class-food-menu.php:223
+msgid "Food Menus"
+msgstr ""
+
+#: ../admin/class-food-menu.php:227
+msgid "Add One Item"
+msgstr ""
+
+#: ../admin/class-food-menu.php:229
+msgid "Add Menu Item"
+msgstr ""
+
+#: ../admin/class-food-menu.php:231
+msgid "Edit Menu Item"
+msgstr ""
+
+#: ../admin/class-food-menu.php:233
+msgid "New Menu Item"
+msgstr ""
+
+#: ../admin/class-food-menu.php:235
+msgid "View Menu Item"
+msgstr ""
+
+#: ../admin/class-food-menu.php:237
+msgid "Search Menu Items"
+msgstr ""
+
+#: ../admin/class-food-menu.php:239
+msgid "No Menu Items found"
+msgstr ""
+
+#: ../admin/class-food-menu.php:241
+msgid "No Menu Items found in Trash"
+msgstr ""
+
+#: ../admin/class-food-menu.php:242
+msgid "Filter menu items list"
+msgstr ""
+
+#: ../admin/class-food-menu.php:243
+msgid "Menu item list navigation"
+msgstr ""
+
+#: ../admin/class-food-menu.php:244
+msgid "Menu items list"
+msgstr ""
+
+#: ../admin/class-food-menu.php:280
+#, php-format
+msgid "Menu item updated. <a href=\"%s\">View item</a>"
+msgstr ""
+
+#: ../admin/class-food-menu.php:284
+msgid "Menu item updated."
+msgstr ""
+
+#: ../admin/class-food-menu.php:288
+#, php-format
+msgid "Menu item restored to revision from %s"
+msgstr ""
+
+#: ../admin/class-food-menu.php:292
+#, php-format
+msgid "Menu item published. <a href=\"%s\">View item</a>"
+msgstr ""
+
+#: ../admin/class-food-menu.php:297
+msgid "Menu item saved."
+msgstr ""
+
+#: ../admin/class-food-menu.php:301
+#, php-format
+msgid "Menu item submitted. <a target=\"_blank\" href=\"%s\">Preview item</a>"
+msgstr ""
+
+#: ../admin/class-food-menu.php:308
+#, php-format
+msgid ""
+"Menu item scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" "
+"href=\"%2$s\">Preview item</a>"
+msgstr ""
+
+#: ../admin/class-food-menu.php:317
+#, php-format
+msgid ""
+"Menu item draft updated. <a target=\"_blank\" href=\"%s\">Preview item</a>"
+msgstr ""
+
+#: ../admin/class-food-menu.php:352
+msgid "Enter the menu item's name here"
+msgstr ""
+
+#: ../admin/class-food-menu.php:372 ../admin/class-food-menu.php:382
+#, php-format
+msgid "%1$d Food Menu Item"
+msgid_plural "%1$d Food Menu Items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: ../admin/class-food-menu.php:474 ../admin/class-food-menu.php:475
+#: ../admin/class-food-menu.php:996
+msgid "Add Many Items"
+msgstr ""
+
+#: ../admin/class-food-menu.php:538
+msgid "Menu Items re-ordered."
+msgstr ""
+
+#: ../admin/class-food-menu.php:560
+msgid "Thumbnail"
+msgstr ""
+
+#: ../admin/class-food-menu.php:561
+msgid "Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:562 ../admin/class-food-menu.php:1015
+#: ../admin/class-food-menu.php:1061 ../admin/class-food-menu.php:1069
+msgid "Price"
+msgstr ""
+
+#: ../admin/class-food-menu.php:563
+#: ../admin/partials/essential-content-types-admin-display.php:138
+#: ../admin/partials/essential-content-types-admin-display.php:263
+msgid "Order"
+msgstr ""
+
+#: ../admin/class-food-menu.php:632 ../admin/class-food-menu.php:690
+msgid "Save New Order"
+msgstr ""
+
+#: ../admin/class-food-menu.php:895
+msgid "edit"
+msgstr ""
+
+#: ../admin/class-food-menu.php:897
+msgid "Uncategorized"
+msgstr ""
+
+#: ../admin/class-food-menu.php:903
+msgid "Move menu section up"
+msgstr ""
+
+#: ../admin/class-food-menu.php:903
+msgid "UP"
+msgstr ""
+
+#: ../admin/class-food-menu.php:905
+msgid "Move menu section down"
+msgstr ""
+
+#: ../admin/class-food-menu.php:905
+msgid "DOWN"
+msgstr ""
+
+#: ../admin/class-food-menu.php:998
+msgid ""
+"Use the <kbd>TAB</kbd> key on your keyboard to move between colums and the "
+"<kbd>ENTER</kbd> or <kbd>RETURN</kbd> key to save each row and move on to "
+"the next."
+msgstr ""
+
+#: ../admin/class-food-menu.php:1002
+msgid "Add to section:"
+msgstr ""
+
+#: ../admin/class-food-menu.php:1014
+msgid "Name"
+msgstr ""
+
+#: ../admin/class-food-menu.php:1016
+msgid ""
+"Labels: <small>spicy, favorite, etc. <em>Separate Labels with commas</em></"
+"small>"
+msgstr ""
+
+#: ../admin/class-food-menu.php:1017
+msgid "Description"
+msgstr ""
+
+#: ../admin/class-food-menu.php:1038
+msgid "New Row"
+msgstr ""
+
+#: ../admin/class-food-menu.php:1047
+msgid "Add These New Menu Items"
+msgstr ""
+
+#: ../admin/class-food-menu.php:1145 ../admin/class-food-menu.php:1165
+msgctxt "Nova label separator"
+msgid ", "
+msgstr ""
+
+#: ../admin/class-food-menu.php:1167
+msgid "No Labels"
+msgstr ""
+
+#: ../admin/class-food-menu.php:1548
+msgid ""
+"Your Food Menu Archive currently has no entries. You can start creating "
+"them on your dashboard."
+msgstr ""
+
+#: ../admin/class-portfolio.php:107
+msgid "Portfolio Projects"
+msgstr ""
+
+#: ../admin/class-portfolio.php:140
+#, php-format
+msgid "Your theme supports <strong>%s</strong>"
+msgstr ""
+
+#: ../admin/class-portfolio.php:147
+msgid "Enable Portfolio Projects for this site."
+msgstr ""
+
+#: ../admin/class-portfolio.php:148 ../admin/class-testimonial.php:165
+msgid "Learn More"
+msgstr ""
+
+#: ../admin/class-portfolio.php:158
+#, php-format
+msgid "Portfolio pages display at most %1$s projects"
+msgstr ""
+
+#: ../admin/class-portfolio.php:257
+msgid "Portfolio Items"
+msgstr ""
+
+#: ../admin/class-portfolio.php:259 ../admin/class-portfolio.php:499
+msgid "Projects"
+msgstr ""
+
+#: ../admin/class-portfolio.php:260 ../admin/class-portfolio.php:433
+msgid "Project"
+msgstr ""
+
+#: ../admin/class-portfolio.php:261 ../admin/class-portfolio.php:491
+#: ../admin/partials/essential-content-types-admin-display.php:108
+#: ../admin/partials/essential-content-types-admin-display.php:323
+#: ../essential-content-types.php:245
+msgid "Portfolio"
+msgstr ""
+
+#: ../admin/class-portfolio.php:262
+msgid "All Projects"
+msgstr ""
+
+#: ../admin/class-portfolio.php:264
+msgid "Add New Project"
+msgstr ""
+
+#: ../admin/class-portfolio.php:265
+msgid "Edit Project"
+msgstr ""
+
+#: ../admin/class-portfolio.php:266
+msgid "New Project"
+msgstr ""
+
+#: ../admin/class-portfolio.php:267
+msgid "View Project"
+msgstr ""
+
+#: ../admin/class-portfolio.php:268
+msgid "Search Projects"
+msgstr ""
+
+#: ../admin/class-portfolio.php:269
+msgid "No Projects found"
+msgstr ""
+
+#: ../admin/class-portfolio.php:270
+msgid "No Projects found in Trash"
+msgstr ""
+
+#: ../admin/class-portfolio.php:271
+msgid "Filter projects list"
+msgstr ""
+
+#: ../admin/class-portfolio.php:272
+msgid "Project list navigation"
+msgstr ""
+
+#: ../admin/class-portfolio.php:273
+msgid "Projects list"
+msgstr ""
+
+#: ../admin/class-portfolio.php:312 ../admin/class-portfolio.php:314
+msgid "Project Types"
+msgstr ""
+
+#: ../admin/class-portfolio.php:313
+msgid "Project Type"
+msgstr ""
+
+#: ../admin/class-portfolio.php:315
+msgid "All Project Types"
+msgstr ""
+
+#: ../admin/class-portfolio.php:316
+msgid "Edit Project Type"
+msgstr ""
+
+#: ../admin/class-portfolio.php:317
+msgid "View Project Type"
+msgstr ""
+
+#: ../admin/class-portfolio.php:318
+msgid "Update Project Type"
+msgstr ""
+
+#: ../admin/class-portfolio.php:319
+msgid "Add New Project Type"
+msgstr ""
+
+#: ../admin/class-portfolio.php:320
+msgid "New Project Type Name"
+msgstr ""
+
+#: ../admin/class-portfolio.php:321
+msgid "Parent Project Type"
+msgstr ""
+
+#: ../admin/class-portfolio.php:322
+msgid "Parent Project Type:"
+msgstr ""
+
+#: ../admin/class-portfolio.php:323
+msgid "Search Project Types"
+msgstr ""
+
+#: ../admin/class-portfolio.php:324
+msgid "Project type list navigation"
+msgstr ""
+
+#: ../admin/class-portfolio.php:325
+msgid "Project type list"
+msgstr ""
+
+#: ../admin/class-portfolio.php:339 ../admin/class-portfolio.php:341
+msgid "Project Tags"
+msgstr ""
+
+#: ../admin/class-portfolio.php:340
+msgid "Project Tag"
+msgstr ""
+
+#: ../admin/class-portfolio.php:342
+msgid "All Project Tags"
+msgstr ""
+
+#: ../admin/class-portfolio.php:343
+msgid "Edit Project Tag"
+msgstr ""
+
+#: ../admin/class-portfolio.php:344
+msgid "View Project Tag"
+msgstr ""
+
+#: ../admin/class-portfolio.php:345
+msgid "Update Project Tag"
+msgstr ""
+
+#: ../admin/class-portfolio.php:346
+msgid "Add New Project Tag"
+msgstr ""
+
+#: ../admin/class-portfolio.php:347
+msgid "New Project Tag Name"
+msgstr ""
+
+#: ../admin/class-portfolio.php:348
+msgid "Search Project Tags"
+msgstr ""
+
+#: ../admin/class-portfolio.php:349
+msgid "Popular Project Tags"
+msgstr ""
+
+#: ../admin/class-portfolio.php:354
+msgid "Project tag list navigation"
+msgstr ""
+
+#: ../admin/class-portfolio.php:355
+msgid "Project tag list"
+msgstr ""
+
+#: ../admin/class-portfolio.php:379
+#, php-format
+msgid "Project updated. <a href=\"%s\">View item</a>"
+msgstr ""
+
+#: ../admin/class-portfolio.php:385
+msgid "Project updated."
+msgstr ""
+
+#: ../admin/class-portfolio.php:389
+#, php-format
+msgid "Project restored to revision from %s"
+msgstr ""
+
+#: ../admin/class-portfolio.php:393
+#, php-format
+msgid "Project published. <a href=\"%s\">View project</a>"
+msgstr ""
+
+#: ../admin/class-portfolio.php:397
+msgid "Project saved."
+msgstr ""
+
+#: ../admin/class-portfolio.php:401
+#, php-format
+msgid ""
+"Project submitted. <a target=\"_blank\" href=\"%s\">Preview project</a>"
+msgstr ""
+
+#: ../admin/class-portfolio.php:408
+#, php-format
+msgid ""
+"Project scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" "
+"href=\"%2$s\">Preview project</a>"
+msgstr ""
+
+#: ../admin/class-portfolio.php:417
+#, php-format
+msgid ""
+"Project item draft updated. <a target=\"_blank\" href=\"%s\">Preview "
+"project</a>"
+msgstr ""
+
+#: ../admin/class-portfolio.php:507
+msgid "Portfolio Archive Title"
+msgstr ""
+
+#: ../admin/class-portfolio.php:522
+msgid "Portfolio Archive Content"
+msgstr ""
+
+#: ../admin/class-portfolio.php:538
+msgid "Portfolio Archive Featured Image"
+msgstr ""
+
+#: ../admin/class-portfolio.php:915
+msgid ""
+"Your Portfolio Archive currently has no entries. You can start creating "
+"them on your dashboard."
+msgstr ""
+
+#: ../admin/class-service.php:111
+msgid "Service Items"
+msgstr ""
+
+#: ../admin/class-service.php:113 ../admin/class-service.php:331
+#: ../admin/class-service.php:337 ../admin/partials/dashboard-display.php:154
+#: ../admin/partials/essential-content-types-admin-display.php:123
+#: ../admin/partials/essential-content-types-admin-display.php:347
+#: ../essential-content-types.php:243
+msgid "Services"
+msgstr ""
+
+#: ../admin/class-service.php:114 ../admin/class-service.php:115
+#: ../admin/class-service.php:286
+msgid "Service"
+msgstr ""
+
+#: ../admin/class-service.php:116
+msgid "All Services"
+msgstr ""
+
+#: ../admin/class-service.php:118
+msgid "Add New Service"
+msgstr ""
+
+#: ../admin/class-service.php:119
+msgid "Edit Service"
+msgstr ""
+
+#: ../admin/class-service.php:120
+msgid "New Service"
+msgstr ""
+
+#: ../admin/class-service.php:121
+msgid "View Service"
+msgstr ""
+
+#: ../admin/class-service.php:122
+msgid "Search Services"
+msgstr ""
+
+#: ../admin/class-service.php:123
+msgid "No Services found"
+msgstr ""
+
+#: ../admin/class-service.php:124
+msgid "No Services found in Trash"
+msgstr ""
+
+#: ../admin/class-service.php:126
+msgid "Service list navigation"
+msgstr ""
+
+#: ../admin/class-service.php:127
+msgid "Services list"
+msgstr ""
+
+#: ../admin/class-service.php:165 ../admin/class-service.php:167
+msgid "Service Types"
+msgstr ""
+
+#: ../admin/class-service.php:166
+msgid "Service Type"
+msgstr ""
+
+#: ../admin/class-service.php:168
+msgid "All Service Types"
+msgstr ""
+
+#: ../admin/class-service.php:169
+msgid "Edit Service Type"
+msgstr ""
+
+#: ../admin/class-service.php:170
+msgid "View Service Type"
+msgstr ""
+
+#: ../admin/class-service.php:171
+msgid "Update Service Type"
+msgstr ""
+
+#: ../admin/class-service.php:172
+msgid "Add New Service Type"
+msgstr ""
+
+#: ../admin/class-service.php:173
+msgid "New Service Type Name"
+msgstr ""
+
+#: ../admin/class-service.php:174
+msgid "Parent Service Type"
+msgstr ""
+
+#: ../admin/class-service.php:175
+msgid "Parent Service Type:"
+msgstr ""
+
+#: ../admin/class-service.php:176
+msgid "Search Service Types"
+msgstr ""
+
+#: ../admin/class-service.php:177
+msgid "Service type list navigation"
+msgstr ""
+
+#: ../admin/class-service.php:178
+msgid "Service type list"
+msgstr ""
+
+#: ../admin/class-service.php:192 ../admin/class-service.php:194
+msgid "Service Tags"
+msgstr ""
+
+#: ../admin/class-service.php:193
+msgid "Service Tag"
+msgstr ""
+
+#: ../admin/class-service.php:195
+msgid "All Service Tags"
+msgstr ""
+
+#: ../admin/class-service.php:196
+msgid "Edit Service Tag"
+msgstr ""
+
+#: ../admin/class-service.php:197
+msgid "View Service Tag"
+msgstr ""
+
+#: ../admin/class-service.php:198
+msgid "Update Service Tag"
+msgstr ""
+
+#: ../admin/class-service.php:199
+msgid "Add New Service Tag"
+msgstr ""
+
+#: ../admin/class-service.php:200
+msgid "New Service Tag Name"
+msgstr ""
+
+#: ../admin/class-service.php:201
+msgid "Search Service Tags"
+msgstr ""
+
+#: ../admin/class-service.php:202
+msgid "Popular Service Tags"
+msgstr ""
+
+#: ../admin/class-service.php:207
+msgid "Service tag list navigation"
+msgstr ""
+
+#: ../admin/class-service.php:208
+msgid "Service tag list"
+msgstr ""
+
+#: ../admin/class-service.php:232
+#, php-format
+msgid "Service updated. <a href=\"%s\">View item</a>"
+msgstr ""
+
+#: ../admin/class-service.php:238
+msgid "Service updated."
+msgstr ""
+
+#: ../admin/class-service.php:242
+#, php-format
+msgid "Service restored to revision from %s"
+msgstr ""
+
+#: ../admin/class-service.php:246
+#, php-format
+msgid "Service published. <a href=\"%s\">View content</a>"
+msgstr ""
+
+#: ../admin/class-service.php:250
+msgid "Service saved."
+msgstr ""
+
+#: ../admin/class-service.php:254
+#, php-format
+msgid ""
+"Service submitted. <a target=\"_blank\" href=\"%s\">Preview content</a>"
+msgstr ""
+
+#: ../admin/class-service.php:261
+#, php-format
+msgid ""
+"Service scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" "
+"href=\"%2$s\">Preview service</a>"
+msgstr ""
+
+#: ../admin/class-service.php:270
+#, php-format
+msgid ""
+"Service item draft updated. <a target=\"_blank\" href=\"%s\">Preview "
+"content</a>"
+msgstr ""
+
+#: ../admin/class-service.php:345
+msgid "Service Archive Title"
+msgstr ""
+
+#: ../admin/class-service.php:358
+msgid "Service Archive Content"
+msgstr ""
+
+#: ../admin/class-service.php:372
+msgid "Service Archive Featured Image"
+msgstr ""
+
+#: ../admin/class-service.php:743
+msgid ""
+"Your Service Archive currently has no entries. You can start creating them "
+"on your dashboard."
+msgstr ""
+
+#: ../admin/class-testimonial.php:129 ../admin/class-testimonial.php:291
+#: ../admin/class-testimonial.php:293 ../admin/class-testimonial.php:541
+#: ../admin/class-testimonial.php:553
+#: ../admin/partials/dashboard-display.php:73
+#: ../admin/partials/essential-content-types-admin-display.php:113
+msgid "Testimonials"
+msgstr ""
+
+#: ../admin/class-testimonial.php:160
+msgid "Your theme supports Testimonials"
+msgstr ""
+
+#: ../admin/class-testimonial.php:164
+msgid "Enable Testimonials for this site."
+msgstr ""
+
+#: ../admin/class-testimonial.php:177
+#, php-format
+msgid "Testimonial pages display at most %1$s testimonials"
+msgstr ""
+
+#: ../admin/class-testimonial.php:289
+msgid "Customer Testimonials"
+msgstr ""
+
+#: ../admin/class-testimonial.php:292
+#: ../admin/partials/essential-content-types-admin-display.php:359
+#: ../essential-content-types.php:244
+msgid "Testimonial"
+msgstr ""
+
+#: ../admin/class-testimonial.php:294
+msgid "All Testimonials"
+msgstr ""
+
+#: ../admin/class-testimonial.php:296
+msgid "Add New Testimonial"
+msgstr ""
+
+#: ../admin/class-testimonial.php:297
+msgid "Edit Testimonial"
+msgstr ""
+
+#: ../admin/class-testimonial.php:298
+msgid "New Testimonial"
+msgstr ""
+
+#: ../admin/class-testimonial.php:299
+msgid "View Testimonial"
+msgstr ""
+
+#: ../admin/class-testimonial.php:300
+msgid "Search Testimonials"
+msgstr ""
+
+#: ../admin/class-testimonial.php:301
+msgid "No Testimonials found"
+msgstr ""
+
+#: ../admin/class-testimonial.php:302
+msgid "No Testimonials found in Trash"
+msgstr ""
+
+#: ../admin/class-testimonial.php:303
+msgid "Filter Testimonials list"
+msgstr ""
+
+#: ../admin/class-testimonial.php:304
+msgid "Testimonial list navigation"
+msgstr ""
+
+#: ../admin/class-testimonial.php:305
+msgid "Testimonials list"
+msgstr ""
+
+#: ../admin/class-testimonial.php:357
+#, php-format
+msgid "Testimonial updated. <a href=\"%s\">View testimonial</a>"
+msgstr ""
+
+#: ../admin/class-testimonial.php:363
+msgid "Testimonial updated."
+msgstr ""
+
+#: ../admin/class-testimonial.php:367
+#, php-format
+msgid "Testimonial restored to revision from %s"
+msgstr ""
+
+#: ../admin/class-testimonial.php:371
+#, php-format
+msgid "Testimonial published. <a href=\"%s\">View testimonial</a>"
+msgstr ""
+
+#: ../admin/class-testimonial.php:375
+msgid "Testimonial saved."
+msgstr ""
+
+#: ../admin/class-testimonial.php:379
+#, php-format
+msgid ""
+"Testimonial submitted. <a target=\"_blank\" href=\"%s\">Preview "
+"testimonial</a>"
+msgstr ""
+
+#: ../admin/class-testimonial.php:386
+#, php-format
+msgid ""
+"Testimonial scheduled for: <strong>%1$s</strong>. <a target=\"_blank\" "
+"href=\"%2$s\">Preview testimonial</a>"
+msgstr ""
+
+#: ../admin/class-testimonial.php:395
+#, php-format
+msgid ""
+"Testimonial draft updated. <a target=\"_blank\" href=\"%s\">Preview "
+"testimonial</a>"
+msgstr ""
+
+#: ../admin/class-testimonial.php:412
+msgid "Enter the customer's name here"
+msgstr ""
+
+#: ../admin/class-testimonial.php:423
+msgid "Customer Name"
+msgstr ""
+
+#: ../admin/class-testimonial.php:497
+msgid "Customize Testimonials Archive"
+msgstr ""
+
+#: ../admin/class-testimonial.php:498
+msgid "Customize"
+msgstr ""
+
+#: ../admin/class-testimonial.php:563
+msgid "Testimonial Archive Title"
+msgstr ""
+
+#: ../admin/class-testimonial.php:583
+msgid "Testimonial Archive Content"
+msgstr ""
+
+#: ../admin/class-testimonial.php:606
+msgid "Testimonial Archive Featured Image"
+msgstr ""
+
+#: ../admin/class-testimonial.php:904
+msgid "Position"
+msgstr ""
+
+#: ../admin/class-testimonial.php:945
+msgid "Testmonial Options"
+msgstr ""
+
+#: ../admin/class-testimonial.php:983
+msgid ""
+"Your Testimonial Archive currently has no entries. You can start creating "
+"them on your dashboard."
+msgstr ""
+
+#: ../admin/class-testimonial.php:1035
+msgid "Previous Slide"
+msgstr ""
+
+#: ../admin/class-testimonial.php:1042
+msgid "Next Slide"
+msgstr ""
+
+#: ../admin/class-testimonial.php:1109
+msgid "Please define default parameters in the form of an array."
+msgstr ""
+
+#: ../admin/class-testimonial.php:1114
+msgid "Please define an SVG icon filename."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:33
+msgid "Portfolios/Projects"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:44
+msgid "Portfolio – Create and display your portfolio on your website."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:46
+msgid ""
+"Once enabled, Portfolio Post Type options will appear on Dashboard Menu"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:50
+#, php-format
+msgid "%1$sClick here%2$s to view Portfolio Archive Options."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:58
+#, php-format
+msgid ""
+"For more information on How to use Portfolio Shortcodes, %1$sClick here%2$s"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:59
+msgid "Essential Content Type: Portfolio Shortcode"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:84
+msgid "Testimonials – Add customer testimonials to your website."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:86
+msgid ""
+"Once enabled, Testimonials Post Type options will appear on Dashboard Menu"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:90
+#, php-format
+msgid "%1$sClick here%2$s to view Testimonial Archive Options."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:98
+#, php-format
+msgid ""
+"For more information on How to use Testimonials Shortcodes, %1$sClick "
+"here%2$s"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:99
+msgid "Essential Content Type: Testimonial Shortcode"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:125
+msgid ""
+"Featured Content – Display the content you want as featured content to "
+"attract visitors' attention."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:127
+msgid ""
+"Once enabled, Featured Content Post Type options will appear on Dashboard "
+"Menu"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:131
+#, php-format
+msgid "%1$sClick here%2$s to view Featured Content Archive Options."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:139
+#, php-format
+msgid ""
+"For more information on How to use Featured Content Shortcodes, %1$sClick "
+"here%2$s"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:140
+msgid "Essential Content Type: Featured Content Shortcode"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:166
+msgid "Service – Create and display your service on your website."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:168
+msgid "Once enabled, Service Post Type options will appear on Dashboard Menu"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:172
+#, php-format
+msgid "%1$sClick here%2$s to view Service Archive Options."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:180
+#, php-format
+msgid ""
+"For more information on How to use Service Shortcodes, %1$sClick here%2$s"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:181
+msgid "Essential Content Type: Service Shortcode"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:197
+#: ../admin/partials/essential-content-types-admin-display.php:91
+#: ../admin/partials/essential-content-types-admin-display.php:371
+#: ../admin/partials/sidebar.php:25
+msgid "Food Menu"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:209
+msgid "Food Menu – Create and display your Food Menu items on your website."
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:211
+msgid ""
+"Once enabled, Food Menu Items Post Type options will appear on Dashboard "
+"Menu"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:216
+#, php-format
+msgid ""
+"For more information on How to use Food Menu Shortcodes, %1$sClick here%2$s"
+msgstr ""
+
+#: ../admin/partials/dashboard-display.php:217
+msgid "Essential Content Type: Food Menu Shortcode"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:23
+msgid ""
+"Essential Content Types allows you to feature the impressive content "
+"through different content/post types on your website just the way you want "
+"it. These content/post types are missed by the themes in WordPress Theme "
+"Directory as the feature falls more towards the plugins’ territory."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:30
+msgid "Dashboard"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:31
+#: ../admin/partials/essential-content-types-admin-display.php:102
+#: ../admin/partials/essential-content-types-admin-display.php:206
+msgid "Features"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:32
+#: ../admin/partials/essential-content-types-admin-display.php:198
+msgid "Compare Table"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:40
+msgid "Catch Themes & Catch Plugins Tabs"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:45
+msgid ""
+"If you want to turn off Catch Themes & Catch Plugins tabs option in Add "
+"Themes and Add Plugins page, please uncheck the following option."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:50
+msgid "Turn On Catch Themes & Catch Plugin tabs"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:72
+msgid "Go Premium!"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:77
+msgid "Dismiss this item."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:81
+#: ../admin/partials/sidebar.php:15
+msgid "Featured Content Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:82
+#: ../admin/partials/essential-content-types-admin-display.php:419
+#: ../admin/partials/sidebar.php:16
+msgid "Portfolio Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:83
+#: ../admin/partials/sidebar.php:17
+msgid "Testomonials Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:84
+#: ../admin/partials/sidebar.php:18
+msgid "Services Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:85
+#: ../admin/partials/sidebar.php:19
+msgid "Ability to add shortcodes via button"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:86
+#: ../admin/partials/essential-content-types-admin-display.php:383
+#: ../admin/partials/sidebar.php:20
+msgid "Flexible Image Size"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:87
+#: ../admin/partials/sidebar.php:21
+msgid "Events Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:88
+#: ../admin/partials/sidebar.php:22
+msgid "Team Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:89
+#: ../admin/partials/sidebar.php:23
+msgid "Events Custom Post Type"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:90
+#: ../admin/partials/sidebar.php:24
+msgid "Team Custom Post Type"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:93
+msgid "Find out why you should upgrade to Essential Content Types Premium »"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:109
+msgid ""
+"Portfolio enables you to showcase your professional accomplishments to the "
+"world at large. Display your most impressive Portfolios in the way you "
+"like. You also have the option to choose your Portfolio layout up to 6 "
+"columns. A marvelous way to easily display your experience and expertise."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:114
+msgid ""
+"People are always after authenticity. They are always looking for ways to "
+"know what your goods or services are really like. Customer testimonials "
+"really help in building trust. You can customize the testimonials as you "
+"want and also select your testimonial layout type up to 6 columns."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:119
+msgid ""
+"Featured Content allows you to showcase your recent and popular posts on "
+"your website. Your Featured Content can be displayed up to 1 to 6 columns. "
+"Enable the Featured Content option and display your most impressive posts."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:124
+msgid ""
+"Every website owner wants people to know about eh services they provide. "
+"You can place the services you provide right on the spotlight. Choose to "
+"display the services in 1 to 6 columns. Display your services and let the "
+"world know what you can provide them with."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:128
+msgid "Supports all themes on WordPress"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:129
+msgid ""
+"You don’t have to worry if you have a slightly different or complicated "
+"theme installed on your website. It supports all the themes on WordPress "
+"and makes your website more striking and playful."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:133
+#: ../admin/partials/essential-content-types-admin-display.php:239
+msgid "Lightweight"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:134
+msgid ""
+"It is extremely lightweight. You do not need to worry about it affecting "
+"the space and speed of your website."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:139
+msgid ""
+"You have the freedom to choose how your content would be displayed—whether "
+"in ascending or descending alphabetical order by author name, title, date, "
+"or in random order."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:143
+msgid "Enable/Disable any content/post type as needed"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:144
+msgid ""
+"With this option, you can choose whether you want to display your content/"
+"post type or not. You can enable or disable any content or post type as per "
+"your need."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:148
+msgid "Super Simple to Set Up"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:149
+msgid ""
+"It is super easy to set up. Even the beginners can set it up easily and "
+"also, you do not need to have any coding knowledge. Just install, activate, "
+"customize it your way and enjoy the plugin."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:153
+#: ../admin/partials/essential-content-types-admin-display.php:215
+msgid "Responsive Design"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:154
+msgid ""
+"One of the key features of our plugins is that your website will magically "
+"respond and adapt to different screen sizes delivering an optimized design "
+"for iPhones, iPads, and other mobile devices. No longer will you need to "
+"zoom and scroll around when browsing on your mobile phone."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:158
+msgid "Incredible Support"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:159
+msgid ""
+"We have a great line of support team and support documentation. You do not "
+"need to worry about how to use the plugins we provide, just refer to our "
+"Tech Support Forum. Further, if you need to do advanced customization to "
+"your website, you can always hire our theme customizer!"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:163
+msgid "Widgets"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:164
+msgid ""
+"Multitude of widget options provide you with the option to choose the "
+"widgets that you want to display. You can have full control over each "
+"widget’s visibility and appearance. You can assign different contents on "
+"your sidebars, footer and any sidebar widgets."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:168
+msgid "Shortcodes"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:169
+msgid ""
+"With Shortcodes, you have the option to use the powerful shortcode options "
+"to style multiple contents in completely different ways."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:173
+#: ../admin/partials/essential-content-types-admin-display.php:251
+msgid "Number of Posts"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:174
+msgid ""
+"You have the option to choose the number of posts you want to display on "
+"your website. Pick the number of posts that suits the best on your website."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:178
+#: ../admin/partials/essential-content-types-admin-display.php:299
+msgid "Column Option"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:179
+msgid ""
+"Column Option allows you to choose from multiple column options. Several "
+"options are available for all column types in general to edit the default "
+"behavior."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:182
+msgid "Upgrade to Essential Content Types Premium »"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:190
+msgid "Get Essential Content Types Pro -"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:190
+msgid "Get It Here!"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:191
+msgid "You are currently using the free version of Essential Content Types."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:192
+msgid ""
+"If you have purchased from catchplugins.com, then follow this link to the "
+"installation instructions (particularly step 1)."
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:207
+msgid "Free"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:208
+msgid "Pro"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:227
+msgid "Super Easy Setup"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:275
+msgid "Shortcode"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:287
+msgid "Custom Post Types"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:311
+msgid "Fixed Image Size"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:395
+msgid "Testimonial Slider Option"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:407
+msgid "Menu Title Font Size"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:431
+msgid "Featured Image Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:443
+msgid "Testimonials  Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:455
+msgid "Services  Widget"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:467
+msgid "Add Shortcode Button"
+msgstr ""
+
+#: ../admin/partials/essential-content-types-admin-display.php:479
+msgid "Ads-free Dashboard"
+msgstr ""
+
+#: ../admin/partials/footer.php:10
+msgid "Catch Plugins"
+msgstr ""
+
+#: ../admin/partials/footer.php:15
+msgid "View Themes"
+msgstr ""
+
+#: ../admin/partials/footer.php:16
+msgid "View Plugins"
+msgstr ""
+
+#: ../admin/partials/footer.php:17
+msgid "Support"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:9
+msgid "Recommendations"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:13
+msgid "Get Essential Content Types Pro"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:27
+msgid "Get Now"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:34
+msgid "Premium Themes"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:35
+msgid ""
+"Check out our simple, clean and responsive Premium WordPress Themes that "
+"come with an array of crucial features with a superior functionality."
+msgstr ""
+
+#: ../admin/partials/sidebar.php:35
+msgid "Check our premium themes."
+msgstr ""
+
+#: ../admin/partials/sidebar.php:42
+msgid "Free Themes"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:43
+msgid ""
+"Check out our collection of Free WordPress Themes that are clean, simple "
+"and feature-rich."
+msgstr ""
+
+#: ../admin/partials/sidebar.php:43
+msgid "Check our free themes."
+msgstr ""
+
+#: ../admin/partials/sidebar.php:51
+msgid "Premium Plugins"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:52
+msgid ""
+"Check out our secured Premium WordPress Plugins to enhance and add extra "
+"functionalities to your website. An exceptional way to get the most out of "
+"WordPress!"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:52
+msgid "Check our premium plugins."
+msgstr ""
+
+#: ../admin/partials/sidebar.php:60
+msgid "Free Plugins"
+msgstr ""
+
+#: ../admin/partials/sidebar.php:61
+msgid ""
+"Check out our Free WordPress Plugins and get the taste of our service "
+"without affecting your wallet."
+msgstr ""
+
+#: ../admin/partials/sidebar.php:62
+msgid "check our free plugins."
+msgstr ""
+
+#: ../essential-content-types.php:66
+#, php-format
+msgid ""
+"Sorry, Pro plugin is already active. No need to activate Free version. "
+"%1$s&laquo; Return to Plugins%2$s."
+msgstr ""
+
+#: ../includes/CatchThemesThemePlugin.php:162
+msgid "Themes by CatchThemes"
+msgstr ""
+
+#: ../includes/CatchThemesThemePlugin.php:444
+msgctxt "Plugin Installer"
+msgid "Catch Plugins"
+msgstr ""
+
+#: ../includes/CatchThemesThemePlugin.php:488
+#, php-format
+msgid ""
+"You can use any of our free plugins or premium plugins from <a href=\"%s\" "
+"target=\"_blank\">Catch Plugins</a>."
+msgstr ""

@@ -1,0 +1,11 @@
+@mixin wp-block-social-links {
+  &,
+  .entry-content & {
+    // To override .entry-content ul
+    margin-left: 0;
+  }
+
+  li + li {
+    margin-top: 0;
+  }
+}

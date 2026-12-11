@@ -1,0 +1,230 @@
+# BEGIN Kadence Security - Ne modifiez pas ou ne supprimez pas cette ligne
+# Kadence Security Config Details: 2
+	# Blocage d’adresses IP - Solid Security > Réglages > Comptes bloqués
+	SetEnvIF REMOTE_ADDR "^138\.68\.62\.90$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^138\.68\.62\.90$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^138\.68\.62\.90$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^104\.248\.176\.91$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^104\.248\.176\.91$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^104\.248\.176\.91$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^170\.64\.166\.153$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^170\.64\.166\.153$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^170\.64\.166\.153$" DenyAccess
+
+	SetEnvIF REMOTE_ADDR "^138\.3\.211\.255$" DenyAccess
+	SetEnvIF X-FORWARDED-FOR "^138\.3\.211\.255$" DenyAccess
+	SetEnvIF X-CLUSTER-CLIENT-IP "^138\.3\.211\.255$" DenyAccess
+
+	<IfModule mod_authz_core.c>
+		<RequireAll>
+			Require all granted
+			Require not env DenyAccess
+			Require not ip 138.68.62.90
+			Require not ip 104.248.176.91
+			Require not ip 170.64.166.153
+			Require not ip 138.3.211.255
+		</RequireAll>
+	</IfModule>
+	<IfModule !mod_authz_core.c>
+		Order allow,deny
+		Allow from all
+		Deny from env=DenyAccess
+		Deny from 138.68.62.90
+		Deny from 104.248.176.91
+		Deny from 170.64.166.153
+		Deny from 138.3.211.255
+	</IfModule>
+
+	# Protéger les fichiers système - Solid Security > Réglages > Ajustements système > Fichiers système
+	<files .htaccess>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+	<files readme.html>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+	<files readme.txt>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+	<files wp-config.php>
+		<IfModule mod_authz_core.c>
+			Require all denied
+		</IfModule>
+		<IfModule !mod_authz_core.c>
+			Order allow,deny
+			Deny from all
+		</IfModule>
+	</files>
+
+	# Désactiver l’exploration des répertoires - Solid Security > Réglages > Ajustements système > Exploration des répertoires
+	Options -Indexes
+
+	<IfModule mod_rewrite.c>
+		RewriteEngine On
+
+		# Protéger les fichiers système - Solid Security > Réglages > Ajustements système > Fichiers système
+		RewriteRule ^wp-admin/install\.php$ - [F]
+		RewriteRule ^wp-admin/includes/ - [F]
+		RewriteRule !^wp-includes/ - [S=3]
+		RewriteRule ^wp-includes/[^/]+\.php$ - [F]
+		RewriteRule ^wp-includes/js/tinymce/langs/.+\.php - [F]
+		RewriteRule ^wp-includes/theme-compat/ - [F]
+		RewriteRule (^|.*/)\.(git|svn) - [F]
+
+		# Désactiver PHP dans le répertoire « Uploads » - Solid Security > Réglages > Ajustements système > PHP dans Uploads
+		RewriteRule ^wp\-content/uploads/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
+
+		# Désactivez PHP dans les extensions - iThemes Security > Réglages > Ajustements système > PHP dans les extensions
+		RewriteRule ^wp\-content/plugins/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
+
+		# Désactivez PHP dans les thèmes - iThemes Security > Réglages > Ajustements système > PHP dans les thèmes
+		RewriteRule ^wp\-content/themes/.*\.(?:php[1-7]?|pht|phtml?|phps)\.?$ - [NC,F]
+	</IfModule>
+# END Kadence Security - Ne modifiez pas ou ne supprimez pas cette ligne
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/cache-manifest
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE text/vcard
+    AddOutputFilterByType DEFLATE text/vnd.rim.location.xloc
+    AddOutputFilterByType DEFLATE text/vtt
+    AddOutputFilterByType DEFLATE text/x-component
+    AddOutputFilterByType DEFLATE text/x-cross-domain-policy
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE application/ld+json
+    AddOutputFilterByType DEFLATE application/atom+xml
+    AddOutputFilterByType DEFLATE application/manifest+json
+    AddOutputFilterByType DEFLATE application/rdf+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/schema+json
+    AddOutputFilterByType DEFLATE application/vnd.geo+json
+    AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+    AddOutputFilterByType DEFLATE application/x-font-ttf
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/x-web-app-manifest+json
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE font/eot
+    AddOutputFilterByType DEFLATE font/opentype
+    AddOutputFilterByType DEFLATE image/bmp
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE image/vnd.microsoft.icon
+    AddOutputFilterByType DEFLATE image/x-icon
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css A2419200
+    ExpiresByType text/x-component A2419200
+    ExpiresByType application/x-javascript A2419200
+    ExpiresByType application/javascript A2419200
+    ExpiresByType text/javascript A2419200
+    ExpiresByType text/x-js A2419200
+    ExpiresByType text/html A3600
+    ExpiresByType text/richtext A3600
+    ExpiresByType image/svg+xml A3600
+    ExpiresByType text/plain A3600
+    ExpiresByType text/xsd A3600
+    ExpiresByType text/xsl A3600
+    ExpiresByType text/xml A3600
+    ExpiresByType video/asf A2419200
+    ExpiresByType video/avi A2419200
+    ExpiresByType image/bmp A2419200
+    ExpiresByType application/java A2419200
+    ExpiresByType video/divx A2419200
+    ExpiresByType application/msword A2419200
+    ExpiresByType application/vnd.ms-fontobject A2419200
+    ExpiresByType application/x-msdownload A2419200
+    ExpiresByType image/gif A2419200
+    ExpiresByType application/x-gzip A2419200
+    ExpiresByType image/x-icon A2419200
+    ExpiresByType image/jpeg A2419200
+    ExpiresByType application/json A2419200
+    ExpiresByType application/vnd.ms-access A2419200
+    ExpiresByType audio/midi A2419200
+    ExpiresByType video/quicktime A2419200
+    ExpiresByType audio/mpeg A2419200
+    ExpiresByType video/mp4 A2419200
+    ExpiresByType video/mpeg A2419200
+    ExpiresByType application/vnd.ms-project A2419200
+    ExpiresByType application/x-font-otf A2419200
+    ExpiresByType application/vnd.ms-opentype A2419200
+    ExpiresByType application/vnd.oasis.opendocument.database A2419200
+    ExpiresByType application/vnd.oasis.opendocument.chart A2419200
+    ExpiresByType application/vnd.oasis.opendocument.formula A2419200
+    ExpiresByType application/vnd.oasis.opendocument.graphics A2419200
+    ExpiresByType application/vnd.oasis.opendocument.presentation A2419200
+    ExpiresByType application/vnd.oasis.opendocument.spreadsheet A2419200
+    ExpiresByType application/vnd.oasis.opendocument.text A2419200
+    ExpiresByType audio/ogg A2419200
+    ExpiresByType application/pdf A2419200
+    ExpiresByType image/png A2419200
+    ExpiresByType application/vnd.ms-powerpoint A2419200
+    ExpiresByType audio/x-realaudio A2419200
+    ExpiresByType image/svg+xml A2419200
+    ExpiresByType application/x-shockwave-flash A2419200
+    ExpiresByType application/x-tar A2419200
+    ExpiresByType image/tiff A2419200
+    ExpiresByType application/x-font-ttf A2419200
+    ExpiresByType application/vnd.ms-opentype A2419200
+    ExpiresByType audio/wav A2419200
+    ExpiresByType audio/wma A2419200
+    ExpiresByType application/vnd.ms-write A2419200
+    ExpiresByType application/font-woff A2419200
+    ExpiresByType application/vnd.ms-excel A2419200
+    ExpiresByType application/zip A2419200
+</IfModule>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+    RewriteRule ^index\.php$ - [L]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule . /index.php [L]
+</IfModule>
+
+AddHandler x-mapp-php5.5  .php
+
+# BEGIN WordPress
+# Les directives (lignes) entre « BEGIN WordPress » et « END WordPress » sont générées
+# dynamiquement, et doivent être modifiées uniquement via les filtres WordPress.
+# Toute modification des directives situées entre ces marqueurs sera surchargée.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+
+# END WordPress

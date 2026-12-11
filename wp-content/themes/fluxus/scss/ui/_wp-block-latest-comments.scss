@@ -1,0 +1,33 @@
+.wp-block-latest-comments__comment-meta {
+  font-family: $font-family-sans;
+  font-size: 13px;
+}
+
+.wp-block-latest-comments__comment-author {
+  font-weight: bold;
+  font-style: normal;
+  font-size: 13px;
+
+  .entry-content & {
+    border: 0 none;
+  }
+}
+
+.wp-block-latest-comments__comment-date {
+  @extend %time-style;
+}
+
+.wp-block-latest-comments__comment-excerpt {
+  max-width: 500px;
+
+  p {
+    font-size: $secondary-text-font-size !important;
+    line-height: $secondary-text-line-height !important;
+  }
+}
+
+.wp-block-latest-comments__comment {
+  & + & {
+    margin-top: $gutter / 2;
+  }
+}

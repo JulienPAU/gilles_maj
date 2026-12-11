@@ -1,0 +1,503 @@
+/**
+ * General iPad layout.
+ * ------------------------------------------------------------------------
+ * Display mobile navigation.
+ * Turn horizontal layout into vertical.
+ */
+@media screen and (max-width: $breakpoint-vertical) {
+  .horizontal-page .site-header {
+    /**
+     * Browsers that do not support sticky should bring back
+     * site-header to flow on horizontal page gone vertical
+     */
+    position: static;
+  }
+
+  .site-header,
+  .horizontal-page .site-header {
+    position: sticky;
+    position: -webkit-sticky;
+    top: 0;
+  }
+
+  .scroll-y .site-header {
+    border-bottom: 1px solid #eaeaea;
+  }
+
+  .site-navigation {
+    display: none;
+  }
+
+  .logo-container {
+    /* Changes header layout */
+    width: 100%;
+    margin: 0;
+    border: 0;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /**
+   * Changes horizontal layout into vertical.
+   */
+  html.horizontal-page {
+    overflow-x: auto;
+    overflow-y: scroll;
+  }
+
+  html.horizontal-page body {
+    overflow: visible;
+  }
+
+  html.no-scroll {
+    overflow-y: hidden;
+  }
+
+  .horizontal-content {
+    white-space: normal;
+    margin-left: -$gutter / 4;
+    margin-right: -$gutter / 4;
+  }
+
+  .horizontal-content__item {
+    width: 50%;
+    margin: 0 0 $gutter / 2 0;
+    padding: 0 $gutter / 4;
+    box-sizing: border-box;
+  }
+
+  .horizontal-content__item--nav {
+    width: 100%;
+  }
+
+  .horizontal-content__item:last-child {
+    margin-bottom: 0;
+  }
+
+  .horizontal-media {
+    max-height: none;
+
+    .lazyload-component__image {
+      height: auto;
+      width: 100%;
+    }
+
+    .aspect__media {
+      position: static;
+      width: auto;
+      height: auto;
+    }
+
+    // In vertical layout aspect images no longer need
+    // placeholder image for stretching out the content.
+    // However <iframes /> still need it so we're leaving it for
+    // aspect--embed
+    &.aspect--video .aspect__placeholder,
+    &.aspect--image .aspect__placeholder {
+      display: none;
+    }
+  }
+
+  .horizontal-content__item-caption {
+    max-height: none;
+    margin-bottom: 16px;
+    background-color: transparent;
+    opacity: 1;
+    margin: $gutter / 4 0;
+    padding: 0;
+    position: static;
+  }
+
+  .horizontal-content__item--caption {
+    display: block;
+
+    .horizontal-media {
+      height: auto;
+      display: block;
+      max-height: none;
+    }
+  }
+
+  .horizontal-page .horizontal-content .horizontal-item {
+    margin: 0 0 10px;
+    display: block;
+    height: auto !important;
+  }
+
+  .horizontal-page .horizontal-content .horizontal-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .horizontal-page .horizontal-content .horizontal-item[style] {
+    height: auto !important;
+  }
+
+  .horizontal-page .scroll-container .overview {
+    position: static;
+    width: auto;
+  }
+
+  /**
+   * Makes page with sidebar full-width, puts sidebar at the end of the page.
+   */
+  .site--has-sidebar {
+    padding: 0;
+    flex-direction: column;
+  }
+
+  .site-content {
+    .site--has-sidebar & {
+      padding-left: 0;
+    }
+  }
+
+  .sidebar {
+    min-width: 100%;
+    border: 1px solid $color-border;
+    padding: round($gutter / 1.5) 0 0 0;
+    margin: 0 0 $gutter / 2 0;
+    overflow: hidden;
+    text-align: left;
+    order: 3;
+    margin-top: $gutter;
+
+    .single-fluxus_portfolio & {
+      border: 0 none;
+      padding-top: 0;
+      margin-top: 0;
+      order: 1;
+    }
+
+    .widget {
+      float: left;
+      padding: 0 $gutter / 1.5;
+      margin: 0 0 $gutter / 1.5;
+    }
+
+    .widget-title {
+      padding-top: 0;
+    }
+  }
+
+  .sidebar .archive-results-hgroup {
+    padding: 20px 20px 0;
+  }
+
+  .sidebar .decoration {
+    display: none;
+  }
+
+  .sidebar #s {
+    margin: 6px 0 0 0;
+  }
+
+  #fluxus-customize {
+    display: none !important;
+  }
+
+  /**
+   * Blog. Changes horizontal layout into vertical.
+   */
+  .horizontal-posts .site-footer {
+    position: absolute;
+    bottom: auto;
+  }
+
+  .horizontal-posts .site-footer-push {
+    display: block;
+  }
+
+  .horizontal-posts .site,
+  .horizontal-posts .site[style] {
+    height: auto !important;
+    top: 0 !important;
+  }
+
+  .horizontal-posts .post {
+    margin-bottom: $gutter;
+  }
+
+  .horizontal-posts .post[style] {
+    height: auto !important;
+    width: 100% !important;
+  }
+
+  .horizontal-posts .navigation-paging {
+    margin: 0;
+    padding: 20px 0;
+    width: 100%;
+  }
+
+  .entry-navigation .post-navigation {
+    float: none;
+    border: 0 none;
+    padding-left: 0;
+    overflow: hidden;
+  }
+
+  .entry-navigation .entry-tags {
+    float: none;
+  }
+
+  .post-image .cover p {
+    font-size: 13px;
+  }
+
+  /**
+   * Page: Portfolio Horizontal
+   */
+  .horizontal-navigation {
+    min-width: 0;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    padding-left: 0;
+    padding-right: 0;
+    padding-bottom: 0;
+  }
+
+  .horizontal-content__item--nav {
+    width: 100%;
+  }
+
+  .single-fluxus_portfolio .site-footer,
+  .tax-fluxus-project-type .site-footer,
+  .page-template-template-portfolio-php .site-footer {
+    position: absolute;
+    bottom: auto;
+  }
+
+  .single-fluxus_portfolio .site-footer-push,
+  .tax-fluxus-project-type .site-footer-push,
+  .page-template-template-portfolio-php .site-footer-push {
+    display: block;
+  }
+
+  .single-fluxus_portfolio .site,
+  .single-fluxus_portfolio .site[style],
+  .page-template-template-portfolio-php .site,
+  .page-template-template-portfolio-php .site[style],
+  .horizontal-page .tax-fluxus-project-type .site,
+  .horizontal-page .tax-fluxus-project-type .site[style] {
+    height: auto !important;
+    top: 0 !important;
+  }
+
+  .single-fluxus_portfolio[style] {
+    width: 100% !important;
+  }
+
+  .project .preview,
+  .project .preview[style] {
+    height: auto !important;
+  }
+
+  .project .featured-image,
+  .project .featured-image[style] {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .project-image__media[style] {
+    height: auto !important;
+  }
+
+  .horizontal-media img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .project {
+    .info {
+      padding-bottom: $gutter;
+    }
+
+    .hover-box {
+      display: none;
+    }
+
+    .entry-title + .entry-tags {
+      margin-top: 0;
+    }
+  }
+
+  .single-fluxus_portfolio .site {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .single-fluxus_portfolio .sidebar .widget {
+    padding: 0;
+    float: none;
+  }
+
+  .project-image figcaption {
+    position: relative;
+    bottom: 0;
+    right: 0;
+    margin: 5px 0 0 0;
+  }
+
+  /**
+   * Page: Full Page Slider
+   */
+  .project-title__heading {
+    font-size: 30px;
+  }
+
+  .slide .style-default .slide-title {
+    margin: 0 0 25px;
+  }
+
+  .slide .style-default .slide-title {
+    font-size: 24px;
+  }
+
+  .slide .style-default .slide-subtitle {
+    font-size: 12px;
+    margin: 0 0 5px;
+  }
+
+  .slider .slide .info .decoration {
+    margin-top: -11px;
+  }
+
+  .slide .style-default .description {
+    font-size: 12px;
+  }
+
+  .slider .info {
+    width: 240px;
+  }
+
+  .slide .style-default .button {
+    line-height: 26px;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: bold;
+  }
+
+  .slider-button-next,
+  .slider-button-prev {
+    height: 41px;
+    width: 34px;
+  }
+
+  .slider-navigation a span {
+    display: none !important;
+  }
+
+  .slider-navigation a {
+    width: 5px;
+    height: 5px;
+    border-width: 1px;
+  }
+
+  /* Footer */
+  .horizontal-page .site-footer {
+    position: absolute;
+    bottom: auto;
+  }
+
+  .horizontal-page .site-footer-push {
+    display: block;
+  }
+
+  .site-footer {
+    text-align: center;
+    padding: 16px 20px 20px;
+    position: relative;
+  }
+
+  .share-widget--footer {
+    float: none;
+    display: inline-block;
+    margin: 0 0 10px;
+    height: 21px;
+
+    &[style] {
+      display: inline-block !important;
+    }
+  }
+
+  .site-footer .social-networks {
+    float: none;
+    display: block;
+    text-align: center;
+  }
+
+  .site-footer .social-networks .icon-social {
+    float: none;
+    display: inline-block;
+    margin: 0 5px;
+  }
+
+  .site-footer .footer-links {
+    float: none;
+  }
+
+  .site-footer .footer-navigation {
+    float: none;
+    text-align: center;
+    margin: 0;
+    padding: 10px 0;
+  }
+
+  .site-footer .footer-navigation li {
+    margin: 0 8px;
+    display: inline-block;
+    float: none;
+  }
+
+  .site-footer .footer-links .credits {
+    float: none;
+    font-size: 11px;
+    padding: $gutter / 2 0;
+    margin: 0;
+  }
+
+  .footer-links .credits:before,
+  .footer-navigation li:before {
+    display: none;
+  }
+  /* END Footer */
+
+  /* Hide footer in Full Page Slider and 404 */
+  html.horizontal-page.no-scroll {
+    #page-wrapper,
+    .site {
+      margin: 0;
+    }
+
+    .site-footer,
+    .site-footer-push {
+      display: none;
+    }
+  }
+
+  .captioned-media__caption {
+    position: relative;
+    bottom: 0;
+    max-height: none;
+  }
+
+  .fixed-width-container {
+    max-width: none;
+  }
+
+  .vertical__post {
+    & + & {
+      margin-top: 0;
+    }
+
+    & + &:before {
+      display: none;
+    }
+  }
+
+  .vertical__post--navigation {
+    padding-top: 0 !important;
+  }
+}

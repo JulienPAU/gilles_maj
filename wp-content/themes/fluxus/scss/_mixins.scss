@@ -1,0 +1,251 @@
+@import 'ui/mixins/button';
+@import 'ui/mixins/input';
+@import 'ui/mixins/cite';
+@import 'ui/mixins/quote-circle';
+
+// UI Mixins
+@import 'ui/mixins/wp-block-categories';
+@import 'ui/mixins/wp-block-calendar';
+@import 'ui/mixins/wp-block-archives';
+@import 'ui/mixins/wp-block-verse';
+@import 'ui/mixins/wp-block-pullquote';
+@import 'ui/mixins/wp-block-separator';
+@import 'ui/mixins/wp-block-latest-posts';
+@import 'ui/mixins/wp-block-social-links';
+@import 'ui/mixins/wp-block-buttons';
+
+// stylelint-disable property-blacklist
+@mixin translate-into-middle-y {
+  transform: translate3d(0, -50%, 0);
+}
+
+@mixin translate-into-middle-x {
+  transform: translate3d(-50%, 0, 0);
+}
+
+@mixin translate-into-middle {
+  transform: translate3d(-50%, -50%, 0);
+}
+
+@mixin link {
+  text-decoration: none;
+  border-bottom: 1px solid $color-link-border;
+
+  &:hover {
+    border-color: currentColor;
+  }
+
+  &:focus {
+    border-color: $color-dimmer;
+    color: $color-dimmer;
+  }
+}
+
+@mixin button--small {
+  @include button;
+  font-size: 11px;
+  padding: 4px 8px 5px;
+}
+
+@mixin decoration {
+  width: 15px;
+  height: 2px;
+  background-color: $color-dark;
+  background-color: currentColor;
+  vertical-align: middle;
+}
+
+@mixin entry-content-headlines {
+  h1 {
+    @extend %entry-content-headline;
+    font-size: 27px;
+  }
+
+  h2 {
+    @extend %entry-content-headline;
+    font-size: 24px;
+  }
+
+  h3 {
+    @extend %entry-content-headline;
+    font-size: 21px;
+  }
+
+  h4 {
+    @extend %entry-content-headline;
+    font-size: 16px;
+  }
+
+  h5 {
+    @extend %entry-content-headline;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  h6 {
+    @extend %entry-content-headline;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+@mixin caption {
+  color: $color-dimmer;
+  font: 300 14px/1.45em $font-family-sans;
+
+  a {
+    @include transition();
+    color: currentColor;
+    text-decoration: none;
+    border-bottom: 1px solid;
+
+    &:hover {
+      color: $color-dark;
+      border-bottom-color: $color-dark;
+    }
+  }
+}
+
+@mixin entry-content-lists {
+  ul,
+  ol {
+    @extend %list;
+  }
+
+  dl {
+    margin-top: 0;
+    @extend %bottom-margin;
+  }
+
+  address {
+    @extend %bottom-margin;
+  }
+
+  li + li {
+    margin-top: round($gutter / 3);
+  }
+
+  ul ul,
+  ul ol,
+  ol ol,
+  ol ul {
+    margin: ($gutter / 4) 0 $gutter / 2 $gutter / 2;
+  }
+
+  li ul,
+  li ol {
+    padding-left: 0;
+    list-style-type: circle;
+  }
+}
+
+@mixin wp-block-cover {
+  font-family: $font-family-sans;
+  text-transform: uppercase;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+}
+
+@mixin wp-block-table {
+  margin-bottom: $gutter / 2;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-family: $font-family-sans;
+
+  thead {
+    text-transform: uppercase;
+
+    td,
+    th {
+      font-weight: 700;
+    }
+  }
+
+  td,
+  th {
+    border: 1px solid $color-border;
+    padding: 6px 15px;
+  }
+
+  tfoot {
+    color: $color-dimmer;
+  }
+}
+
+@mixin wp-block-file {
+  .wp-block-file__textlink,
+  a {
+    font-family: $font-family-sans;
+    border-bottom: 0 none;
+    font-weight: bold;
+    font-size: 13px;
+  }
+
+  .wp-block-file__button,
+  // a.wp-block-file__button Needed to override WP default style
+  a.wp-block-file__button {
+    border-radius: 0;
+    color: $color-button;
+    margin-left: $gutter / 2;
+
+    &:hover {
+      background-color: $color-button-background-hover;
+      color: $color-button-hover;
+    }
+
+    &:focus {
+      color: $color-button-background-focus;
+    }
+  }
+}
+
+@mixin wp-block-code {
+  border-style: solid;
+  border-radius: 0;
+  padding: $gutter / 2;
+
+  code {
+    font-family: $font-family-mono;
+    background: none;
+    line-height: 1.5;
+    display: block;
+  }
+}
+
+@mixin entry-content-code {
+  font: 15px Monaco, Consolas, 'Andale Mono', 'DejaVu Sans Mono', monospace;
+  background-color: $color-gray-100;
+  padding: 2px 4px;
+  border-radius: 2px;
+  color: $color-dark;
+  font-size: inherit;
+}
+
+//
+// Contrast color plugin
+//
+@function brightness($color) {
+  @return (red($color) + green($color) + blue($color)) / (255 * 3);
+}
+
+@function brightness_ratio($base, $color) {
+  @return abs(brightness($base) - brightness($color));
+}
+
+@function contrast($base, $color1: white, $color2: black) {
+  @return if(
+    brightness_ratio($base, $color1) > brightness_ratio($base, $color2),
+    $color1,
+    $color2
+  );
+}
+
+@function contrast-fade($base, $percent: 10%) {
+  @return contrast($base, lighten($base, $percent), darken($base, $percent));
+}
+
+@function contrast-increase($base, $percent: 10%) {
+  @return contrast($base, darken($base, $percent), lighten($base, $percent));
+}

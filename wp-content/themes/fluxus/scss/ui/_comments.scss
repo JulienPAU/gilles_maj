@@ -1,0 +1,212 @@
+.comments-area {
+  margin: $gutter 0 0 0;
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  .children {
+    margin-top: -$gutter;
+    margin-left: $gutter;
+    padding-left: $gutter / 2;
+    border-left: 1px solid $color-border;
+  }
+}
+
+.comments-title {
+  text-align: left;
+  margin: 0 0 20px;
+}
+
+.comment-author-info {
+  padding: 0 0 0 88px;
+}
+
+.comment-author {
+  min-height: $avatar-size;
+  padding: 0 0 8px 0;
+
+  .avatar {
+    border-radius: 100%;
+    position: absolute;
+    width: $avatar-size;
+    height: auto;
+  }
+}
+
+.bypostauthor-icon {
+  position: relative;
+  top: -1px;
+  font-size: 11px;
+  line-height: 1em;
+  color: $color-dim;
+  margin-left: $gutter / 4;
+  text-transform: uppercase;
+  font-weight: bold;
+
+  &:before {
+    content: ' ';
+    position: relative;
+    top: 1px;
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 100%;
+    background-color: $color-accent;
+    margin-right: 4px;
+  }
+}
+
+.comment-meta {
+  font-size: 13px;
+  line-height: 1em;
+}
+
+.comment-actions {
+  margin: $gutter / 4 0 0;
+  overflow: hidden;
+}
+
+#cancel-comment-reply-link,
+.comment-actions a {
+  @include button--small();
+}
+
+.comment-content {
+  font-family: $font-family-serif;
+  font-size: $secondary-text-font-size;
+  line-height: $secondary-text-line-height;
+  max-width: 500px;
+
+  p {
+    margin-bottom: $gutter / 2;
+    line-height: 2;
+  }
+}
+
+.comment {
+  margin-bottom: $gutter * 2;
+
+  footer em {
+    font-style: normal;
+    font-style: normal;
+    font-size: 13px;
+    color: $color-dimmer;
+    border: 1px solid $color-border;
+    padding: 5px 10px;
+  }
+}
+
+.form-allowed-tags {
+  font-size: 12px;
+  color: #666;
+  padding: 10px 10px 10px 0;
+
+  code {
+    font-size: 11px;
+  }
+}
+
+.comment-reply-title {
+  font-size: 13px;
+  text-transform: uppercase;
+  margin: 0 0 $gutter / 2;
+  font-weight: bold;
+
+  small {
+    float: right;
+    font-size: 1em;
+  }
+}
+
+.logged-in-as {
+  font: normal 16px/25px $font-family-serif;
+  margin: 0 0 10px;
+  background: #fbf3d8;
+  border: 1px solid #ede3c8;
+  padding: 8px 16px;
+  a {
+    border-bottom: 1px solid #333;
+    &:hover {
+      border-bottom-color: #ccc;
+    }
+  }
+}
+
+.comment-respond {
+  padding: $gutter / 1.5;
+  border-top: 2px solid $color-dark;
+  background: $color-background-placeholder;
+}
+
+.comment-form {
+  color: #757575;
+
+  label {
+    font-size: 13px;
+  }
+
+  .required {
+    font-size: 16px;
+    color: #f00;
+    font-weight: bold;
+    line-height: 1;
+  }
+}
+
+.comment-form-author,
+.comment-form-email,
+.comment-form-url,
+.comment-form-cookies-consent {
+  display: flex;
+  margin-bottom: $gutter / 2;
+  align-items: center;
+
+  label {
+    width: 100%;
+    max-width: 150px;
+  }
+}
+
+.comment-form-comment {
+  margin-bottom: $gutter / 2;
+
+  label {
+    margin-bottom: $gutter / 4;
+    margin-top: $gutter / 4;
+    display: block;
+  }
+}
+
+.comment-form-cookies-consent {
+  label {
+    max-width: none;
+  }
+  input {
+    margin-right: $gutter / 4;
+  }
+}
+
+.comment-notes {
+  font-size: 13px;
+}
+
+.comment-navigation {
+  margin: $gutter 0;
+}
+
+/**
+ * JetPack comment plugin styling fixes.
+ */
+.comment-subscription-form {
+  margin-top: 10px;
+
+  input {
+    margin: 3px 0 0 0;
+  }
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}

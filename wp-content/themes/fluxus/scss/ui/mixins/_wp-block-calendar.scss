@@ -1,0 +1,48 @@
+@mixin wp-block-calendar {
+  border-collapse: collapse;
+  font-size: 13px;
+  font-weight: normal;
+
+  th,
+  td {
+    border: 1px solid $color-border;
+    text-align: center;
+    color: $color-dimmer;
+  }
+
+  th {
+    color: #666;
+    background: #f5f5f5;
+    font-weight: normal;
+  }
+
+  tbody td a {
+    background: $color-accent;
+    display: block;
+
+    &:hover {
+      background: $color-dark;
+      color: #fff;
+    }
+  }
+
+  caption {
+    text-align: right;
+    padding: 0 0 5px 0;
+    color: #ccc;
+  }
+
+  #prev {
+    border-right: 0 none;
+  }
+
+  #next {
+    border-left: 0 none;
+    border-right: 1px solid $color-border;
+  }
+
+  tfoot .pad {
+    border-left: 0 none;
+    border-right: 0 none;
+  }
+}

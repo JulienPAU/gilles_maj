@@ -1,0 +1,16 @@
+.slash {
+  background: url(./images/slash@2x.png) no-repeat;
+  background-size: auto 100%;
+  height: $slash-height;
+  width: 15px;
+  display: inline-block;
+
+  @media #{$media-sm} {
+    height: 21px;
+  }
+}
+
+.slash-text {
+  display: flex;
+  align-items: center;
+}

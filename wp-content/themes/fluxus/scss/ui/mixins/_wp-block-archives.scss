@@ -1,0 +1,20 @@
+@mixin wp-block-archives {
+  @extend %list;
+
+  li + li {
+    margin-top: 0;
+  }
+
+  &.wp-block-archives-dropdown {
+    margin-left: 0;
+  }
+
+  .wp-block-archives__post-count {
+    @extend %post-count;
+  }
+
+  &.aligncenter {
+    text-align: center;
+    list-style: none;
+  }
+}

@@ -1,0 +1,12 @@
+@mixin wp-block-latest-posts {
+  @extend %bottom-margin;
+  @extend %list;
+
+  li + li {
+    margin-top: 0;
+  }
+
+  .wp-block-latest-posts__post-date {
+    @extend %time-style;
+  }
+}

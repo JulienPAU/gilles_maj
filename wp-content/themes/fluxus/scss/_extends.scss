@@ -1,0 +1,93 @@
+%pseudo-border-top {
+  content: ' ';
+  width: 100%;
+  height: 0;
+  border-top: 1px solid $color-border;
+  display: block;
+  position: absolute;
+}
+
+%entry-content-headline {
+  font-family: $font-family-sans;
+  line-height: 1.4em;
+  margin-bottom: $gutter / 2;
+
+  p + & {
+    margin-top: $gutter;
+  }
+}
+
+%standfirst-paragraph-style {
+  font-family: $font-family-sans;
+  font-size: $standfirst-font-size;
+  line-height: $standfirst-line-height;
+  font-weight: 300;
+}
+
+%bottom-margin {
+  margin-bottom: $gutter / 2;
+}
+
+%time-style {
+  font-family: $font-family-sans;
+  text-transform: none;
+  color: $color-dim;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+%absolute-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+%title {
+  font: 700 #{$title-font-size} $font-family-sans;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  word-wrap: break-word;
+}
+
+%wp-block-preformatted {
+  font-family: $font-family-mono;
+  font-size: 13px;
+  line-height: 1.3;
+  margin: 0 0 $gutter / 2;
+  padding: 1.6em;
+  overflow: auto;
+  max-width: 100%;
+  color: $color-dark;
+  border: 1px dashed $color-border;
+  white-space: pre-wrap;
+  background-color: $color-white;
+}
+
+%ul-widget-in-content {
+  list-style: none;
+  margin-left: 0 !important;
+}
+
+%list {
+  margin: 0 0 $gutter / 2 $gutter;
+  padding-left: 0;
+}
+
+%post-count {
+  position: relative;
+  margin-left: 4px;
+  top: -1px;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+%widget-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  font-family: $font-family-sans;
+}

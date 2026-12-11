@@ -1,0 +1,139 @@
+@import 'ui/wp-block-gallery';
+@import 'ui/wp-block-spacer';
+@import 'ui/wp-block-quote';
+@import 'ui/wp-block-latest-comments';
+@import 'ui/wp-block-search';
+
+.has-drop-cap:not(:focus)::first-letter {
+  font-size: $gutter * 2;
+  line-height: 54px;
+  margin: 6px 4px 0 0;
+}
+
+.has-drop-cap:not(:focus)::after {
+  padding-top: 0;
+}
+
+.wp-block-audio {
+  @extend %bottom-margin;
+}
+
+.wp-block-file {
+  @extend %bottom-margin;
+
+  &:hover {
+    a {
+      border-color: currentColor;
+    }
+  }
+}
+
+.wp-block-video {
+  @extend %bottom-margin;
+
+  figcaption {
+    margin-top: 0;
+  }
+}
+
+.wp-block-embed {
+  @extend %bottom-margin;
+}
+
+.wp-block-embed__wrapper {
+  .instagram-media,
+  .instagram-media[style],
+  .twitter-tweet,
+  .twitter-tweet[style] {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .instagram-media,
+  .instagram-media[style] {
+    max-width: 300px !important;
+  }
+}
+
+.wp-block-latest-comments {
+  @extend %bottom-margin;
+  @extend %ul-widget-in-content;
+}
+
+.wp-block-media-text {
+  @extend %bottom-margin;
+}
+
+.wp-block-separator,
+hr {
+  @include wp-block-separator();
+}
+
+.wp-block-preformatted {
+  @extend %wp-block-preformatted;
+}
+
+.wp-block-cover {
+  @include wp-block-cover;
+}
+
+.wp-block-file {
+  @include wp-block-file;
+}
+
+.wp-block-code {
+  @include wp-block-code;
+  margin-top: 0;
+  margin-bottom: $gutter / 2;
+}
+
+.wp-block-pullquote {
+  @include wp-block-pullquote();
+}
+
+.wp-block-verse {
+  @include wp-block-verse();
+}
+
+.wp-block-button {
+  @extend %bottom-margin;
+}
+
+.wp-block-button__link {
+  @include button-core();
+
+  &:not(.has-text-color) {
+    @include button-text-color();
+  }
+
+  &:not(.has-background) {
+    @include button-background-color();
+  }
+}
+
+// wp-block-archives
+.wp-block-archives {
+  @include wp-block-archives();
+}
+
+// wp-block-calender
+.wp-block-calendar table,
+#wp-calender {
+  @include wp-block-calendar();
+}
+
+.wp-block-categories {
+  @include wp-block-categories();
+}
+
+.wp-block-latest-posts {
+  @include wp-block-latest-posts();
+}
+
+.wp-block-social-links {
+  @include wp-block-social-links();
+}
+
+.wp-block-buttons {
+  @include wp-block-buttons();
+}

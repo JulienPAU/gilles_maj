@@ -1,0 +1,35 @@
+.wp-block-search {
+  @extend %bottom-margin;
+  max-width: 400px;
+}
+
+@if $editor {
+  .wp-block-search__label .editor-rich-text__editable {
+    @extend %widget-title;
+  }
+
+  .wp-block-search__button {
+    @include button();
+    box-shadow: none;
+
+    .editor-rich-text__editable {
+      font-family: $font-family-sans;
+      padding: 0;
+      line-height: inherit;
+      font-size: inherit;
+    }
+  }
+
+  .wp-block-search__input {
+    @include input();
+  }
+} @else {
+  .wp-block-search__label {
+    @extend %widget-title;
+  }
+}
+
+.wp-block-search__input {
+  padding-left: $gutter / 4;
+  padding-right: $gutter / 4;
+}

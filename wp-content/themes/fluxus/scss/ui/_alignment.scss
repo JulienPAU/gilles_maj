@@ -1,0 +1,24 @@
+/**
+ * Alignment
+ */
+.alignleft,
+.aligncenter,
+.alignright {
+  display: block;
+  margin-bottom: $gutter / 2 !important;
+}
+
+.alignleft {
+  float: left;
+  margin-right: $gutter / 2 !important;
+}
+
+.alignright {
+  float: right;
+  margin-left: $gutter / 2 !important;
+}
+
+.aligncenter {
+  clear: both;
+  margin: 0 auto !important;
+}

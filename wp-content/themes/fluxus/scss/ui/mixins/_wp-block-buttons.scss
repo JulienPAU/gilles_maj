@@ -1,0 +1,11 @@
+@mixin wp-block-buttons {
+  @extend %bottom-margin;
+
+  .wp-block-button {
+    margin: 0;
+  }
+
+  .wp-block-button + .wp-block-button {
+    margin-left: $gutter / 2;
+  }
+}

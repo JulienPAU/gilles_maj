@@ -1,0 +1,65 @@
+.site-navigation .active > a,
+.site-navigation .current-menu-item > a,
+.site-navigation .current-menu-item > a:hover,
+.site-navigation .current-menu-ancestor > a,
+.site-navigation .active .current-fluxus-project-type-ancestor > a,
+.site-navigation .current-menu-parent > a,
+.current-fluxus_portfolio-parent > a,
+.navigation-paging .paging .current,
+.slide .style-default .button:hover,
+.slider-navigation li a.active,
+.slider-navigation li a:hover,
+.page-contacts .entry-content .button,
+#close-map,
+.tooltip,
+.fluxus-lightbox__btn,
+.page-contacts .entry-content .button:hover,
+#close-map:hover,
+.button--accent {
+  background-color: @css_accent_color;
+  color: @css_accent_alt_color;
+}
+
+.button--accent:hover {
+  background-color: contrast(
+    @css_accent_color,
+    lighten(@css_accent_color, 10%),
+    darken(@css_accent_color, 10%)
+  );
+  color: contrast(
+    @css_accent_alt_color,
+    lighten(@css_accent_alt_color, 10%),
+    darken(@css_accent_alt_color, 10%)
+  );
+}
+
+.reveal-modal,
+.paging .current {
+  border-color: @css_accent_color;
+}
+
+.tooltip:after {
+  border-top-color: @css_accent_color;
+}
+
+.other-projects__item--active .other-projects__item-overlay {
+  background: fade(@css_accent_color, 30%);
+  color: contrast(fade(@css_accent_color, 30%), #000, #fff);
+}
+
+.fluxus-loading__indicator,
+.fluxus-lightbox__status,
+.paging .current,
+.sticky-indicator,
+.bypostauthor-icon:before {
+  background-color: @css_accent_color;
+}
+
+.entry-content blockquote:before {
+  background-color: @css_accent_color;
+  color: @css_accent_alt_color;
+}
+
+.swiper-pagination-bullet-active .double-circle__top {
+  stroke: @css_accent_color;
+}

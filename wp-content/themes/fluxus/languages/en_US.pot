@@ -1,0 +1,1805 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Fluxus\n"
+"POT-Creation-Date: 2019-06-23 18:53+0200\n"
+"PO-Revision-Date: 2019-01-17 17:01+0100\n"
+"Last-Translator: InTheme <contact@inthe.me>\n"
+"Language-Team: inTheme <contact@inthe.me>\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2.1\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-KeywordsList: __;_e;__ngettext:1,2;_n:1,2;__ngettext_noop:1,2;"
+"_n_noop:1,2;_c,_nc:4c,1,2;_x:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_ex:1,2c;"
+"esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: 404.php:29
+msgid "Page Not found"
+msgstr ""
+
+#: 404.php:32
+msgid "Page you are trying to access could not be found. Maybe try searching?"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:11
+msgid "Page Media"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:94
+msgid "Add Media"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:97
+msgid "Add Embed Code"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:108
+msgid "Image"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:109
+#: inc/post-formats/video.php:87
+msgid "Video"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:110
+msgid "Embed"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:111
+msgid "Change image"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:112
+msgid "Change video"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:113
+msgid "Edit details »"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:114
+msgid "Hide details «"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:115
+#: admin/project-media-meta-box/class-project-media-meta-box.php:188
+msgid "Featured"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:116
+msgid ""
+"Featured item is used to represent the project on horizontal and grid "
+"portfolios."
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:117
+#: inc/post-formats/link.php:103
+msgid "Description"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:118 template-contacts.php:122
+msgid "Close"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:119
+#: admin/media-meta-box/class-media-meta-box.php:125
+#: inc/options-framework/includes/class-options-media-uploader.php:68
+#: inc/options-framework/includes/class-options-media-uploader.php:120
+msgid "Remove"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:120
+#: admin/media-meta-box/class-media-meta-box.php:123
+msgid "Published"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:121
+msgid "Only published items appear on website."
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:122
+msgid "Not published"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:124
+msgid "Embed code"
+msgstr ""
+
+#: admin/media-meta-box/class-media-meta-box.php:126
+msgid "Unknown format"
+msgstr ""
+
+#: admin/options-meta-box/class-options-meta-box.php:17
+msgid "Options"
+msgstr ""
+
+#: admin/options-meta-box/class-options-meta-box.php:68
+#: admin/options-meta-box/class-options-meta-box.php:85
+msgid "No options specified."
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:9
+msgid "Project Media"
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:186
+#: admin/slider-meta-box/class-slider-meta-box.php:278 inc/contacts.php:104
+#: inc/portfolio/class-portfolio-project-admin.php:53
+#: inc/post-formats/link.php:97
+msgid "Title"
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:187
+msgid ""
+"Title to be displayed at the bottom of the image. You can use HTML to "
+"include links."
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:189
+msgid ""
+"Featured image will be used as thumbnail on Grid Portfolio and Horizontal "
+"Portfolio. Tip: You can feature unpublished image if you want to have a "
+"thumbnail that is now shown inside the project."
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:190
+msgid "Not published items do not appear on project page."
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:191
+msgid "Loop mode"
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:192
+msgid "Hides player controls, mutes and autoplays video."
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:193
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:71
+msgid "Autoplay"
+msgstr ""
+
+#: admin/project-media-meta-box/class-project-media-meta-box.php:194
+msgid "Attempts to autoplay video."
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:105
+msgid "Slider Media"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:279
+msgid "Subtitle"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:280 inc/contacts.php:105
+#: inc/portfolio/class-portfolio-project-admin.php:54
+msgid "Content"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:281
+msgid "Button Settings"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:282
+msgid "Button Label"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:283
+msgid "Link to project"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:284
+msgid "Custom URL"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:285
+msgid "If custom URL is provided then \"Link to project\" setting is ignored."
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:286
+msgid "Appearance"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:287
+#: inc/post-formats/quote.php:83
+msgid "Text color"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:288
+msgid "Choose one that contrasts well with background image."
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:289
+msgid "Style"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:290
+#: inc/portfolio/project-type.php:62 inc/portfolio/project-type.php:69
+#: inc/portfolio/project-type.php:76 inc/portfolio/project-type.php:105
+msgid "Default"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:291
+msgid "Aligned to left"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:292
+msgid "Content position & size"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:293
+msgid "Configure custom position & size"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:294
+msgid ""
+"Note that any unsaved changes will not be visible when setting custom "
+"position."
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:295
+msgid "Fill mode"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:296
+msgid "Background overlay"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:297
+msgid "Center"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:298
+msgid "Custom"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:299
+msgid "Crop bottom"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:300
+msgid "Crop top and bottom"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:301
+msgid "Crop top"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:302
+msgid "Fit (padding will appear)"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:303
+msgid "Dark"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:304
+msgid "Dark (x2)"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:305
+msgid "Dark (under content only)"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:306
+msgid "Dark (solid, under under only)"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:307
+msgid "Light"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:308
+msgid "Light (x2)"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:309
+msgid "Light (under content only)"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:310
+msgid "Light (solid, under content only)"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:311
+msgid "Embed Options"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:312
+msgid "Use as background video"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:313
+msgid ""
+"Disable if you want to show your embed code as is. This will prevent any "
+"other options."
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:314
+msgid "Select image"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:315
+msgid "Remove image"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:316
+msgid "Poster image"
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:317
+msgid ""
+"Image shown when video cannot be played. On iOS YouTube and Vimeo poster "
+"image will be shown because videos cannot be autoplayed. Poster image is "
+"also shown while video is loading."
+msgstr ""
+
+#: admin/slider-meta-box/class-slider-meta-box.php:318
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:49
+msgid "None"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:34
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:47
+msgid "Slide"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:35
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:48
+msgid "Fade"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:36
+msgid "Cube"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:37
+msgid "Coverflow"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:38
+msgid "Flip"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:72
+msgid ""
+"If enabled slider will automatically change slides. It will stop if user "
+"interacts with slider."
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:73
+msgid "Slide change interval"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:74
+msgid "Delay in seconds between slides when autoplay is on."
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:75
+msgid "Animation"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:76
+msgid "Content animation"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:77
+msgid "Show pagination"
+msgstr ""
+
+#: admin/slider-options-meta-box/class-slider-options-meta-box.php:78
+msgid "Show navigation arrows"
+msgstr ""
+
+#: comments.php:31 inc/template-tags.php:351
+#, php-format
+msgid "1 comment"
+msgid_plural "%1$s comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:51
+msgid "Comment navigation"
+msgstr ""
+
+#: comments.php:53
+msgid "Older Comments"
+msgstr ""
+
+#: comments.php:54
+msgid "Newer Comments"
+msgstr ""
+
+#: comments.php:65
+msgid "Comments are closed."
+msgstr ""
+
+#: content-box.php:32 single-fluxus_portfolio.php:201
+msgid "View"
+msgstr ""
+
+#: content-page.php:25
+msgid "Cover image"
+msgstr ""
+
+#: content-page.php:52 image.php:42
+msgid "Pages:"
+msgstr ""
+
+#: content-page.php:55 content-single.php:120 image.php:44
+#: inc/template-tags.php:262 inc/template-tags.php:292
+msgid "Edit"
+msgstr ""
+
+#: content-single.php:56
+#, php-format
+msgid "posted in %s"
+msgstr ""
+
+#: content-single.php:128
+msgid "tagged with"
+msgstr ""
+
+#: content.php:25
+#, php-format
+msgid "Read more about %s"
+msgstr ""
+
+#: content.php:68
+#, php-format
+msgid "Permalink to %s"
+msgstr ""
+
+#: content.php:76
+msgid "Sticky post"
+msgstr ""
+
+#: footer.php:47
+#, php-format
+msgid "Use arrows %s for navigation"
+msgstr ""
+
+#: functions.php:86
+msgid "Your custom PHP code"
+msgstr ""
+
+#: functions.php:87
+msgid "Your custom CSS code"
+msgstr ""
+
+#: functions.php:88
+msgid "Your custom JS code"
+msgstr ""
+
+#: functions.php:117 lib/class-tgm-plugin-activation.php:334
+msgid "Install Required Plugins"
+msgstr ""
+
+#: functions.php:118
+msgid "Install Fluxus Compatible Plugins"
+msgstr ""
+
+#: functions.php:179
+msgid "Header Primary Menu"
+msgstr ""
+
+#: functions.php:180
+msgid "Header Secondary Menu"
+msgstr ""
+
+#: functions.php:181
+msgid "Footer Primary Menu"
+msgstr ""
+
+#: inc/contacts.php:48
+msgid "Google Maps API"
+msgstr ""
+
+#: inc/contacts.php:53
+#, php-format
+msgid ""
+"Google Maps API (standard) key is needed for maps to work. Get it for free "
+"from %s."
+msgstr ""
+
+#: inc/contacts.php:58
+msgid "Map center position"
+msgstr ""
+
+#: inc/contacts.php:61
+msgid "Latitude"
+msgstr ""
+
+#: inc/contacts.php:67
+#, php-format
+msgid ""
+"Latitude and longitude of the point that will be in the center of the map. "
+"Use %s to get the coordinates."
+msgstr ""
+
+#: inc/contacts.php:72
+msgid "Longitude"
+msgstr ""
+
+#: inc/contacts.php:79
+msgid "Map icon"
+msgstr ""
+
+#: inc/contacts.php:81 inc/contacts.php:87
+msgid "Icon latitude"
+msgstr ""
+
+#: inc/contacts.php:93
+msgid "Icon image URL"
+msgstr ""
+
+#: inc/contacts.php:100
+msgid "Contacts information"
+msgstr ""
+
+#: inc/contacts.php:123
+msgid "To add contact information enter the title and content fields below."
+msgstr ""
+
+#: inc/contacts.php:132
+msgid "Add contact information"
+msgstr ""
+
+#: inc/contacts.php:211
+msgid "Contacts Page"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:74
+msgid "Logos"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:129
+msgid "Site logo"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:130
+msgid ""
+"Your logo displayed in top left corner of every page. Logo will be displayed "
+"at half size to ensure high quality. Logo width should not be larger than "
+"336px."
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:143
+msgid "Show tagline below logo"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:157
+msgid "Mobile Menu Image"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:158
+msgid ""
+"Upload a 640x427 sized image that will be used as background in the mobile "
+"menu."
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:171
+msgid "Facebook Image"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:172
+msgid ""
+"Image used on Facebook timeline when someone likes your website. When the "
+"visitor likes a content page (eg. blog post or a project) then this image "
+"will be ignored and images in content will be used. Recommended size "
+"1500x1500 (minimum 200x200)"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:189
+msgid "Colors"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:192
+msgid "Choose a predefined skin or tune each color one by one."
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:245
+msgid "Skin"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:262
+msgid "Accent Color"
+msgstr ""
+
+#: inc/customize/class-fluxus-customize.php:273
+msgid "Alternative Accent Color (contrasting)"
+msgstr ""
+
+#: inc/options-framework.php:170
+msgid "Share"
+msgstr ""
+
+#: inc/options-framework.php:188
+msgid "Share this page"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-framework-admin.php:64
+#, php-format
+msgid ""
+"Your current theme does not have support for the Options Framework plugin.  "
+"<a href=\"%1$s\" target=\"_blank\">Learn More</a> | <a href=\"%2$s\">Hide "
+"Notice</a>"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-framework-admin.php:121
+#: inc/options-framework/includes/class-options-framework-admin.php:122
+msgid "Theme Options"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-framework-admin.php:241
+msgid "Click OK to reset. Any theme settings will be lost!"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-framework-admin.php:272
+msgid "Default options restored."
+msgstr ""
+
+#: inc/options-framework/includes/class-options-framework-admin.php:326
+msgid "Options saved."
+msgstr ""
+
+#: inc/options-framework/includes/class-options-media-uploader.php:63
+msgid "No file chosen"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-media-uploader.php:66
+#: inc/options-framework/includes/class-options-media-uploader.php:119
+msgid "Upload"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-media-uploader.php:71
+msgid "Upgrade your version of WordPress for full media support."
+msgstr ""
+
+#: inc/options-framework/includes/class-options-media-uploader.php:95
+msgid "View File"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:317
+msgid "No Repeat"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:318
+msgid "Repeat Horizontally"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:319
+msgid "Repeat Vertically"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:320
+msgid "Repeat All"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:332
+msgid "Top Left"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:333
+msgid "Top Center"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:334
+msgid "Top Right"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:335
+msgid "Middle Left"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:336
+msgid "Middle Center"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:337
+msgid "Middle Right"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:338
+msgid "Bottom Left"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:339
+msgid "Bottom Center"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:340
+msgid "Bottom Right"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:352
+msgid "Scroll Normally"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:353
+msgid "Fixed in Place"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:425
+msgid "Normal"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:426
+msgid "Italic"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:427
+msgid "Bold"
+msgstr ""
+
+#: inc/options-framework/includes/class-options-sanitization.php:428
+msgid "Bold Italic"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:15
+#: inc/portfolio/project-type.php:302
+msgid "Grid Options"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:26
+#: inc/portfolio/project-type.php:106
+msgid "Horizontal"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:27
+msgid "Vertical"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:36
+msgid "Auto"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:37
+msgid "1:1 (square)"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:52
+msgid "5 columns, 4 rows"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:53
+msgid "5 columns, 3 rows"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:54
+msgid "4 columns, 3 rows"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:55
+msgid "3 columns, 3 rows"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:56
+msgid "3 columns, 2 rows"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:84
+msgid "Orientation"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:97
+msgid "Aspect ratio"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:109
+msgid ""
+"When set to <b>auto</b> aspect ratio will be chosen depending on the grid "
+"size."
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:113
+msgid "Grid size"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:126
+msgid "Image sizes"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:128
+msgid "Customize"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:129
+msgid ""
+"This will set image sizes to the default values. Are you sure you want to "
+"continue?"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:129
+msgid "Reset"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:135
+msgid "Allows to increase thumbnail sizes for chosen projects."
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:139
+msgid "Note:"
+msgstr ""
+
+#: inc/portfolio/class-grid-portfolio-admin.php:141
+msgid ""
+"on smaller screens (eg. iPad, iPhone) grid settings are automatically "
+"changed to best fit the viewer's screen."
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:18
+msgid "Project Options"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:37
+msgid "Project Subtitle"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:43
+msgid "Project External Link"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:49
+msgid "Project information"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:74
+msgid "To add project information enter the title and content fields below."
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:83
+msgid "Add project information"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:91
+msgid "Project navigation"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:93
+#: single-fluxus_portfolio.php:151
+msgid "Other projects"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:98
+msgid "All Projects"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:111
+msgid "Back to link"
+msgstr ""
+
+#: inc/portfolio/class-portfolio-project-admin.php:116
+msgid "Back to Portfolio"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:36 inc/widgets/widget-project-types.php:27
+#: inc/widgets/widget-project-types.php:84
+msgid "Project Types"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:37 inc/widgets/widget-project-types.php:57
+msgid "Project Type"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:49 options.php:75
+msgid "Portfolio"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:51
+msgid "Project"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:52
+msgid "Projects"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:595
+msgid "Change size"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:602
+msgid "Hover any image to customize size and cropping."
+msgstr ""
+
+#: inc/portfolio/portfolio.php:604
+msgid "Cancel"
+msgstr ""
+
+#: inc/portfolio/portfolio.php:605
+msgid "Done"
+msgstr ""
+
+#: inc/portfolio/project-type.php:107
+msgid "Grid"
+msgstr ""
+
+#: inc/portfolio/project-type.php:282 inc/portfolio/project-type.php:332
+msgid "Layout"
+msgstr ""
+
+#: inc/portfolio/project-type.php:292 inc/portfolio/project-type.php:337
+msgid "Portfolio layout that will be used to display the project type."
+msgstr ""
+
+#: inc/portfolio/project-type.php:340
+msgid "Grid Size"
+msgstr ""
+
+#: inc/post-formats/link.php:88
+msgid ""
+"Links are displayed above post content. If a post has a featured image set, "
+"then the link will be overlayed on top of the image."
+msgstr ""
+
+#: inc/post-formats/link.php:91
+msgid "Link URL"
+msgstr ""
+
+#: inc/post-formats/link.php:139
+msgid "Link"
+msgstr ""
+
+#: inc/post-formats/quote.php:76
+msgid ""
+"Quotes are displayed above post content. If a post has a featured image set, "
+"then the quote will be overlayed on top of the image."
+msgstr ""
+
+#: inc/post-formats/quote.php:78 inc/post-formats/quote.php:126
+msgid "Quote"
+msgstr ""
+
+#: inc/post-formats/quote.php:85
+msgid "Black"
+msgstr ""
+
+#: inc/post-formats/quote.php:86
+msgid "White"
+msgstr ""
+
+#: inc/post-formats/quote.php:90
+msgid "Quote author"
+msgstr ""
+
+#: inc/post-formats/standard.php:44
+msgid "Display featured image on single post page"
+msgstr ""
+
+#: inc/post-formats/standard.php:48
+msgid "Display post title over featured image on single post page"
+msgstr ""
+
+#: inc/post-formats/standard.php:80
+msgid "Standard Post"
+msgstr ""
+
+#: inc/post-formats/video.php:57
+msgid "Embed Code"
+msgstr ""
+
+#: inc/shortcodes.php:225
+msgid "Untitled"
+msgstr ""
+
+#: inc/slider.php:257
+msgid "Drag the box to place it anywhere on the page. Then click save."
+msgstr ""
+
+#: inc/slider.php:259
+msgid "Save & Close"
+msgstr ""
+
+#: inc/template-tags.php:202
+msgid "Further reading"
+msgstr ""
+
+#: inc/template-tags.php:222 sidebar-post.php:29
+#: single-fluxus_portfolio.php:222 template-full-page-slider.php:78
+msgid "Previous"
+msgstr ""
+
+#: inc/template-tags.php:230 sidebar-post.php:36
+#: single-fluxus_portfolio.php:230 template-full-page-slider.php:79
+msgid "Next"
+msgstr ""
+
+#: inc/template-tags.php:260
+msgid "Pingback:"
+msgstr ""
+
+#: inc/template-tags.php:275
+#, php-format
+msgid "%s"
+msgstr ""
+
+#: inc/template-tags.php:279
+msgid "Post author"
+msgstr ""
+
+#. translators: 1: date, 2: time
+#: inc/template-tags.php:288
+#, php-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#: inc/template-tags.php:298
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+#: inc/template-tags.php:317
+#, php-format
+msgid "<time class=\"entry-date\" datetime=\"%1$s\" pubdate>%2$s</time>"
+msgstr ""
+
+#: inc/template-tags.php:332
+#, php-format
+msgid ""
+"<span class=\"byline\"> by <span class=\"author vcard\"><a class=\"url fn n"
+"\" href=\"%1$s\" title=\"%2$s\" rel=\"author\">%3$s</a></span></span>"
+msgstr ""
+
+#: inc/template-tags.php:334
+#, php-format
+msgid "View all posts by %s"
+msgstr ""
+
+#: inc/tweaks.php:29
+msgid "Read more"
+msgstr ""
+
+#: inc/widgets.php:40
+msgid "General Sidebar"
+msgstr ""
+
+#: inc/widgets.php:46
+msgid "Blog Sidebar"
+msgstr ""
+
+#: inc/widgets.php:53
+msgid "Blog Post Sidebar"
+msgstr ""
+
+#: inc/widgets.php:60
+msgid "Portfolio Sidebar"
+msgstr ""
+
+#: inc/widgets.php:67
+msgid "Portfolio Project Sidebar"
+msgstr ""
+
+#: inc/widgets/widget-project-types.php:16
+msgid "A widget that displays project types."
+msgstr ""
+
+#: inc/widgets/widget-project-types.php:159
+msgid "All"
+msgstr ""
+
+#: inc/widgets/widget-project-types.php:190
+msgid "This widget has no options."
+msgstr ""
+
+#: lib/appreciate.php:159 single-fluxus_portfolio.php:131
+msgid "Appreciate"
+msgstr ""
+
+#: lib/appreciate.php:160
+msgid "Appreciated!"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:335
+msgid "Install Plugins"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: lib/class-tgm-plugin-activation.php:337
+#, php-format
+msgid "Installing Plugin: %s"
+msgstr ""
+
+#. translators: %s: plugin name.
+#: lib/class-tgm-plugin-activation.php:339
+#, php-format
+msgid "Updating Plugin: %s"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:340
+msgid "Something went wrong with the plugin API."
+msgstr ""
+
+#. translators: 1: plugin name(s).
+#: lib/class-tgm-plugin-activation.php:343
+#, php-format
+msgid "This theme requires the following plugin: %1$s."
+msgid_plural "This theme requires the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: lib/class-tgm-plugin-activation.php:349
+#, php-format
+msgid "This theme recommends the following plugin: %1$s."
+msgid_plural "This theme recommends the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: lib/class-tgm-plugin-activation.php:355
+#, php-format
+msgid ""
+"The following plugin needs to be updated to its latest version to ensure "
+"maximum compatibility with this theme: %1$s."
+msgid_plural ""
+"The following plugins need to be updated to their latest version to ensure "
+"maximum compatibility with this theme: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: lib/class-tgm-plugin-activation.php:361
+#, php-format
+msgid "There is an update available for: %1$s."
+msgid_plural "There are updates available for the following plugins: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: lib/class-tgm-plugin-activation.php:367
+#, php-format
+msgid "The following required plugin is currently inactive: %1$s."
+msgid_plural "The following required plugins are currently inactive: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name(s).
+#: lib/class-tgm-plugin-activation.php:373
+#, php-format
+msgid "The following recommended plugin is currently inactive: %1$s."
+msgid_plural "The following recommended plugins are currently inactive: %1$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/class-tgm-plugin-activation.php:378
+msgid "Begin installing plugin"
+msgid_plural "Begin installing plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/class-tgm-plugin-activation.php:383
+msgid "Begin updating plugin"
+msgid_plural "Begin updating plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/class-tgm-plugin-activation.php:388
+msgid "Begin activating plugin"
+msgid_plural "Begin activating plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/class-tgm-plugin-activation.php:392
+msgid "Return to Required Plugins Installer"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:393
+#: lib/class-tgm-plugin-activation.php:912
+#: lib/class-tgm-plugin-activation.php:2618
+#: lib/class-tgm-plugin-activation.php:3665
+msgid "Return to the Dashboard"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:394
+#: lib/class-tgm-plugin-activation.php:3244
+msgid "Plugin activated successfully."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:395
+#: lib/class-tgm-plugin-activation.php:3037
+msgid "The following plugin was activated successfully:"
+msgid_plural "The following plugins were activated successfully:"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: plugin name.
+#: lib/class-tgm-plugin-activation.php:397
+#, php-format
+msgid "No action taken. Plugin %1$s was already active."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: lib/class-tgm-plugin-activation.php:399
+#, php-format
+msgid ""
+"Plugin not activated. A higher version of %s is needed for this theme. "
+"Please update the plugin."
+msgstr ""
+
+#. translators: 1: dashboard link.
+#: lib/class-tgm-plugin-activation.php:401
+#, php-format
+msgid "All plugins installed and activated successfully. %1$s"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:402
+msgid "Dismiss this notice"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:403
+msgid ""
+"There are one or more required or recommended plugins to install, update or "
+"activate."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:404
+msgid "Please contact the administrator of this site for help."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:607
+msgid "This plugin needs to be updated to be compatible with your theme."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:608
+msgid "Update Required"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:1019
+msgid ""
+"The remote plugin package does not contain a folder with the desired slug "
+"and renaming did not work."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:1019
+#: lib/class-tgm-plugin-activation.php:1022
+msgid ""
+"Please contact the plugin provider and ask them to package their plugin "
+"according to the WordPress guidelines."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:1022
+msgid ""
+"The remote plugin package consists of more than one file, but the files are "
+"not packaged in a folder."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:1206
+#: lib/class-tgm-plugin-activation.php:3033
+msgctxt "plugin A *and* plugin B"
+msgid "and"
+msgstr ""
+
+#. translators: %s: version number
+#: lib/class-tgm-plugin-activation.php:2067
+#, php-format
+msgid "TGMPA v%s"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2358
+msgid "Required"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2361
+msgid "Recommended"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2377
+msgid "WordPress Repository"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2380
+msgid "External Source"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2383
+msgid "Pre-Packaged"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2400
+msgid "Not Installed"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2404
+msgid "Installed But Not Activated"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2406
+msgid "Active"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2412
+msgid "Required Update not Available"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2415
+msgid "Requires Update"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2418
+msgid "Update recommended"
+msgstr ""
+
+#. translators: 1: install status, 2: update status
+#: lib/class-tgm-plugin-activation.php:2427
+#, php-format
+msgctxt "Install/Update Status"
+msgid "%1$s, %2$s"
+msgstr ""
+
+#. translators: 1: number of plugins.
+#: lib/class-tgm-plugin-activation.php:2473
+#, php-format
+msgctxt "plugins"
+msgid "All <span class=\"count\">(%s)</span>"
+msgid_plural "All <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of plugins.
+#: lib/class-tgm-plugin-activation.php:2477
+#, php-format
+msgid "To Install <span class=\"count\">(%s)</span>"
+msgid_plural "To Install <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of plugins.
+#: lib/class-tgm-plugin-activation.php:2481
+#, php-format
+msgid "Update Available <span class=\"count\">(%s)</span>"
+msgid_plural "Update Available <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of plugins.
+#: lib/class-tgm-plugin-activation.php:2485
+#, php-format
+msgid "To Activate <span class=\"count\">(%s)</span>"
+msgid_plural "To Activate <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: lib/class-tgm-plugin-activation.php:2567
+msgctxt "as in: \"version nr unknown\""
+msgid "unknown"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2575
+msgid "Installed version:"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2583
+msgid "Minimum required version:"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2595
+msgid "Available version:"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2618
+msgid "No plugins to install, update or activate."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2632
+msgid "Plugin"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2633
+msgid "Source"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2634
+msgid "Type"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2638
+msgid "Version"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2639
+msgid "Status"
+msgstr ""
+
+#. translators: %2$s: plugin name in screen reader markup
+#: lib/class-tgm-plugin-activation.php:2688
+#, php-format
+msgid "Install %2$s"
+msgstr ""
+
+#. translators: %2$s: plugin name in screen reader markup
+#: lib/class-tgm-plugin-activation.php:2693
+#, php-format
+msgid "Update %2$s"
+msgstr ""
+
+#. translators: %2$s: plugin name in screen reader markup
+#: lib/class-tgm-plugin-activation.php:2699
+#, php-format
+msgid "Activate %2$s"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2769
+msgid "Upgrade message from the plugin author:"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2802
+msgid "Install"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2808
+msgid "Update"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2811
+msgid "Activate"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2842
+msgid "No plugins were selected to be installed. No action taken."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2844
+msgid "No plugins were selected to be updated. No action taken."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2885
+msgid "No plugins are available to be installed at this time."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2887
+msgid "No plugins are available to be updated at this time."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:2993
+msgid "No plugins were selected to be activated. No action taken."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3019
+msgid "No plugins are available to be activated at this time."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3243
+msgid "Plugin activation failed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: lib/class-tgm-plugin-activation.php:3583
+#, php-format
+msgid "Updating Plugin %1$s (%2$d/%3$d)"
+msgstr ""
+
+#. translators: 1: plugin name, 2: error message.
+#: lib/class-tgm-plugin-activation.php:3586
+#, php-format
+msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: lib/class-tgm-plugin-activation.php:3588
+#, php-format
+msgid "The installation of %1$s failed."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3592
+msgid ""
+"The installation and activation process is starting. This process may take a "
+"while on some hosts, so please be patient."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: lib/class-tgm-plugin-activation.php:3594
+#, php-format
+msgid "%1$s installed and activated successfully."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3594
+#: lib/class-tgm-plugin-activation.php:3602
+msgid "Show Details"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3594
+#: lib/class-tgm-plugin-activation.php:3602
+msgid "Hide Details"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3595
+msgid "All installations and activations have been completed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: lib/class-tgm-plugin-activation.php:3597
+#, php-format
+msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3600
+msgid ""
+"The installation process is starting. This process may take a while on some "
+"hosts, so please be patient."
+msgstr ""
+
+#. translators: 1: plugin name.
+#: lib/class-tgm-plugin-activation.php:3602
+#, php-format
+msgid "%1$s installed successfully."
+msgstr ""
+
+#: lib/class-tgm-plugin-activation.php:3603
+msgid "All installations have been completed."
+msgstr ""
+
+#. translators: 1: plugin name, 2: action number 3: total number of actions.
+#: lib/class-tgm-plugin-activation.php:3605
+#, php-format
+msgid "Installing Plugin %1$s (%2$d/%3$d)"
+msgstr ""
+
+#: no-results.php:14
+msgid "Nothing Found"
+msgstr ""
+
+#: no-results.php:20
+#, php-format
+msgid ""
+"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+
+#: no-results.php:24
+msgid ""
+"Sorry, but nothing matched your search terms. Please try again with some "
+"different keywords."
+msgstr ""
+
+#: no-results.php:29
+msgid ""
+"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
+"searching can help."
+msgstr ""
+
+#: options.php:20
+msgid "General Settings"
+msgstr ""
+
+#: options.php:25
+msgid "Footer Copyright"
+msgstr ""
+
+#: options.php:26
+msgid "Copyright displayed in the bottom. You can use HTML tags."
+msgstr ""
+
+#: options.php:34
+msgid "Site Description"
+msgstr ""
+
+#: options.php:35
+msgid ""
+"Give a short description of your website. This is visible in search results "
+"and when sharing your website. The description will not be used on content "
+"pages like blog post or portfolio project."
+msgstr ""
+
+#: options.php:41
+msgid "Disable Fluxus Meta Tags"
+msgstr ""
+
+#: options.php:42
+msgid ""
+"By default Fluxus theme will create page description and page thumbnail meta "
+"tags. If you use any SEO plugin, then you should disable Fluxus meta tag "
+"generation."
+msgstr ""
+
+#: options.php:49
+msgid "Custom JS"
+msgstr ""
+
+#: options.php:52
+#, php-format
+msgid ""
+"Add your custom JS code here. The code goes into footer of your website. %s "
+"tag is added automatically. For adding Google Analytics code we recommend "
+"using %sGA Analytics Plugin%s. Large chunks of code should be added to "
+"%suser.js%s file, which is better for performance."
+msgstr ""
+
+#: options.php:60
+msgid "Custom CSS"
+msgstr ""
+
+#: options.php:64
+#, php-format
+msgid ""
+"Add your custom CSS rules here. You can also add rules to the %suser.css%s "
+"file, which is better for performance."
+msgstr ""
+
+#: options.php:80
+msgid "Clicking on project image"
+msgstr ""
+
+#: options.php:93
+msgid "Enable \"View Work\" button"
+msgstr ""
+
+#: options.php:94
+msgid ""
+"When checked \"View Work\" button will be shown in Horizontal Portfolio, "
+"otherwise the whole image will be clickable."
+msgstr ""
+
+#: options.php:101
+msgid "Hide password protected projects"
+msgstr ""
+
+#: options.php:102
+msgid ""
+"Check to hide password protected projects from appearing inside portfolios. "
+"Password protected posts will be still accessible by using direct URL."
+msgstr ""
+
+#: options.php:109
+msgid "Disable &quot;Like this Project?&quot;"
+msgstr ""
+
+#: options.php:110
+msgid "Check to hide project sharing widget at the end of each project."
+msgstr ""
+
+#: options.php:117
+msgid "Disable &quot;Other Projects&quot; navigation"
+msgstr ""
+
+#: options.php:118
+msgid "Check to hide navigation at the end of each project."
+msgstr ""
+
+#: options.php:125
+msgid "Hide project types"
+msgstr ""
+
+#: options.php:126
+msgid ""
+"Hide project types that are displayed under project titles on horizontal "
+"portfolio. Note: to remove project types from sidebar go to Appearance > "
+"Widgets."
+msgstr ""
+
+#: options.php:137
+msgid "Social"
+msgstr ""
+
+#: options.php:142
+msgid "Enable share buttons"
+msgstr ""
+
+#: options.php:143
+msgid "Shows social sharing buttons in the footer."
+msgstr ""
+
+#: options.php:164
+msgid "Sharing Networks"
+msgstr ""
+
+#: options.php:165
+msgid "Select social networks on which you want to share your website."
+msgstr ""
+
+#: options.php:174
+msgid "Enable social networks"
+msgstr ""
+
+#: options.php:175
+msgid "Shows social network links in the footer."
+msgstr ""
+
+#: options.php:183
+msgid "URL"
+msgstr ""
+
+#: options.php:189
+msgid "Skype name"
+msgstr ""
+
+#: searchform.php:10 searchform.php:12
+msgid "Search"
+msgstr ""
+
+#: sidebar-blog.php:19
+msgid "Search Results For"
+msgstr ""
+
+#: sidebar-blog.php:29 sidebar-blog.php:31
+msgid "Category Archives"
+msgstr ""
+
+#: sidebar-blog.php:33
+msgid "Author Archives"
+msgstr ""
+
+#: sidebar-blog.php:35
+msgid "Daily Archives"
+msgstr ""
+
+#: sidebar-blog.php:37
+msgid "Monthly Archives"
+msgstr ""
+
+#: sidebar-blog.php:39
+msgid "Yearly Archives"
+msgstr ""
+
+#: sidebar-blog.php:41
+msgid "Archives"
+msgstr ""
+
+#: sidebar-portfolio-single.php:55
+msgid "Project Info"
+msgstr ""
+
+#: sidebar-portfolio-single.php:57
+msgid "Visit website"
+msgstr ""
+
+#: sidebar-portfolio-single.php:94
+msgid "Password"
+msgstr ""
+
+#: sidebar-portfolio-single.php:98
+msgid ""
+"This post is password protected. To view it please enter your password below:"
+msgstr ""
+
+#: single-fluxus_portfolio.php:127
+msgid "Like this project?"
+msgstr ""
+
+#: single-fluxus_portfolio.php:132
+msgid "Appreciated"
+msgstr ""
+
+#: single-fluxus_portfolio.php:140
+msgid "Share this project"
+msgstr ""
+
+#: single-fluxus_portfolio.php:199
+msgid "Current"
+msgstr ""
+
+#: single-fluxus_portfolio.php:241
+msgid "Back to projects"
+msgstr ""
+
+#: single-fluxus_portfolio.php:243
+msgid "Back to portfolio"
+msgstr ""
+
+#: template-contacts.php:70 template-contacts.php:101
+msgid "View map"
+msgstr ""
+
+#: template-contacts.php:75 template-contacts.php:106 template-contacts.php:134
+msgid "Send message"
+msgstr ""
+
+#: template-portfolio-grid.php:109
+msgid "Password required"
+msgstr ""
+
+#: template-portfolio.php:64
+msgid "Password required to view"
+msgstr ""
+
+#: template-portfolio.php:68
+msgid "Private project"
+msgstr ""
+
+#: template-portfolio.php:82
+msgid "View Work"
+msgstr ""

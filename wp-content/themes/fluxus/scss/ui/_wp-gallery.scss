@@ -1,0 +1,182 @@
+/**
+ * WP Gallery.
+ */
+
+$gallery-gutter: $gutter / 2;
+$gallery-gutter-small: $gallery-gutter / 2;
+$gallery-max-columns: 9;
+
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -$gallery-gutter;
+  margin-right: -$gallery-gutter;
+
+  @media #{$media-vertical} {
+    margin-left: -$gallery-gutter-small;
+    margin-right: -$gallery-gutter-small;
+  }
+}
+
+.gallery-item {
+  position: relative;
+  box-sizing: border-box;
+  padding-left: $gallery-gutter;
+  padding-right: $gallery-gutter;
+  margin-bottom: $gallery-gutter * 2;
+
+  @media #{$media-vertical} {
+    padding-left: $gallery-gutter-small;
+    padding-right: $gallery-gutter-small;
+    margin-bottom: $gallery-gutter-small * 2;
+  }
+
+  @media #{$media-sm} {
+    width: 50% !important;
+  }
+
+  a {
+    display: block;
+    border: 0 none !important;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @for $i from 1 through $gallery-max-columns {
+    .gallery-columns-#{$i} & {
+      width: (100% / $i);
+    }
+  }
+}
+
+.gallery-caption {
+  position: relative;
+  box-sizing: border-box;
+  padding: 4px 0 0 0;
+
+  font: 300 13px/1.3em $font-family-sans;
+
+  pointer-events: none;
+
+  margin: 0 !important;
+  border: 0 none;
+  width: auto;
+  text-align: center;
+}
+
+/**
+ * WP Gallery + Fluxus enhancements.
+ */
+.fluxus-gallery {
+  a {
+    border-bottom: 0 none;
+  }
+
+  .gallery-item {
+    position: relative;
+    float: left;
+    overflow: hidden;
+    margin: 0 3% 0 0 !important;
+    padding: 0;
+
+    &:before {
+      content: '';
+      display: block;
+      padding-top: 100%;
+    }
+
+    .gallery-icon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform-origin: top center;
+      transform: scale(1);
+      transition: 0.6s ease-out;
+
+      &:hover {
+        transform: scale(1.1);
+      }
+
+      & > a {
+        position: absolute;
+        display: block;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+      }
+    }
+  }
+
+  .gallery-caption {
+  }
+
+  img {
+    display: none;
+  }
+
+  &.gallery-columns-1 .gallery-item {
+    width: 100%;
+    margin: 0 0 35px !important;
+  }
+
+  &.gallery-columns-2 .gallery-item {
+    width: 48.5%;
+    margin: 0 3% 3% 0 !important;
+  }
+
+  &.gallery-columns-3 .gallery-item {
+    margin: 0 3.5% 3.5% 0 !important;
+    width: 31%;
+  }
+
+  &.gallery-columns-4 .gallery-item {
+    margin: 0 2% 2% 0 !important;
+    width: 23.5%;
+  }
+
+  &.gallery-columns-5 .gallery-item {
+    margin: 0 1.5% 1.5% 0 !important;
+    width: 18.8%;
+  }
+
+  &.gallery-columns-6 .gallery-item {
+    margin: 0 1% 1% 0 !important;
+    width: 15.82%;
+  }
+
+  &.gallery-columns-7 .gallery-item {
+    margin: 0 1% 1% 0 !important;
+    width: 13.42%;
+  }
+
+  &.gallery-columns-8 .gallery-item {
+    margin: 0 1% 1% 0 !important;
+    width: 11.6%;
+  }
+
+  &.gallery-columns-9 .gallery-item {
+    margin: 0 1% 1% 0 !important;
+    width: 10.2%;
+  }
+
+  &.gallery-columns-2 dl:nth-child(2n),
+  &.gallery-columns-3 dl:nth-child(3n),
+  &.gallery-columns-4 dl:nth-child(4n),
+  &.gallery-columns-5 dl:nth-child(5n),
+  &.gallery-columns-6 dl:nth-child(6n),
+  &.gallery-columns-7 dl:nth-child(7n),
+  &.gallery-columns-8 dl:nth-child(8n),
+  &.gallery-columns-9 dl:nth-child(9n) {
+    margin-right: 0 !important;
+  }
+}

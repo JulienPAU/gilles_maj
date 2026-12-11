@@ -1,0 +1,63 @@
+.wp-block-quote,
+.entry-content blockquote {
+  position: relative;
+  margin: 0 0 $gutter;
+  padding-top: $gutter / 4;
+  padding-left: $blockquote-circle-size + $gutter / 2;
+  line-height: 1.4;
+  min-height: $blockquote-circle-size;
+  box-sizing: border-box;
+  border: 0 none;
+
+  &:before {
+    @include wp-block-quote-circle;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  p {
+    font-family: $font-family-serif;
+    margin: 0;
+    line-height: 1.4em;
+  }
+
+  cite {
+    @include cite;
+    display: block;
+  }
+
+  &.is-style-large {
+    padding: $gutter / 4 0 0 $blockquote-circle-size + $gutter / 2;
+    margin-bottom: $gutter;
+
+    p {
+      font-size: $standfirst-font-size;
+      line-height: $standfirst-line-height;
+      font-style: normal;
+    }
+
+    cite {
+      text-align: left;
+      margin-top: $gutter / 4;
+    }
+  }
+
+  .featured-media & {
+    margin-bottom: 0;
+  }
+}
+
+.wp-block-quote--white {
+  &,
+  cite {
+    color: $color-white !important;
+  }
+}
+
+.wp-block-quote--black {
+  &,
+  cite {
+    color: $color-dark !important;
+  }
+}

@@ -1,0 +1,19 @@
+/**
+ * Blog post previous/next navigation.
+ */
+.post-navigation {
+  float: left;
+  width: auto;
+}
+
+@media #{$media-sm} {
+  .post-navigation__buttons {
+    display: flex;
+
+    .page-numbers {
+      flex-grow: 1;
+      width: 50%;
+      text-align: center;
+    }
+  }
+}

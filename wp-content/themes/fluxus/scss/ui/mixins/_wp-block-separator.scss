@@ -1,0 +1,32 @@
+@mixin wp-block-separator {
+  @extend %bottom-margin;
+  margin-top: $gutter / 2;
+  background-color: $color-border;
+  border: 0;
+  height: 1px;
+  max-width: 100px;
+
+  &.is-style-wide {
+    max-width: none;
+  }
+
+  .fluid-width-container &.is-style-wide {
+    $parent-width: 100% / $fluid-container-width;
+
+    width: percentage($parent-width);
+    width: calc(#{percentage($parent-width)} + #{$gutter});
+    margin-left: -$gutter;
+  }
+
+  &.is-style-dots {
+    height: auto;
+    background: none;
+
+    &:before {
+      font-size: 40px;
+      letter-spacing: 10px;
+      color: $color-gray-300;
+      padding: 0;
+    }
+  }
+}

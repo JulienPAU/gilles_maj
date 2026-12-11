@@ -1,0 +1,123 @@
+// Settings
+$editor: false !default;
+
+// Colors
+$color-white: #fff;
+$color-dim: #bdbdbd;
+$color-dimmer: #8a8a8a;
+$color-gray-100: #f3f4f5;
+$color-gray-200: #eaeaea;
+$color-gray-300: #e0e0e0;
+$color-gray-500: #ccc;
+$color-dark: #111116;
+$color-accent: #fff200;
+$color-accent-hover: #ffd300;
+$color-accent-contrast: $color-dark;
+
+$color-content: $color-white;
+$color-content-secondary: $color-dim;
+$color-content-secondary-link: $color-dim;
+$color-content-secondary-link-hover: $color-dark;
+
+$color-navigation-link: $color-dimmer;
+$color-navigation-link-active: $color-dim;
+
+$color-background: $color-white;
+$color-background-gray: $color-gray-200;
+$color-background-placeholder: #f9f9f9;
+
+$color-text: $color-dark;
+
+$color-border: #ebebeb;
+$color-border-hover: #ccc;
+
+$color-link: $color-dimmer;
+$color-link-hover: $color-dimmer;
+
+$color-link-border: $color-border;
+$color-link-border-hover: $color-dark;
+
+$color-button-background: $color-gray-200;
+$color-button-background-hover: $color-gray-300;
+$color-button-background-focus: $color-gray-500;
+$color-button: $color-dark;
+$color-button-hover: #333;
+
+// Typography
+$font-family-sans: 'Lato', 'HelveticaNeue-Light', 'Helvetica Neue Light',
+  'Helvetica Neue', Helvetica, arial, sans-serif;
+$font-family-serif: 'Merriweather', georgia, serif;
+$font-family-mono: 'Menlo', 'Consolas', 'monaco', monospace;
+
+$button-font-size: 12px;
+$button-line-height: 15px;
+
+$title-font-size: 24px;
+$title-line-height: 1.5em;
+
+$standfirst-font-size: 22px;
+$standfirst-line-height: 1.6em;
+
+$text-font-size: 16px;
+$text-line-height: 2em;
+
+$secondary-text-font-size: 14px;
+$secondary-text-line-height: 1.6em;
+
+$input-font-size: 14px;
+$input-line-height: $button-line-height;
+
+// Sizes
+$gutter: 32px;
+$gutter-site-x: $gutter / 2;
+
+$top-decoration-width: 3px;
+
+$fixed-container-width: $gutter * 18;
+$fluid-container-width: 70%;
+
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-vertical: $breakpoint-md;
+
+// Media ownwards
+$media-lg: 'only screen and (max-width: #{$breakpoint-lg})';
+$media-md: 'only screen and (max-width: #{$breakpoint-md})';
+$media-sm: 'only screen and (max-width: #{$breakpoint-sm})';
+
+$media-vertical: $media-md;
+
+// Media upwords
+$media-sm-upwards: 'only screen and (min-width: #{$breakpoint-sm + 1})';
+$media-horizontal: 'only screen and (min-width: #{$breakpoint-md + 1})';
+
+$z-index-site-header: 2;
+$z-index-site-body: 1;
+
+$ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+
+$button-padding-x: $gutter / 2;
+
+// UI
+$slash-height: 30px;
+
+$sidebar-width-lg: 272px;
+$sidebar-width-sm: 232px;
+
+$blockquote-circle-size: 60px;
+
+$avatar-size: 76px;
+
+// Bootstrap variables
+$enable-transitions: true;
+$transition-base: all 0.2s $ease-in-out-quad;
+$enable-prefers-reduced-motion-media-query: false;
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: $breakpoint-sm,
+  md: $breakpoint-vertical,
+  lg: 992px,
+  xl: 1280px
+);

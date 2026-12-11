@@ -1,0 +1,34 @@
+.wp-block-gallery {
+  margin-bottom: $gutter;
+
+  p + & {
+    margin-top: $gutter;
+  }
+
+  .entry-content & {
+    margin-left: 0;
+  }
+
+  .entry-content &.alignleft {
+    margin-right: $gutter;
+  }
+
+  .blocks-gallery-image figcaption,
+  .blocks-gallery-item figcaption {
+    padding: $gutter / 4;
+    text-align: left;
+    font-family: $font-family-sans;
+    font-size: 14px;
+    line-height: 1.4;
+    box-sizing: border-box;
+  }
+
+  .blocks-gallery-grid {
+    margin-left: 0;
+    margin-bottom: 0;
+  }
+
+  .blocks-gallery-caption {
+    @extend %entry-content-headline;
+  }
+}

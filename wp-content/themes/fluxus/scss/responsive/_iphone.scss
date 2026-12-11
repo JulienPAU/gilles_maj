@@ -1,0 +1,241 @@
+/**
+ * General iPhone layout.
+ * ------------------------------------------------------------------------
+ * Disable unnecessary elements.
+ */
+@media #{$media-sm} {
+  /**
+   * Page: Full Page Slider
+   */
+  .mobile-device {
+    .slider-button-next,
+    .slider-button-prev {
+      display: none;
+    }
+  }
+
+  .swiper-pagination-bullets {
+    @include translate-into-middle-x;
+    left: 50%;
+  }
+
+  .content-box,
+  .content-box[style] {
+    width: 100% !important;
+  }
+
+  .project-title__heading {
+    font-size: 24px;
+  }
+
+  .slider-button-next,
+  .slider-button-prev {
+    height: 20px;
+    -webkit-transform: translate3d(0, -50%, 0);
+    transform: translate3d(0, -50%, 0);
+  }
+
+  .slider-button-next {
+    right: 0;
+  }
+
+  .slider-button-prev {
+    left: 0;
+  }
+
+  /**
+   * Horizontal layout was vertical 2 columns. Make it vertical 1 column.
+   */
+
+  .horizontal-content {
+    margin-left: 0;
+    margin-right: 0;
+    display: block;
+  }
+
+  .horizontal-media {
+    width: 100%;
+    height: auto;
+  }
+
+  .horizontal-content__item {
+    min-width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: $gutter;
+    height: auto;
+  }
+
+  /**
+   * Page: Portfolio
+   */
+  .project .hover-box .excerpt,
+  .project .hover-box .decoration {
+    display: none;
+  }
+
+  .project .hover-box h2 {
+    padding-bottom: 10px;
+  }
+
+  .project .hover-box h2 {
+    font-size: 18px;
+    line-height: 21px;
+  }
+
+  .project .hover-box .subtitle {
+    font-size: 13px;
+  }
+
+  .other-projects__item-col {
+    max-width: 33.3%;
+    min-width: 33.3%;
+  }
+
+  /**
+   * Page: Vertical Blog
+   */
+  .vertical-blog .site--has-sidebar .site-content {
+    padding-bottom: 0;
+  }
+
+  .vertical-blog .navigation-paging .wrap-page-numbers {
+    position: static;
+    margin: $gutter 0 0 0;
+    width: auto;
+    text-align: left;
+  }
+
+  /**
+   * Content.
+   */
+  .entry-content {
+    font-size: 15px;
+
+    .standfirst {
+      font-size: 17px;
+      margin-bottom: $gutter / 2;
+    }
+  }
+
+  .post-image__cover {
+    display: none;
+  }
+
+  .single .featured-media {
+    margin-bottom: $gutter / 2;
+  }
+
+  .aside-content {
+    float: none;
+    width: 100%;
+    margin-bottom: $gutter / 2;
+    padding: $gutter / 2;
+    border-left: 0 none;
+    box-sizing: border-box;
+    font-size: 13px;
+    line-height: 1.4em;
+    background-color: $color-background-placeholder;
+  }
+
+  .page-template-template-full-width-php .aside-content,
+  .page-template-template-full-width-sidebar-php .aside-content {
+    max-width: 100%;
+  }
+
+  .site-content table td,
+  .site-content table th {
+    font-size: 13px;
+    line-height: 18px;
+    padding: 5px;
+  }
+
+  .site-content thead th,
+  .site-content thead td {
+    font-size: 11px;
+  }
+
+  /* Remove grid columns.*/
+  .row-fluid [class*='span'] {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  .tabs .tabs-menu li a b {
+    display: inline;
+  }
+
+  .tabs .tabs-menu li a span {
+    display: none;
+  }
+
+  /* Remove columns from service list*/
+  .service {
+    .service-content {
+      font-size: 16px;
+      width: 240px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .service-name {
+      font-size: 30px;
+    }
+  }
+
+  .alignright,
+  .alignleft {
+    margin: 0;
+    float: none;
+    display: block;
+    width: 100%;
+  }
+
+  .page-title,
+  .single .entry-title {
+    font-size: 24px;
+    font-weight: normal;
+  }
+
+  /**
+   * Make headings lighter.
+   */
+  .entry-content {
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: normal;
+    }
+
+    h1 {
+      font-size: 21px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-size: 16px;
+    }
+  }
+
+  .entry-navigation {
+    margin-top: 0;
+
+    &:before {
+      display: none;
+    }
+  }
+
+  .entry-header__slash {
+    margin-top: 0;
+  }
+}

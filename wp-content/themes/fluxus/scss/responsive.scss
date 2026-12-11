@@ -1,0 +1,149 @@
+@import 'variables';
+@import 'mixins';
+
+/**
+ * ------------------------------------------------------------------------
+ * This file holds all rules that makes Fluxus responsive.
+ * ------------------------------------------------------------------------
+ *
+ * Big screen: 1440px
+ *   - Increase some element sizes since we have more space.
+ *
+ */
+@media screen and (min-width: 1440px) {
+  /**
+   * Infobox styles
+   */
+  .slide .style-default {
+    width: 400px;
+  }
+
+  .slide .style-default .slide-title {
+    font-size: 60px;
+  }
+
+  .slide .style-default .slide-subtitle {
+    font-size: 18px;
+  }
+
+  .slide .style-default .description {
+    font-size: 16px;
+  }
+}
+
+/**
+  * Fix the width on screens greater than 1280px.
+  */
+@media screen and (min-width: 1280px) {
+  .page-template-template-full-width-php .site {
+    width: 1021px;
+  }
+}
+
+/**
+  * Fix the width on the pages with sidebar, when
+  * screen is greater than 1920px.
+  */
+@media screen and (min-width: 1920px) {
+  .page-template-template-full-width-php .site {
+    width: 961px;
+  }
+}
+
+/**
+ * Temporarily make things tighter so elements fit in screen.
+ * After layout becomes vertical this is no longer needed.
+ */
+@media screen and (max-width: 1024px) and (min-width: 768px) {
+  .project-title__prefix--small {
+    font-size: 12px;
+  }
+
+  .sidebar .title {
+    padding-bottom: 15px;
+  }
+}
+
+@import 'responsive/small-desktop';
+@import 'responsive/ipad-portrait';
+
+@media screen and (max-width: 660px) {
+  /**
+    * Page: Contacts
+    */
+  .contact-details-container {
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .contact-details {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-left: -30px;
+    border-left: 0 none;
+    padding: 15px 0;
+  }
+
+  .contact-details__item {
+    margin-left: 30px;
+  }
+
+  .map-active #map {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+
+  #map {
+    visibility: hidden;
+  }
+
+  .map-active #map {
+    visibility: visible;
+  }
+
+  .reveal-modal {
+    width: 100%;
+    margin: 0;
+    left: 0;
+    box-sizing: border-box;
+  }
+
+  .wpcf7-form .wpcf7-form-control-wrap input[type='text'] {
+    width: 100%;
+  }
+
+  .page-contacts .row-fluid [class*='span'] {
+    float: none;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@import 'responsive/iphone';
+
+@media screen and (max-height: 320px) {
+  .slide .info .slide-subtitle,
+  .slide .info .description,
+  .slide .info .decoration {
+    display: none;
+  }
+  .slide .info .slide-title {
+    margin: 0;
+  }
+}
+
+/**
+  * High pixel ratio devices.
+  */
+@media only screen and (-webkit-min-device-pixel-ratio: 2),
+  only screen and (min-resolution: 124.8dpi) {
+  .footer-links .credits:before,
+  .footer-links li:before {
+    background-image: url(../images/slash@2x.png);
+    background-size: auto 100%;
+  }
+}

@@ -1,0 +1,23 @@
+/**
+ * Aligns children content in the vertical middle of
+ * parent container.
+ */
+.vertical-middle {
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.vertical-middle--centered {
+  align-items: center;
+  text-align: center;
+}
+
+.vertical-middle--contained {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $gutter-site-x;
+  padding-right: $gutter-site-x;
+}

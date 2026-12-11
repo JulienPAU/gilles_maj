@@ -1,0 +1,45 @@
+@mixin button-core {
+  cursor: pointer;
+  font: normal #{$button-font-size}/#{$button-line-height} $font-family-sans;
+  // Has to match input in 404 page
+  padding: 10px $button-padding-x 11px;
+  display: inline-block;
+  border-radius: 1px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+  text-decoration: none !important;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  border: 0;
+  transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  .entry-content & {
+    border-bottom: 0 none;
+  }
+}
+
+@mixin button-text-color {
+  color: $color-button;
+
+  &:hover {
+    color: $color-button-hover;
+  }
+}
+
+@mixin button-background-color {
+  background-color: $color-button-background;
+
+  &:hover {
+    background-color: $color-button-background-hover;
+  }
+
+  &:focus {
+    background-color: $color-button-background-focus;
+  }
+}
+
+@mixin button {
+  @include button-core();
+  @include button-text-color();
+  @include button-background-color();
+}

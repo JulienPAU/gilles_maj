@@ -1,0 +1,181 @@
+$editor: true;
+@import 'framework';
+@import 'extends';
+@import 'ui/wp-block-quote';
+@import 'ui/wp-block-latest-comments';
+@import 'ui/wp-block-search';
+
+%editor-link {
+  @include link();
+  color: currentColor;
+  border-color: currentColor;
+}
+
+.wp-block {
+  pre {
+    @extend %wp-block-preformatted;
+    background: none;
+  }
+
+  blockquote {
+    color: $color-dark;
+  }
+}
+
+.editor-post-title__input {
+  @extend %title;
+}
+
+.block-library-list {
+  @include entry-content-lists();
+}
+
+.editor-rich-text__editable {
+  font: normal #{$text-font-size}/#{$text-line-height} $font-family-serif;
+
+  a {
+    @extend %editor-link;
+  }
+
+  code {
+    @include entry-content-code;
+  }
+}
+
+.wp-block-heading {
+  @include entry-content-headlines();
+}
+
+.editor-rich-text__editable {
+  .wp-block-image &,
+  .wp-block-video &,
+  .wp-block-audio & {
+    @include caption;
+  }
+
+  .wp-block-cover & {
+    @include wp-block-cover;
+  }
+
+  .wp-block-preformatted & {
+    @extend %wp-block-preformatted;
+  }
+
+  &.wp-block-quote__citation {
+    @include cite;
+    margin-top: 0;
+    display: block;
+  }
+
+  .wp-block-verse & {
+    @include wp-block-verse;
+  }
+}
+
+.wp-block-table {
+  @include wp-block-table;
+}
+
+.wp-block-file {
+  @include wp-block-file;
+
+  .wp-block-file__button {
+    @include button;
+  }
+}
+
+.wp-block-code {
+  @include wp-block-code;
+
+  textarea {
+    display: block;
+  }
+}
+
+// wp-block-pullquote
+.wp-block-pullquote {
+  @include wp-block-pullquote;
+  blockquote {
+    position: relative;
+    color: $color-dark;
+
+    &::before {
+      @include wp-block-quote-circle;
+    }
+
+    .wp-block-pullquote__citation {
+      @include cite;
+      text-transform: none;
+    }
+  }
+}
+
+// wp-block-button
+.wp-block-button .wp-block-button__link {
+  @include button;
+}
+
+// wp-block-separator
+.wp-block-separator {
+  @include wp-block-separator();
+}
+
+// wp-block-archives
+.wp-block-archives {
+  @include wp-block-archives();
+  font: normal #{$text-font-size}/#{$text-line-height} $font-family-serif;
+  padding-left: 0 !important;
+
+  a {
+    @extend %editor-link;
+  }
+}
+
+// wp-block-calender
+.wp-block-calendar table,
+#wp-calender {
+  @include wp-block-calendar();
+}
+
+// wp-block-categories
+.wp-block-categories__list {
+  @include wp-block-categories();
+  font: normal #{$text-font-size}/#{$text-line-height} $font-family-serif;
+  padding-left: 0 !important;
+
+  a {
+    @extend %editor-link;
+  }
+}
+
+// wp-block-latest-comments
+.wp-block-latest-comments {
+  a {
+    @extend %editor-link;
+  }
+}
+
+.wp-block-latest-posts__post-date {
+  @extend %time-style;
+}
+
+.wp-block-latest-posts {
+  @include wp-block-latest-posts();
+  font: normal #{$text-font-size}/#{$text-line-height} $font-family-serif;
+  padding-left: 0 !important;
+
+  a {
+    @extend %editor-link;
+  }
+}
+
+.wp-block-tag-cloud {
+  a {
+    @extend %editor-link;
+    line-height: 1.4em;
+  }
+
+  .tag-link-count {
+    color: currentColor;
+  }
+}

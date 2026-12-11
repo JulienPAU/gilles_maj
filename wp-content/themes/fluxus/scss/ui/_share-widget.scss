@@ -1,0 +1,159 @@
+/**
+ * Share widget.
+ */
+.share-widget {
+  .button {
+    background: none;
+    padding: 0;
+    display: block;
+    margin-left: 0 !important;
+    margin-bottom: $gutter / 2;
+    cursor: default;
+    text-align: left;
+
+    &:hover {
+      border: 0 none;
+      background: none !important;
+    }
+  }
+}
+
+.share-widget--footer {
+  position: relative;
+  border: 1px solid $color-border;
+  line-height: 21px;
+  float: left;
+  display: none;
+  margin-right: $gutter / 2;
+
+  &:hover,
+  &.state-visible {
+    border-color: $color-border-hover;
+
+    .share {
+      color: $color-dark;
+    }
+  }
+
+  .share {
+    position: relative;
+    font-weight: normal;
+    float: left;
+    padding: 0 6px 0 7px;
+    display: block;
+    cursor: pointer;
+
+    &:after {
+      position: relative;
+      font-family: 'icomoon';
+      content: '\e927';
+      top: 1px;
+      left: 2px;
+    }
+  }
+
+  &.state-visible .share:after {
+    content: '\e924';
+  }
+}
+
+.share-widget__close {
+  position: absolute;
+  top: -1px;
+  right: 12px;
+  display: block;
+  color: $color-dimmer;
+
+  &:hover {
+    color: $color-dimmer;
+  }
+
+  &:before {
+    position: absolute;
+    font-family: 'icomoon';
+    content: '\ea84';
+    display: block;
+    line-height: 1em;
+    font-size: 14px;
+  }
+}
+
+.share-widget__buttons {
+  display: flex;
+  flex-wrap: wrap;
+
+  .button {
+    min-width: 110px;
+    max-width: 110px;
+    min-height: 21px;
+    max-height: 21px;
+
+    &.facebook {
+      margin-top: 1px;
+    }
+
+    &.linkedin {
+      margin-top: -1px;
+    }
+  }
+}
+
+.share-widget__wrapper {
+  position: absolute;
+  background: $color-content;
+  border: 1px solid $color-border-hover;
+  padding: 16px 16px 0;
+  bottom: 21px;
+  left: -1px;
+  min-width: 130px;
+  display: none;
+  z-index: 1000;
+
+  .state-visible & {
+    display: block;
+  }
+
+  .share-widget--project & {
+    left: auto;
+    top: 200%;
+    bottom: auto;
+    width: 350px;
+    right: -90px;
+  }
+}
+
+.share-widget__title {
+  position: relative;
+  display: block;
+  padding: 0 20px 24px 0;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: $color-dimmer;
+  box-sizing: border-box;
+  font-size: 13px;
+  line-height: 1;
+}
+
+/**
+ * Share project button.
+ */
+.share-widget--project {
+  margin: 0 0 0 80px;
+
+  .box .share {
+    line-height: 16px;
+    font-weight: normal;
+    color: #333;
+  }
+
+  .arrow {
+    position: absolute;
+    top: -5px;
+    right: 57px;
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 4px solid $color-border-hover;
+  }
+}

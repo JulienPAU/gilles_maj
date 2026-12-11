@@ -1,0 +1,15 @@
+@mixin wp-block-quote-circle {
+  content: '“';
+  width: $blockquote-circle-size;
+  height: $blockquote-circle-size;
+  background-color: $color-accent;
+  color: $color-accent-contrast;
+  border-radius: 100%;
+  display: block;
+  font-size: 40px;
+  box-sizing: border-box;
+  padding: 20px 0 0 16px;
+  font-family: $font-family-serif;
+  line-height: 1;
+  text-align: left; /* because blockquotes can be aligned right :| */
+}
