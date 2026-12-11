@@ -1,0 +1,9 @@
+wp-config.php
+wp-content/uploads/
+wp-content/updraft/
+wp-content/cache/
+wp-content/upgrade/
+*.sql
+*.sql.gz
+*.log
+*.zip
