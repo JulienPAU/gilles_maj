@@ -19,9 +19,25 @@ Ce dépôt contient la copie du site WordPress en production (récupérée par F
 - Hébergement : IONOS Hébergement Web Essential (contrat 86974035), environ 3,3 Go utilisés sur 50 Go.
 - Tous les domaines (gillesbraye.fr, gillesbraye.com, gillesbraye.live-website.com, s865069164.onlinehome.fr) sont en **PHP 8.1 avec le « Support prolongé PHP » payant** actif depuis le 04/03/2026 (environ 7,81 £ HT/mois sur le site UK d'Ionos ; montant FR à relever sur la facture).
 - Menu : Photographie (Sports, Hospitalité, Corporate, Mariage, Culture) / Graphisme (Affiches, Événementiel, Réseaux sociaux, Édition, Illustration) / Qui suis-je ? / Contact.
-- Accueil : diaporama de 10 visuels avec libellés (photo d'abord, puis graphisme ; l'un dit « graphiste (un peu) »).
+- Accueil : diaporama de 10 visuels avec libellés (l'un dit « graphiste (un peu) »). Ordre enregistré en base : les 5 graphisme d'abord (Gribouilleur, Metteur en page, Travailleur du pixel, graphiste (un peu), Affichiste), puis les 5 photo ; à confirmer à l'écran.
 - Incohérence : « Édition » pointe vers `/courir-en-alsace/` au lieu d'une page de portfolio.
 - Sauvegardes Updraft : hors périmètre, on n'y touche pas.
+
+## Analyse technique (12/12/2026)
+
+Sources : ce dépôt et l'export SQL du 12/12/2026 (hors dépôt, préfixe des tables `EXmtdzeF`). Aucun PHP local : compatibilité vérifiée par lecture du code, à confirmer sur le staging.
+
+- **Versions** : WordPress 7.1.5 (à jour ; le `.metadata` « 5.7 » date de l'installation Ionos). Fluxus 1.8.3 utilisé directement, **sans thème enfant** ; `user.css` vide, pas de code ajouté dans `functions.php`.
+- **Extensions actives (12)** : Solid Security (better-wp-security), Catch Gallery, Catch IDs, Catch Infinite Scroll, Catch Instagram Feed (testée seulement jusqu'à WP 6.3, probablement abandonnée), Catch Web Tools, Contact Form 7, Essential Content Types, Essential Widgets, To Top, UpdraftPlus, WordPress Importer (inutile).
+- **Installées mais inactives** : Wordfence, `ionos-assistant-disabled` → à supprimer.
+- **PHP 8.3/8.4** :
+  - Bloquant (déjà en PHP 8.1) : `fluxus/lib/lessc.inc.php` utilise `$name{0}` (3 occurrences), rejeté par PHP 8. Chargé uniquement à l'enregistrement dans Apparence > Personnaliser (`inc/customize/class-fluxus-customize.php:291`). Le CSS de personnalisation n'a pas été régénéré depuis le 28/09/2021 (`fluxus_customize_css_version`). Correctif : `{0}` → `[0]`, plus les 2 `${var}` (dépréciés en 8.2).
+  - Dépréciations sans blocage : propriétés dynamiques dans `admin/options-meta-box/class-options-meta-box-input.php` et `admin/media-meta-box/class-media-meta-box.php` ; paramètre optionnel avant un obligatoire dans `lib/intheme-menu-walker.php:117`.
+  - Bug sans rapport avec PHP : `if ( $value = $this->value )` (affectation au lieu d'une comparaison) dans `class-options-meta-box-input.php`, d'où une sélection fausse dans les listes déroulantes.
+- **Portfolios** : type de contenu `fluxus_portfolio` (19 publiés, 4 brouillons d'illustration), taxonomie `fluxus-project-type` : Photographie (enfants : Sport, Hospitalité, Autres), Graphisme, Illustration. Corporate, Mariage et Culture sont des projets directement sous Photographie, pas des sous-catégories ; Graphisme n'a aucune sous-catégorie. Les photos sont dans la méta `project-media-meta-box-data` (12 à 52 images par projet).
+- **Couverture (besoin 4)** : Fluxus prend l'image marquée « featured » dans la boîte média, sinon la première (`get_featured_item()`, `admin/project-media-meta-box/class-project-media-meta-box.php:132`). Aucun projet n'en a de marquée : montrer ce réglage à Gilles suffit sans doute, à vérifier sur le staging.
+- **Menu** : tous les liens sont des URL saisies à la main (fragiles). « Édition » ouvre le projet « Courir en Alsace » et « Illustration » le projet « Gribouillages » (des projets, pas des listes). « Culture » et le bouton du diaporama « épris de musique » pointent vers l'ancienne adresse `/photographie/musique/` (le projet est maintenant `/culture/`, ça marche grâce à une redirection).
+- **À nettoyer** : 12 pages de démonstration du thème publiées et indexables (Features, Accordion, Alerts, Buttons, Columns, Full Width, Gallery, Lists, Services, Social Icons, Table, Tabs, Typography), plus Video Slideshow, une page Blog vide, « Les martmots » et un contenu « tiroir » sans titre (Essential Content Types). Réglages de 5 anciens thèmes restés en base, sans conséquence.
 - Contrat séparé « IONOS MyWebsite Now Plus » (108481274) depuis le 30/09/2025, renouvellement le 28/09/2027 : doublon probable avec WordPress, à vérifier avec Gilles.
 
 ## Besoin
@@ -47,8 +63,7 @@ Ce dépôt contient la copie du site WordPress en production (récupérée par F
 
 ## Prochaines étapes
 
-1. Analyser le dépôt : version de Fluxus, thème enfant éventuel, extensions et versions, compatibilité PHP 8.3/8.4.
-2. Analyser l'export SQL (fourni à part, hors dépôt) : structure des portfolios (type de contenu, taxonomies), menu.
+1. ~~Analyser le dépôt~~ et 2. ~~l'export SQL~~ : fait le 12/12/2026, voir « Analyse technique ».
 3. Proposer le plan technique à valider : mise à jour PHP + résiliation du support prolongé, module « Galerie privée », page « code galerie », retouches graphisme, correction du lien « Édition ».
 4. Après les travaux : récupérer la facture Ionos pour montrer l'économie à Gilles.
 
