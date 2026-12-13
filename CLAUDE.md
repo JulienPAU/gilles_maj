@@ -120,7 +120,7 @@ Reste, dans l'ordre :
 4. Mise en production, dans l'ordre : PHP 8.4 → merge des branches → suppressions et mises à jour d'extensions (CF7 seulement après PHP ≥ 8.3) → couleur d'accent `#222e40` avant tout « Publier » → refaire en prod le ménage des contenus et l'entrée de menu « Galerie privée » → résilier le support PHP prolongé.
 5. Récupérer la facture Ionos pour montrer l'économie à Gilles.
 6. Ménage : supprimer la galerie de test locale, et `F:\gilles_maj` (doublon du dépôt, demander avant).
-7. **À la toute fin** : nouveau template du site façon « Bento ». D'abord les maquettes ensemble (Julien + Claude), puis une version que Gilles peut **seulement prévisualiser**, pas utiliser ni installer, tant que ce travail n'est pas payé.
+7. **À la toute fin** : nouveau template du site façon « Bento ». D'abord les maquettes ensemble (Julien + Claude), puis une version que Gilles peut **seulement prévisualiser**, pas utiliser ni installer, tant que ce travail n'est pas payé. **13/12/2026 : première série de maquettes faite** dans `maquettes/refonte/` (hors Git, exclu via `.git/info/exclude`), sommaire sur http://gilles.local/maquettes/refonte/ : accueil (A Bento, B Deux métiers, C Index), page métier avec filtres à la place des sous-menus (A Grille, B Rangées, C Mur), projet (A Mosaïque, B Grand format, C Visionneuse), qui suis-je (A Récit, B fusion avec contact), contact (A, B). Données réelles extraites de la base locale (`assets/data.js`). Julien choisit une variante par page.
 
 ## Questions ouvertes pour Gilles
 
