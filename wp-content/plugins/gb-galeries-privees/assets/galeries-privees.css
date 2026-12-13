@@ -81,7 +81,8 @@
 .gbgp-galerie--open {
 	box-sizing: border-box;
 	width: 100%;
-	padding: 1.2rem 1.5rem 2rem;
+	padding: 1.5rem 1.5rem 2rem;
+	border-top: 1px solid rgba(0, 0, 0, .1); /* Sépare la galerie de la barre de menu. */
 }
 
 .gbgp-bar {
@@ -140,16 +141,15 @@
 	align-items: center;
 	justify-content: center;
 	margin: 0;
-	background: #f2f2f2;
 	overflow: hidden;
 }
 
+/* La photo occupe tout le cadre sans être recadrée (agrandie si besoin) ;
+   les marges éventuelles restent blanches, donc invisibles. */
 .gbgp-stage__img {
 	display: block;
-	max-width: 100%;
-	max-height: 100%;
-	width: auto;
-	height: auto;
+	width: 100%;
+	height: 100%;
 	object-fit: contain;
 }
 

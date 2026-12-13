@@ -559,7 +559,7 @@ function gbgp_is_code_page() {
 
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_singular( GBGP_TYPE ) || gbgp_is_code_page() ) {
-		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.2.0' );
+		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.2.1' );
 	}
 	if ( is_singular( GBGP_TYPE ) && ! post_password_required( get_queried_object() ) ) {
 		wp_enqueue_script( 'gb-galeries-privees', plugins_url( 'assets/galerie.js', __FILE__ ), array(), '1.2.0', true );
