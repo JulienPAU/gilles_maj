@@ -105,9 +105,19 @@ Extension maison `wp-content/plugins/gb-galeries-privees/` (indépendante du th�
 
 ## Prochaines étapes
 
-1. ~~Analyser le dépôt~~ et 2. ~~l'export SQL~~ : fait le 12/12/2026, voir « Analyse technique ».
-3. Proposer le plan technique à valider : mise à jour PHP + résiliation du support prolongé, module « Galerie privée », page « code galerie », retouches graphisme, correction du lien « Édition ».
-4. Après les travaux : récupérer la facture Ionos pour montrer l'économie à Gilles.
+Fait (12-13/12/2026, en local) : analyse du dépôt et de l'export SQL, correctifs PHP 8.4 de Fluxus, tri des extensions, module « Galerie privée » (admin simplifiée, visionneuse, envoi de l'e-mail, page code, entrée de menu).
+
+Reste, dans l'ordre :
+1. Menu : remplacer les liens saisis à la main par de vrais liens, corriger « Culture » (pointe vers `/musique/`, la catégorie est `/culture/`), et « Édition » (pointe vers un seul projet, décision de Gilles).
+2. Graphisme au même niveau que la photo : accroche, « graphiste (un peu) », diaporama (avec Gilles).
+3. **Fichier de tests** (liste de vérifications à cocher) pour tout valider, puis tests sur le staging Ionos. Y inclure :
+   - HiDrive : **tester les deux cas avant de décider** : lien de partage d'un fichier ZIP et lien de partage d'un dossier (ce que voit le client dans une fenêtre privée, téléchargement de tout le dossier possible ?). Adapter ensuite le texte d'aide de la boîte Livraison.
+   - E-mail de livraison : arrivée en boîte de réception (pas en spam) sur une adresse Gmail ; sinon SMTP via une boîte Ionos.
+   - Écrans d'administration non testés en local (projet Fluxus / media box, options du diaporama, Personnaliser > Publier avec la couleur `#222e40`).
+4. Mise en production, dans l'ordre : PHP 8.4 → merge des branches → suppressions et mises à jour d'extensions (CF7 seulement après PHP ≥ 8.3) → couleur d'accent `#222e40` avant tout « Publier » → refaire en prod le ménage des contenus et l'entrée de menu « Galerie privée » → résilier le support PHP prolongé.
+5. Récupérer la facture Ionos pour montrer l'économie à Gilles.
+6. Ménage : supprimer la galerie de test locale, et `F:\gilles_maj` (doublon du dépôt, demander avant).
+7. **À la toute fin** : nouveau template du site façon « Bento ». D'abord les maquettes ensemble (Julien + Claude), puis une version que Gilles peut **seulement prévisualiser**, pas utiliser ni installer, tant que ce travail n'est pas payé.
 
 ## Questions ouvertes pour Gilles
 
