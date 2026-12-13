@@ -57,7 +57,7 @@ Branche `fix/php-fluxus` :
 - `admin/options-meta-box/class-options-meta-box-input.php` : la liste déroulante utilise `selected()` (avant, `if ( $value = $this->value )` donnait la même valeur à toutes les options, donc le choix n'était jamais enregistré).
 - `lib/intheme-menu-walker.php` : `display_element()` sans valeur par défaut pour `$depth`, comme la méthode parente.
 
-**Couleur d'accent** : le CSS de production (`wp-content/uploads/fluxus-customize.css`, généré le 28/09/2021) utilise `#222e40`, alors que le réglage enregistré est `#001849`. Le changement n'a jamais été appliqué à cause de l'erreur PHP 8. Au prochain enregistrement dans Apparence > Personnaliser après le correctif, la couleur passera à `#001849` : à valider avec Gilles.
+**Couleur d'accent** : le CSS de production (`wp-content/uploads/fluxus-customize.css`, généré le 28/09/2021) utilise `#222e40`, alors que le réglage enregistré est `#001849`. Le changement n'a jamais été appliqué à cause de l'erreur PHP 8. **Décision (13/12/2026) : on garde la couleur actuelle `#222e40`.** En production, avant tout clic sur Publier dans Apparence > Personnaliser, remettre « Couleur d'accent » à `#222e40` (fait en local : le CSS régénéré est alors identique octet pour octet à celui de la production).
 
 ## Besoin
 
