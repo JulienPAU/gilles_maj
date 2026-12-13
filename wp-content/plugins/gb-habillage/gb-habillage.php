@@ -52,7 +52,7 @@ add_filter( 'nav_menu_css_class', function ( $classes, $item ) {
 }, 10, 2 );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'gb-habillage', plugins_url( 'assets/habillage.css', __FILE__ ), array(), '1.1.2' );
+	wp_enqueue_style( 'gb-habillage', plugins_url( 'assets/habillage.css', __FILE__ ), array(), '1.1.3' );
 }, 20 );
 
 /** Accroche : sur la page d'accueil (diaporama Fluxus), placée dans le diaporama par un court script. */

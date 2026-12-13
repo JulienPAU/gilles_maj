@@ -172,18 +172,28 @@
  * Étiquette des diapositives : en haut à gauche, badge du thème
  * puis les mots de Gilles (au lieu de la bulle au centre).
  * ------------------------------------------------------------ */
-/* Sélecteur renforcé : sur petit écran, le script de Fluxus recolle la bulle au bord
-   (classes out-of-bounds--* avec !important). */
-.swiper-slide .content-box.gbh-kind.gbh-kind {
+/* La bulle occupe toute la largeur du diaporama et le texte est placé par une marge
+   intérieure. Le script de Fluxus repositionne la bulle selon la largeur de l'écran
+   (classes out-of-bounds--* en !important, jusqu'à 5 classes) : ce sélecteur à
+   6 classes passe devant dans tous les cas. */
+.js-slider .swiper-slide .content-box.gbh-kind.gbh-kind.gbh-kind {
 	top: 36px !important;
-	left: 44px !important;
-	right: auto !important;
+	left: 0 !important;
+	right: 0 !important;
 	bottom: auto !important;
-	width: auto;
-	max-width: 60%;
+	width: auto !important;
+	min-width: 0;
+	max-width: none;
+	height: auto !important;
+	overflow: visible !important;
 	transform: none !important;
 	text-align: left;
 	isolation: isolate;
+}
+
+.js-slider .swiper-slide .content-box.gbh-kind .content-box__contents {
+	max-width: 60%;
+	padding: 0 0 0 44px;
 }
 
 /* Léger assombrissement du coin, pour que le texte se lise sur toutes les photos. */
@@ -208,7 +218,7 @@
 }
 
 .gbh-kind .content-box__buttons::before {
-	display: inline-block;
+	display: table; /* sur sa propre ligne, à la largeur du texte */
 	margin-bottom: 12px;
 	padding: 6px 12px;
 	background: #222e40;
@@ -233,9 +243,7 @@
 }
 
 .gbh-kind .content-box__buttons .button {
-	display: block;
-	width: max-content;
-	max-width: 100%;
+	display: inline;
 	padding: 0;
 	border: 0;
 	background: none;
@@ -271,13 +279,12 @@
 }
 
 @media screen and (max-width: 768px) {
-	/* Fluxus étire la bulle d'un bord à l'autre sur petit écran : la marge se met à l'intérieur. */
-	.swiper-slide .content-box.gbh-kind.gbh-kind {
+	.js-slider .swiper-slide .content-box.gbh-kind.gbh-kind.gbh-kind {
 		top: 18px !important;
-		max-width: none;
 	}
 
-	.gbh-kind .content-box__contents {
+	.js-slider .swiper-slide .content-box.gbh-kind .content-box__contents {
+		max-width: none;
 		padding: 0 18px;
 	}
 
