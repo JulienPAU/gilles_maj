@@ -6,7 +6,7 @@ Ce dépôt contient la copie du site WordPress en production (récupérée par F
 
 ## Règles de travail
 
-- `main` = état du site en production. Toute modification se fait sur une branche dédiée ; Julien teste puis merge lui-même. Exception : ce CLAUDE.md peut aller directement sur `main`.
+- `main` = état du site en production. Toute modification se fait sur une branche dédiée ; Julien teste puis merge lui-même. Exception : ce CLAUDE.md peut aller directement sur `main`. **13/12/2026 : à la demande de Julien, les branches `fix/php-fluxus`, `chore/extensions`, `feat/galerie-privee` et `feat/accueil-graphisme` ont été fusionnées dans `main`, qui est donc en avance sur la production jusqu'à la mise en ligne (après les tests sur le staging).**
 - Tests sur le sous-domaine de staging créé chez Ionos, jamais directement en production.
 - Avant de modifier du code : lire en entier les fichiers concernés, faire valider le plan, livrer une version vérifiée (dire ce qui n'a pas pu être vérifié).
 - Solution minimale : pas d'extension lourde si quelques lignes suffisent.
