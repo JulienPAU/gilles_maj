@@ -27,11 +27,15 @@ get_header();
 				?>
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'gbgp-galerie gbgp-galerie--open' ); ?>>
 					<header class="gbgp-bar">
-						<div>
+						<div class="gbgp-bar__text">
+							<p class="gbgp-bar__kicker">Galerie privée</p>
 							<h1 class="gbgp-bar__title"><?php the_title(); ?></h1>
-							<?php if ( $photos ) : ?>
-								<p class="gbgp-bar__meta"><?php echo count( $photos ); ?> photo<?php echo count( $photos ) > 1 ? 's' : ''; ?></p>
-							<?php endif; ?>
+							<p class="gbgp-bar__meta">
+								<?php if ( $photos ) : ?>
+									<?php echo count( $photos ); ?> photo<?php echo count( $photos ) > 1 ? 's' : ''; ?> ·
+								<?php endif; ?>
+								disponible jusqu’au <?php echo esc_html( date_i18n( 'j F Y', strtotime( gbgp_expire_date( get_the_ID() ) ) ) ); ?>
+							</p>
 						</div>
 						<?php echo gbgp_download_box( get_post() ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé dans la fonction. ?>
 					</header>

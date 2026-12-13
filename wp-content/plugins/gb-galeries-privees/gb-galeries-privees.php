@@ -540,8 +540,8 @@ function gbgp_download_box( $post ) {
 	$expire = date_i18n( 'j F Y', strtotime( gbgp_expire_date( $post->ID ) ) );
 	$box    = '<div class="gbgp-download">';
 	if ( $zip ) {
-		$box .= '<a class="gbgp-button gbgp-button--big" href="' . esc_url( $zip ) . '" target="_blank" rel="noopener nofollow">Télécharger toutes les photos (ZIP)</a>';
-		$box .= '<p>En haute définition · disponible jusqu’au ' . esc_html( $expire ) . '</p>';
+		$box .= '<a class="gbgp-button gbgp-button--big" href="' . esc_url( $zip ) . '" target="_blank" rel="noopener nofollow"><svg class="gbgp-button__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Télécharger toutes les photos</span></a>';
+		$box .= '<p>Fichier ZIP · haute définition</p>';
 	} else {
 		$box .= '<p>Le téléchargement des photos en haute définition sera bientôt disponible.</p>';
 	}
@@ -559,7 +559,7 @@ function gbgp_is_code_page() {
 
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_singular( GBGP_TYPE ) || gbgp_is_code_page() ) {
-		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.2.1' );
+		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.3.0' );
 	}
 	if ( is_singular( GBGP_TYPE ) && ! post_password_required( get_queried_object() ) ) {
 		wp_enqueue_script( 'gb-galeries-privees', plugins_url( 'assets/galerie.js', __FILE__ ), array(), '1.2.0', true );
