@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Galeries privées
  * Description: Galeries clients protégées par code et mot de passe, avec lien de téléchargement du ZIP HD (HiDrive) et date d'expiration.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Julien Paulus
  * Text Domain: gb-galeries-privees
@@ -17,6 +17,8 @@ const GBGP_MAX_FAILS   = 5;                // Tentatives ratées (mot de passe o
 const GBGP_LOCK_TIME   = 15 * MINUTE_IN_SECONDS; // ...pendant 15 minutes après le dernier échec.
 const GBGP_META_ZIP    = '_gbgp_zip_url';
 const GBGP_META_EXPIRE = '_gbgp_expire';   // Date Y-m-d, dernier jour de disponibilité.
+const GBGP_META_PHOTOS = '_gbgp_photos';   // Identifiants des photos, dans l'ordre d'affichage.
+const GBGP_PASS_CHARS  = 'abcdefghjkmnpqrstuvwxyz23456789'; // Sans o/0, i/l/1.
 
 /* -------------------------------------------------------------------------
  * Type de contenu
@@ -42,10 +44,10 @@ function gbgp_register_type() {
 		'exclude_from_search' => true,  // ...mais jamais dans la recherche,
 		'has_archive'         => false, // ni dans une liste,
 		'show_in_nav_menus'   => false, // ni proposée dans les menus.
-		'show_in_rest'        => true,  // Éditeur de blocs (l'accès REST public est bloqué plus bas).
+		'show_in_rest'        => false, // Pas d'API publique ni d'éditeur de blocs : un titre et des photos suffisent.
 		'menu_icon'           => 'dashicons-lock',
 		'menu_position'       => 21,
-		'supports'            => array( 'title', 'editor', 'thumbnail', 'revisions' ),
+		'supports'            => array( 'title' ),
 		'rewrite'             => array( 'slug' => 'galerie', 'with_front' => false ),
 	) );
 }
@@ -60,6 +62,11 @@ function gbgp_random_string( $length, $chars ) {
 		$out .= $chars[ random_int( 0, strlen( $chars ) - 1 ) ];
 	}
 	return $out;
+}
+
+/** Un mot de passe propre à chaque galerie : 10 caractères tirés au hasard (générateur cryptographique). */
+function gbgp_new_password() {
+	return gbgp_random_string( 10, GBGP_PASS_CHARS );
 }
 
 /** Le code tapé par le client : sans espaces ni tirets, en majuscules. */
@@ -98,8 +105,12 @@ function gbgp_enforce_code_and_password( $data, $postarr ) {
 		$data['post_name'] = $code;
 	}
 
+	// Le champ « Mot de passe » de la boîte Livraison fait foi.
+	if ( isset( $postarr['gbgp_password'], $postarr['gbgp_nonce'] ) && wp_verify_nonce( sanitize_key( $postarr['gbgp_nonce'] ), 'gbgp_save' ) ) {
+		$data['post_password'] = substr( sanitize_text_field( wp_unslash( $postarr['gbgp_password'] ) ), 0, 255 );
+	}
 	if ( in_array( $data['post_status'], array( 'publish', 'future' ), true ) && '' === trim( $data['post_password'] ) ) {
-		$data['post_password'] = gbgp_random_string( 10, 'abcdefghjkmnpqrstuvwxyz23456789' );
+		$data['post_password'] = gbgp_new_password();
 	}
 
 	return $data;
@@ -109,9 +120,21 @@ function gbgp_enforce_code_and_password( $data, $postarr ) {
  * Champs « Livraison » dans l'administration
  * ---------------------------------------------------------------------- */
 
+/** Écran d'édition classique : un titre, des photos, la boîte Livraison. Rien d'autre à remplir. */
+add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
+	return GBGP_TYPE === $type ? false : $use;
+}, 10, 2 );
+
 add_action( 'add_meta_boxes_' . GBGP_TYPE, function () {
+	add_meta_box( 'gbgp_photos', 'Photos', 'gbgp_render_photos_box', GBGP_TYPE, 'normal', 'high' );
 	add_meta_box( 'gbgp_livraison', 'Livraison', 'gbgp_render_meta_box', GBGP_TYPE, 'normal', 'high' );
 } );
+
+/** Identifiants des photos de la galerie, dans l'ordre choisi (la première sert de couverture). */
+function gbgp_photo_ids( $post_id ) {
+	$ids = get_post_meta( $post_id, GBGP_META_PHOTOS, true );
+	return is_array( $ids ) ? array_values( array_filter( array_map( 'intval', $ids ), 'wp_attachment_is_image' ) ) : array();
+}
 
 function gbgp_expire_date( $post_id ) {
 	$date = get_post_meta( $post_id, GBGP_META_EXPIRE, true );
@@ -130,27 +153,50 @@ function gbgp_email_template( $post ) {
 		. "À bientôt,\nGilles Brayé";
 }
 
+function gbgp_render_photos_box( $post ) {
+	$ids = gbgp_photo_ids( $post->ID );
+	?>
+	<p class="description">Cliquez sur « Ajouter des photos », puis glissez vos fichiers dans la fenêtre (ou choisissez-les dans la médiathèque) et validez. Faites glisser les vignettes pour changer l’ordre : la première sert de couverture.</p>
+	<ul id="gbgp-photos-list" class="gbgp-admin-photos">
+		<?php foreach ( $ids as $id ) : ?>
+			<li data-id="<?php echo (int) $id; ?>"><?php echo wp_get_attachment_image( $id, 'thumbnail' ); ?><button type="button" class="gbgp-remove" aria-label="Retirer cette photo">×</button></li>
+		<?php endforeach; ?>
+	</ul>
+	<input type="hidden" id="gbgp-photos" name="gbgp_photos" value="<?php echo esc_attr( implode( ',', $ids ) ); ?>">
+	<p>
+		<button type="button" class="button button-primary button-large" id="gbgp-add-photos">Ajouter des photos</button>
+		<span id="gbgp-photos-count" class="description"></span>
+	</p>
+	<?php
+}
+
 function gbgp_render_meta_box( $post ) {
 	wp_nonce_field( 'gbgp_save', 'gbgp_nonce' );
 	$zip      = get_post_meta( $post->ID, GBGP_META_ZIP, true );
 	$expire   = gbgp_expire_date( $post->ID );
+	$password = '' !== $post->post_password ? $post->post_password : gbgp_new_password();
 	$has_code = gbgp_is_code_slug( $post->post_name );
 	?>
 	<p>
 		<label for="gbgp_zip"><strong>Lien du ZIP HiDrive</strong></label><br>
-		<input type="url" id="gbgp_zip" name="gbgp_zip" value="<?php echo esc_attr( $zip ); ?>" class="widefat" placeholder="https://…">
-		<span class="description">Le lien de partage HiDrive du ZIP haute définition (avec la même date d’expiration).</span>
+		<input type="url" id="gbgp_zip" name="gbgp_zip" value="<?php echo esc_attr( $zip ); ?>" class="widefat" placeholder="https://my.hidrive.com/share/…">
+		<span class="description">Dans HiDrive : clic droit sur le ZIP → « Partager » → copier le lien de partage, puis le coller ici. Il devient le bouton « Télécharger tout (ZIP) » de la galerie.</span>
+	</p>
+	<p>
+		<label for="gbgp_password"><strong>Mot de passe du client</strong></label><br>
+		<input type="text" id="gbgp_password" name="gbgp_password" value="<?php echo esc_attr( $password ); ?>" autocomplete="off" spellcheck="false" style="font-family:monospace;width:16em">
+		<button type="button" class="button" id="gbgp-new-password">Générer un autre</button><br>
+		<span class="description">Généré automatiquement, différent pour chaque galerie. Vous pouvez le remplacer par le vôtre.</span>
 	</p>
 	<p>
 		<label for="gbgp_expire"><strong>Disponible jusqu’au</strong></label><br>
 		<input type="date" id="gbgp_expire" name="gbgp_expire" value="<?php echo esc_attr( $expire ); ?>">
-		<span class="description">Après cette date, la galerie passe automatiquement en brouillon et n’est plus accessible.</span>
+		<span class="description">Après cette date, la galerie n’est plus accessible et repasse en brouillon.</span>
 	</p>
 	<?php if ( $has_code && 'publish' === $post->post_status ) : ?>
 		<hr>
 		<p>
 			<strong>Code :</strong> <code style="font-size:1.2em"><?php echo esc_html( gbgp_format_code( $post->post_name ) ); ?></code><br>
-			<strong>Mot de passe :</strong> <code><?php echo esc_html( $post->post_password ); ?></code><br>
 			<strong>Adresse :</strong> <a href="<?php echo esc_url( get_permalink( $post ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( get_permalink( $post ) ); ?></a>
 		</p>
 		<p>
@@ -159,9 +205,19 @@ function gbgp_render_meta_box( $post ) {
 			<button type="button" class="button" onclick="navigator.clipboard.writeText(document.getElementById('gbgp_email').value).then(()=>{this.textContent='Copié !'})">Copier l’e-mail</button>
 		</p>
 	<?php else : ?>
-		<p class="description">Le code, le mot de passe (généré automatiquement si le champ « Mot de passe » de WordPress est vide) et le modèle d’e-mail apparaissent ici une fois la galerie publiée. Rechargez la page après la publication.</p>
+		<p class="description">Après « Publier », le code de la galerie et l’e-mail prêt à envoyer au client apparaissent ici.</p>
 	<?php endif;
 }
+
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	$screen = get_current_screen();
+	if ( ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) || ! $screen || GBGP_TYPE !== $screen->post_type ) {
+		return;
+	}
+	wp_enqueue_media( array( 'post' => get_the_ID() ) ); // Les photos téléversées ici sont rattachées à la galerie.
+	wp_enqueue_script( 'gb-galeries-privees-admin', plugins_url( 'assets/admin.js', __FILE__ ), array( 'jquery', 'jquery-ui-sortable' ), '1.1.0', true );
+	wp_enqueue_style( 'gb-galeries-privees-admin', plugins_url( 'assets/admin.css', __FILE__ ), array(), '1.1.0' );
+} );
 
 add_action( 'save_post_' . GBGP_TYPE, 'gbgp_save_meta_box' );
 function gbgp_save_meta_box( $post_id ) {
@@ -178,6 +234,18 @@ function gbgp_save_meta_box( $post_id ) {
 	$expire = isset( $_POST['gbgp_expire'] ) ? sanitize_text_field( wp_unslash( $_POST['gbgp_expire'] ) ) : '';
 	if ( preg_match( '/^\d{4}-\d{2}-\d{2}$/', $expire ) ) {
 		update_post_meta( $post_id, GBGP_META_EXPIRE, $expire );
+	}
+
+	$raw = isset( $_POST['gbgp_photos'] ) ? sanitize_text_field( wp_unslash( $_POST['gbgp_photos'] ) ) : '';
+	$ids = array_values( array_unique( array_filter( array_map( 'intval', explode( ',', $raw ) ), 'wp_attachment_is_image' ) ) );
+	update_post_meta( $post_id, GBGP_META_PHOTOS, $ids );
+
+	// Une photo choisie dans la médiathèque sans être rattachée à un contenu est rattachée
+	// à la galerie : elle profite alors des protections (API, page de pièce jointe).
+	foreach ( $ids as $id ) {
+		if ( 0 === (int) get_post_field( 'post_parent', $id ) ) {
+			wp_update_post( array( 'ID' => $id, 'post_parent' => $post_id ) );
+		}
 	}
 }
 
@@ -330,9 +398,12 @@ add_filter( 'protected_title_format', function ( $format, $post ) {
 	return GBGP_TYPE === get_post_type( $post ) ? '%s' : $format;
 }, 10, 2 );
 
-/** Modèle d'affichage : celui d'une page Fluxus en pleine largeur, sans date, auteur ni commentaires. */
+/** Modèles d'affichage : pleine largeur, centrés, sans barre latérale, date, auteur ni commentaires. */
 add_filter( 'template_include', function ( $template ) {
-	return is_singular( GBGP_TYPE ) ? __DIR__ . '/templates/galerie.php' : $template;
+	if ( is_singular( GBGP_TYPE ) ) {
+		return __DIR__ . '/templates/galerie.php';
+	}
+	return gbgp_is_code_page() ? __DIR__ . '/templates/code.php' : $template;
 } );
 
 add_filter( 'the_password_form', 'gbgp_password_form', 10, 2 );
@@ -345,13 +416,13 @@ function gbgp_password_form( $output, $post = null ) {
 	ob_start();
 	?>
 	<form action="<?php echo esc_url( site_url( 'wp-login.php?action=postpass', 'login_post' ) ); ?>" method="post" class="gbgp-form post-password-form">
-		<p>Cette galerie est protégée. Saisissez le mot de passe reçu par e-mail.</p>
+		<p>Saisissez le mot de passe reçu par e-mail avec vos photos.</p>
 		<?php if ( $wrong ) : ?>
 			<p class="gbgp-error" role="alert">Mot de passe incorrect.</p>
 		<?php endif; ?>
-		<p>
-			<label for="gbgp-pass-<?php echo (int) $post->ID; ?>">Mot de passe</label>
-			<input name="post_password" id="gbgp-pass-<?php echo (int) $post->ID; ?>" type="password" autocomplete="off" required>
+		<p class="gbgp-field">
+			<label for="gbgp-pass-<?php echo (int) $post->ID; ?>" class="screen-reader-text">Mot de passe</label>
+			<input name="post_password" id="gbgp-pass-<?php echo (int) $post->ID; ?>" type="password" placeholder="Mot de passe" autocomplete="off" required>
 			<input type="submit" value="Ouvrir la galerie">
 		</p>
 	</form>
@@ -359,13 +430,8 @@ function gbgp_password_form( $output, $post = null ) {
 	return ob_get_clean();
 }
 
-/** Bouton de téléchargement du ZIP, ajouté sous les photos. */
-add_filter( 'the_content', 'gbgp_add_download_button', 20 );
-function gbgp_add_download_button( $content ) {
-	$post = get_post();
-	if ( ! $post || GBGP_TYPE !== $post->post_type || ! is_singular( GBGP_TYPE ) || ! in_the_loop() || post_password_required( $post ) ) {
-		return $content;
-	}
+/** Bouton de téléchargement du ZIP, affiché sous les photos. */
+function gbgp_download_box( $post ) {
 	$zip    = get_post_meta( $post->ID, GBGP_META_ZIP, true );
 	$expire = date_i18n( 'j F Y', strtotime( gbgp_expire_date( $post->ID ) ) );
 	$box    = '<div class="gbgp-download">';
@@ -375,12 +441,21 @@ function gbgp_add_download_button( $content ) {
 	} else {
 		$box .= '<p>Le téléchargement des photos en haute définition sera bientôt disponible.</p>';
 	}
-	return $content . $box . '</div>';
+	return $box . '</div>';
+}
+
+/** La page qui contient le champ « code » (créée à l'activation). */
+function gbgp_is_code_page() {
+	if ( ! is_page() ) {
+		return false;
+	}
+	$page = get_queried_object();
+	return $page && has_shortcode( $page->post_content, 'gb_code_galerie' );
 }
 
 add_action( 'wp_enqueue_scripts', function () {
-	if ( is_singular( GBGP_TYPE ) || is_page() ) {
-		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.0.0' );
+	if ( is_singular( GBGP_TYPE ) || gbgp_is_code_page() ) {
+		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.1.0' );
 	}
 } );
 
@@ -395,16 +470,16 @@ function gbgp_code_form() {
 	?>
 	<form method="post" class="gbgp-form">
 		<?php wp_nonce_field( 'gbgp_code', 'gbgp_code_nonce' ); ?>
-		<p>Saisissez le code de galerie indiqué dans votre e-mail.</p>
+		<p>Saisissez le code reçu par e-mail avec vos photos.</p>
 		<?php if ( 'locked' === $error ) : ?>
 			<p class="gbgp-error" role="alert"><?php echo esc_html( gbgp_locked_message() ); ?></p>
 		<?php elseif ( 'invalid' === $error ) : ?>
 			<p class="gbgp-error" role="alert">Ce code ne correspond à aucune galerie disponible.</p>
 		<?php endif; ?>
-		<p>
-			<label for="gbgp-code">Code de galerie</label>
-			<input type="text" name="gbgp_code" id="gbgp-code" placeholder="ex. K7M2-XQ9P" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-			<input type="submit" value="Accéder à la galerie">
+		<p class="gbgp-field">
+			<label for="gbgp-code" class="screen-reader-text">Code de galerie</label>
+			<input type="text" name="gbgp_code" id="gbgp-code" placeholder="K7M2-XQ9P" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+			<input type="submit" value="Voir mes photos">
 		</p>
 	</form>
 	<?php
@@ -413,7 +488,7 @@ function gbgp_code_form() {
 
 add_action( 'template_redirect', 'gbgp_handle_code_form' );
 function gbgp_handle_code_form() {
-	if ( empty( $_POST['gbgp_code'] ) || ! is_page() ) {
+	if ( empty( $_POST['gbgp_code'] ) || ! gbgp_is_code_page() ) {
 		return;
 	}
 	$back = get_permalink( get_queried_object_id() );

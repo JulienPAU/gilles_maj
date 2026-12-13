@@ -1,33 +1,62 @@
-/* Galeries privées : formulaires (code, mot de passe) et bouton de téléchargement. */
+/* Galeries privées : page du code, formulaire de mot de passe, galerie. */
 
-.gbgp-form {
-	max-width: 32rem;
+.gbgp-page {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 2rem 1.5rem 4rem;
 }
 
-.gbgp-form label {
-	display: block;
-	margin-bottom: .4em;
-	font-weight: bold;
+/* Carte centrée : page du code et galerie verrouillée. */
+.gbgp-card {
+	max-width: 30rem;
+	margin: 6vh auto 0;
+	padding: 2.5rem 2rem;
+	border: 1px solid rgba(0, 0, 0, .08);
+	text-align: center;
+}
+
+.gbgp-title {
+	margin: 0 0 .6em;
+	text-align: center;
+}
+
+.gbgp-form p {
+	margin: 0 0 1.2em;
+}
+
+.gbgp-field {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: .8em;
+	max-width: 20rem;
+	margin: 1.5em auto 0 !important;
 }
 
 .gbgp-form input[type="text"],
 .gbgp-form input[type="password"] {
+	box-sizing: border-box;
 	width: 100%;
-	max-width: 20rem;
-	margin-bottom: .8em;
-	padding: .6em .8em;
-	font-size: 1rem;
+	margin: 0;
+	padding: .8em 1em;
+	border: 1px solid rgba(0, 0, 0, .25);
+	font-size: 1.1rem;
+	text-align: center;
 }
 
 .gbgp-form input[type="text"] {
 	text-transform: uppercase;
-	letter-spacing: .1em;
+	letter-spacing: .15em;
 }
 
 .gbgp-form input[type="submit"],
 .gbgp-button {
 	display: inline-block;
-	padding: .8em 1.6em;
+	box-sizing: border-box;
+	margin: 0;
+	padding: .9em 1.8em;
 	border: 0;
 	background: #222e40;
 	color: #fff;
@@ -45,10 +74,53 @@
 
 .gbgp-error {
 	color: #b3261e;
+	font-weight: bold;
+}
+
+/* Galerie ouverte. */
+.gbgp-header {
+	margin-bottom: 1.5rem;
+}
+
+.gbgp-header .featured-media,
+.gbgp-header .post-image img {
+	width: 100%;
+}
+
+.gbgp-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.gbgp-grid li {
+	margin: 0;
+	aspect-ratio: 3 / 2;
+	overflow: hidden;
+}
+
+.gbgp-grid a {
+	display: block;
+	height: 100%;
+}
+
+.gbgp-grid img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: opacity .2s;
+}
+
+.gbgp-grid a:hover img {
+	opacity: .85;
 }
 
 .gbgp-download {
-	margin: 2.5em 0 1em;
+	margin: 3em 0 1em;
 	text-align: center;
 }
 
@@ -57,19 +129,23 @@
 	opacity: .75;
 }
 
-/* Le thème date d'avant l'éditeur de blocs : grille minimale pour le bloc Galerie. */
-.gbgp-galerie .wp-block-gallery {
+.gbgp-edit {
+	text-align: center;
+}
+
+/* Anciennes galeries créées avec l'éditeur de blocs. */
+.gbgp-legacy .wp-block-gallery {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 	gap: 8px;
 }
 
-.gbgp-galerie .wp-block-gallery .wp-block-image {
+.gbgp-legacy .wp-block-gallery .wp-block-image {
 	width: auto !important;
 	margin: 0;
 }
 
-.gbgp-galerie .wp-block-gallery img {
+.gbgp-legacy .wp-block-gallery img {
 	display: block;
 	width: 100%;
 	height: 100%;
