@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette qui suis-je</title>
+<!-- MAQUETTE jetable : deux variantes de « Qui suis-je ? », ?variant=A|B. Textes d'aujourd'hui. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=6">
+<style>
+.texte p { margin: 0 0 16px; color: var(--texte-2); font-size: 18px; }
+.texte ul { margin: 0 0 16px; padding-left: 20px; color: var(--texte-2); font-size: 18px; }
+.texte .fin { color: var(--texte); font-weight: 700; }
+
+/* ===== A : Récit ===== */
+.vA .banniere { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; margin-top: 24px; }
+.vA .recit { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; padding: 56px 0; }
+.vA .recit h1 { font-size: 16px; color: var(--texte-3); text-transform: none; }
+.vA .recit h2 { margin-top: 12px; font-size: clamp(32px, 4vw, 60px); }
+.vA .banniere--2 { aspect-ratio: 4 / 1; }
+.metiers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
+.metiers a { position: relative; display: flex; align-items: flex-end; min-height: 280px; padding: 24px; border-radius: 12px; overflow: hidden; color: #fff; text-decoration: none; }
+.metiers img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.metiers a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 60%); }
+.metiers strong { position: relative; z-index: 1; font-size: clamp(24px, 3vw, 40px); text-transform: uppercase; }
+.metiers strong::after { content: " →"; font-weight: 400; }
+.credits { margin-top: 24px; color: var(--texte-3); font-size: 13px; }
+@media (max-width: 800px) { .vA .recit, .metiers { grid-template-columns: 1fr; gap: 24px; } .vA .recit { padding: 32px 0; } .vA .banniere { aspect-ratio: 2 / 1; } .metiers a { min-height: 200px; } }
+
+/* ===== B : Qui suis-je et contact ===== */
+.vB .duo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; padding-top: 40px; }
+.vB .portrait { display: block; width: 100%; height: clamp(260px, 33vw, 620px); object-fit: cover; object-position: 50% 30%; }
+.vB h1 { font-size: clamp(32px, 4vw, 56px); margin-bottom: 8px; }
+.vB .sous { margin: 0 0 24px; color: var(--encre); font-size: 20px; font-weight: 700; }
+.vB .contact { position: sticky; top: 104px; align-self: start; padding: 32px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); }
+.vB .contact h2 { margin: 0 0 16px; font-size: 24px; text-transform: uppercase; }
+.vB .coord { display: grid; gap: 8px; margin: 0 0 24px; padding: 0 0 24px; border-bottom: 1px solid var(--filet); list-style: none; }
+.vB .coord a { font-size: 18px; font-weight: 700; color: var(--encre); text-decoration: none; }
+.vB .coord a:hover { text-decoration: underline; }
+.vB .coord span { color: var(--texte-2); }
+@media (max-width: 900px) { .vB .portrait { height: 56vw; } .vB .duo { grid-template-columns: 1fr; gap: 32px; } .vB .contact { position: static; padding: 20px; } }
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>window.GB_DEMO = true;</script>
+<script src="assets/data.js"></script>
+<script src="assets/proto.js?v=7"></script>
+<script>
+(function () {
+	const { esc, lienMetier, imgForme, projet } = Proto;
+	const q = window.GB.qsj, c = window.GB.contact;
+	const texte = '<div class="texte"><p>' + esc(q.p1) + '</p><p>' + esc(q.p2) + '</p><ul>' + q.liste.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul><p class="fin">' + esc(q.fin) + '</p></div>';
+	const metiers = '<nav class="metiers" aria-label="Mes métiers"><a href="' + lienMetier('photographie') + '"><img src="' + imgForme(projet('corporate'), 'paysage') + '" alt="" loading="lazy"><strong>Photographie</strong></a>'
+		+ '<a href="' + lienMetier('graphisme') + '"><img src="' + imgForme(projet('gribouillages'), 'paysage') + '" alt="" loading="lazy"><strong>Graphisme</strong></a></nav>';
+	const tel = '<a href="tel:' + c.tel.replace(/\s/g, '') + '">' + c.tel + '</a>', mail = '<a href="mailto:' + c.mail + '">' + c.mail + '</a>';
+
+	window.VARIANTES = [
+		{
+			cle: 'A', nom: 'Récit', note: 'grandes photos, texte en deux colonnes',
+			rendu: () => '<div class="wrap"><img class="banniere" src="' + q.img1 + '" alt="Gilles Brayé">'
+				+ '<section class="recit"><div><h1>Qui suis-je ?</h1><h2 class="titre">' + esc(q.titre) + '</h2></div>' + texte + '</section>'
+				+ '<img class="banniere banniere--2" src="' + q.img2 + '" alt="" loading="lazy">'
+				+ '<p class="credits">Photos : Vanessa Moselle, Boris Fourquet, Vanessa Meyer (Journal L’Alsace).</p>' + metiers + '</div>',
+		},
+		{
+			cle: 'B', nom: 'Qui suis-je et contact', note: 'une seule page : le menu perd une entrée',
+			rendu: () => '<img class="portrait" src="' + q.img1 + '" alt="Gilles Brayé"><div class="wrap"><div class="duo"><section><h1 class="titre">Qui suis-je ?</h1><p class="sous">' + esc(q.titre) + '</p>' + texte + '</section>'
+				+ '<aside class="contact" id="contact"><h2>Construisons votre projet ensemble</h2><ul class="coord"><li>' + tel + '</li><li>' + mail + '</li><li><span>Rencontrer ' + esc(c.lieu) + '</span></li></ul>' + Proto.formulaire() + '</aside></div>' + metiers + '</div>',
+		},
+	];
+	Proto.demarrer('apropos');
+})();
+</script>
+</body>
+</html>

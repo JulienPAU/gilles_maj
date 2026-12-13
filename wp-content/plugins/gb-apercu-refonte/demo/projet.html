@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette projet</title>
+<!-- MAQUETTE jetable : trois variantes de la page projet (?p=slug), ?variant=A|B|C. 24 images maximum par projet dans la maquette. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=6">
+<style>
+.fil { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; color: var(--texte-3); font-size: 14px; }
+.fil li + li::before { content: "/"; margin-right: 6px; }
+.fil a { color: var(--texte-2); }
+.suite { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
+.suite a { position: relative; display: flex; align-items: flex-end; min-height: 200px; padding: 20px; border-radius: 12px; overflow: hidden; color: #fff; text-decoration: none; }
+.suite a img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.suite a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,0) 60%); }
+.suite span { position: relative; z-index: 1; }
+.suite small { display: block; font-size: 13px; opacity: .85; }
+.suite strong { font-size: 24px; text-transform: uppercase; }
+.suite a:last-child { justify-content: flex-end; text-align: right; }
+@media (max-width: 700px) { .suite { grid-template-columns: 1fr; } .suite a { min-height: 140px; } }
+
+/* ===== A : Mosaïque justifiée ===== */
+.vA .tete { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; padding: 40px 0 32px; }
+.vA h1 { margin-top: 12px; font-size: clamp(36px, 5vw, 72px); }
+.vA .tete p { margin: 0; color: var(--texte-2); font-size: 18px; }
+.vA .tete small { display: block; margin-top: 8px; color: var(--texte-3); font-size: 14px; }
+.mosaique { display: flex; flex-wrap: wrap; gap: 8px; }
+.mosaique::after { content: ""; flex-grow: 999; }
+.mosaique button { position: relative; height: clamp(180px, 22vw, 320px); padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--releve); cursor: zoom-in; }
+.mosaique img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) { .vA .tete { grid-template-columns: 1fr; gap: 12px; } .mosaique button { height: 140px; } }
+
+/* ===== B : Défilement grand format ===== */
+.vB .cols { display: grid; grid-template-columns: 320px 1fr; gap: 48px; padding-top: 32px; }
+.vB .cote { position: sticky; top: 104px; align-self: start; }
+.vB h1 { margin: 12px 0 16px; font-size: clamp(32px, 3.4vw, 52px); }
+.vB .cote p { margin: 0 0 16px; color: var(--texte-2); }
+.vB .cote small { display: block; margin-bottom: 24px; color: var(--texte-3); font-size: 14px; }
+.vB .cote nav { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--filet); }
+.vB .cote nav a { font-weight: 700; color: var(--encre); }
+.flux { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.flux img { width: 100%; height: auto; border-radius: 8px; background: var(--releve); }
+.flux .large { grid-column: 1 / -1; }
+@media (max-width: 900px) { .vB .cols { grid-template-columns: 1fr; gap: 24px; } .vB .cote { position: static; } .flux { grid-template-columns: 1fr; } }
+
+/* ===== C : Visionneuse ===== */
+.vC .tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 24px 0 16px; }
+.vC h1 { margin-top: 8px; font-size: clamp(28px, 3vw, 44px); }
+.vC .tete p { margin: 0; max-width: 52ch; color: var(--texte-2); }
+.visio { display: grid; grid-template-columns: 1fr 300px; gap: 12px; height: calc(100svh - 72px - 150px); min-height: 460px; }
+.scene { position: relative; display: grid; place-items: center; border-radius: 12px; background: #15171c; overflow: hidden; }
+.scene img { width: 100%; height: 100%; object-fit: contain; }
+.scene button { position: absolute; top: 50%; width: 48px; height: 48px; border: 0; border-radius: 8px; background: rgba(255,255,255,.12); color: #fff; font-size: 22px; transform: translateY(-50%); cursor: pointer; }
+.scene button:hover { background: rgba(255,255,255,.24); }
+.scene .prec { left: 12px; } .scene .suiv { right: 12px; }
+.scene .num { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 4px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+.planche { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-content: start; overflow-y: auto; }
+.planche button { aspect-ratio: 1; padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; background: var(--releve); cursor: pointer; }
+.planche button[aria-current="true"] { border-color: var(--encre); }
+.planche img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 800px) {
+	.visio { grid-template-columns: 1fr; height: auto; }
+	.scene { aspect-ratio: 4 / 3; }
+	.planche { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72px; overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>window.GB_DEMO = true;</script>
+<script src="assets/data.js"></script>
+<script src="assets/proto.js?v=7"></script>
+<script>
+(function () {
+	const { esc, metier, lienProjet, lienMetier, imgForme, theme, nomMetier, param } = Proto;
+	const p = Proto.projet(param('p')) || Proto.projet('trail');
+	const freres = metier(p.metier);
+	const i = freres.indexOf(p);
+	const prec = freres[(i - 1 + freres.length) % freres.length], suiv = freres[(i + 1) % freres.length];
+	const srcs = p.img.map((x) => x[0]);
+
+	const fil = '<ol class="fil" aria-label="Fil d’Ariane"><li><a href="accueil.html">Accueil</a></li><li><a href="' + lienMetier(p.metier) + '">' + nomMetier(p.metier) + '</a></li>'
+		+ (p.sous.filter((s) => s !== 'illustration').map((s) => '<li><a href="' + lienMetier(p.metier, s) + '">' + Proto.nomSous(s) + '</a></li>').join('')) + '<li aria-current="page">' + esc(p.title) + '</li></ol>';
+	const suite = '<nav class="suite" aria-label="Autres projets"><a href="' + lienProjet(prec) + '"><img src="' + imgForme(prec, 'paysage') + '" alt="" loading="lazy"><span><small>← Projet précédent</small><strong>' + esc(prec.title) + '</strong></span></a>'
+		+ '<a href="' + lienProjet(suiv) + '"><img src="' + imgForme(suiv, 'paysage') + '" alt="" loading="lazy"><span><small>Projet suivant →</small><strong>' + esc(suiv.title) + '</strong></span></a></nav>';
+	const titre = '<h1 class="titre">' + esc(p.title) + '</h1>';
+	const garderVariante = (el) => el.querySelectorAll('.suite a').forEach((a) => { a.href += '&variant=' + (param('variant') || 'A'); });
+
+	window.VARIANTES = [
+		{
+			cle: 'A', nom: 'Mosaïque', note: 'toutes les images d’un coup d’œil, clic = plein écran',
+			rendu: () => '<div class="wrap"><section class="tete"><div>' + fil + titre + '</div><p>' + esc(p.desc) + '<small>' + p.n + ' images</small></p></section>'
+				+ '<div class="mosaique">' + p.img.map((im, k) => '<button type="button" data-i="' + k + '" style="flex-grow:' + (im[1] / im[2]).toFixed(3) + ';width:calc(' + (im[1] / im[2]).toFixed(3) + ' * clamp(180px, 22vw, 320px))" aria-label="Agrandir l’image ' + (k + 1) + '"><img src="' + im[0] + '" alt="" loading="lazy"></button>').join('') + '</div>'
+				+ suite + '</div>',
+			apres: (el) => { garderVariante(el); el.querySelectorAll('.mosaique button').forEach((b) => (b.onclick = () => Proto.visionneuse(srcs, +b.dataset.i))); },
+		},
+		{
+			cle: 'B', nom: 'Grand format', note: 'texte fixe à gauche, images qui défilent',
+			rendu: () => {
+				// Paysage = pleine largeur ; deux portraits qui se suivent = côte à côte.
+				let html = '', k = 0;
+				while (k < p.img.length) {
+					const a = p.img[k], b = p.img[k + 1];
+					if (a[2] > a[1] && b && b[2] > b[1]) { html += '<img src="' + a[0] + '" alt="" loading="lazy" width="' + a[1] + '" height="' + a[2] + '"><img src="' + b[0] + '" alt="" loading="lazy" width="' + b[1] + '" height="' + b[2] + '">'; k += 2; }
+					else { html += '<img class="large" src="' + a[0] + '" alt="" loading="lazy" width="' + a[1] + '" height="' + a[2] + '">'; k += 1; }
+				}
+				return '<div class="wrap"><div class="cols"><aside class="cote">' + fil + titre + '<p>' + esc(p.desc) + '</p><small>' + p.n + ' images · ' + theme(p) + '</small>'
+					+ '<nav aria-label="Autres projets"><a href="' + lienProjet(suiv) + '">Projet suivant : ' + esc(suiv.title) + ' →</a><a href="' + lienMetier(p.metier) + '">Tous les projets ' + nomMetier(p.metier).toLowerCase() + '</a><a href="contact.html">Un projet similaire ? Me contacter</a></nav></aside>'
+					+ '<div class="flux">' + html + '</div></div>' + suite + '</div>';
+			},
+			apres: garderVariante,
+		},
+		{
+			cle: 'C', nom: 'Visionneuse', note: 'comme la galerie privée : grande image et planche',
+			rendu: () => '<div class="wrap"><section class="tete"><div>' + fil + '<h1 class="titre">' + esc(p.title) + '</h1></div><p>' + esc(p.desc) + '</p></section>'
+				+ '<div class="visio" data-fleches><figure class="scene" style="margin:0"><img src="' + srcs[0] + '" alt=""><button class="prec" type="button" aria-label="Image précédente">←</button><button class="suiv" type="button" aria-label="Image suivante">→</button><span class="num">1 / ' + srcs.length + '</span></figure>'
+				+ '<div class="planche">' + srcs.map((s, k) => '<button type="button" data-i="' + k + '" aria-label="Image ' + (k + 1) + '"' + (k ? '' : ' aria-current="true"') + '><img src="' + s + '" alt="" loading="lazy"></button>').join('') + '</div></div>'
+				+ suite + '</div>',
+			apres: (el) => {
+				garderVariante(el);
+				let cur = 0;
+				const montrer = (k) => {
+					cur = (k + srcs.length) % srcs.length;
+					el.querySelector('.scene img').src = srcs[cur];
+					el.querySelector('.num').textContent = (cur + 1) + ' / ' + srcs.length;
+					el.querySelectorAll('.planche button').forEach((b) => b.setAttribute('aria-current', +b.dataset.i === cur));
+					el.querySelector('.planche [aria-current="true"]').scrollIntoView({ block: 'nearest', inline: 'nearest' });
+				};
+				el.querySelector('.prec').onclick = () => montrer(cur - 1);
+				el.querySelector('.suiv').onclick = () => montrer(cur + 1);
+				el.querySelectorAll('.planche button').forEach((b) => (b.onclick = () => montrer(+b.dataset.i)));
+				document.onkeydown = (e) => { if (!el.querySelector('[data-fleches]')) return; if (e.key === 'ArrowLeft') montrer(cur - 1); if (e.key === 'ArrowRight') montrer(cur + 1); };
+			},
+		},
+	];
+	Proto.demarrer('projet');
+})();
+</script>
+</body>
+</html>

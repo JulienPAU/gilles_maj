@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette catégorie</title>
+<!-- MAQUETTE jetable : trois variantes de la page d'un métier (?cat=photographie|graphisme), ?variant=A|B|C. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=6">
+<style>
+.tete { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; padding: 48px 0 24px; }
+.tete h1 { font-size: clamp(36px, 5vw, 72px); }
+.tete p { margin: 0; color: var(--texte-2); font-size: 18px; }
+.tete .autre { display: inline-block; margin-top: 12px; color: var(--encre); font-size: 17px; font-weight: 700; }
+.tete .autre:hover { text-decoration: underline; }
+.tete .compte { display: block; margin-top: 8px; color: var(--texte-3); font-size: 14px; font-variant-numeric: tabular-nums; }
+.filtres { display: flex; flex-wrap: wrap; gap: 6px; padding: 16px 0 24px; border-top: 1px solid var(--filet); }
+.filtres button { min-height: 40px; padding: 0 16px; border: 1px solid var(--filet); border-radius: 8px; background: var(--carte); font-weight: 700; cursor: pointer; transition: background-color .15s var(--ease); }
+.filtres button:hover { background: var(--releve); }
+.filtres button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: #fff; }
+.filtres button span { margin-left: 6px; color: inherit; opacity: .6; font-weight: 400; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) {
+	.tete { grid-template-columns: 1fr; gap: 12px; padding-top: 32px; }
+	.filtres { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--marge) * -1); padding-left: var(--marge); padding-right: var(--marge); }
+	.filtres button { flex: none; }
+}
+
+/* ===== A : Grille + filtres ===== */
+.grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; }
+.carte { text-decoration: none; }
+.carte .vignette { aspect-ratio: 4 / 3; }
+.carte h2 { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; font-size: 22px; text-transform: uppercase; }
+.carte p { margin: 0; color: var(--texte-2); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.carte small { display: block; margin-top: 6px; color: var(--texte-3); font-size: 13px; }
+.carte:hover h2 { color: var(--encre); text-decoration: underline; }
+@media (max-width: 1000px) { .grille { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .grille { grid-template-columns: 1fr; } }
+
+/* ===== B : Rangées ===== */
+.groupe { margin-top: 48px; }
+.groupe > h2 { margin: 0 0 8px; color: var(--texte-3); font-size: 14px; }
+.rangee { display: grid; grid-template-columns: 280px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--filet); }
+.rangee h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 24px; text-transform: uppercase; line-height: 1.1; }
+.rangee p { margin: 0 0 12px; color: var(--texte-2); font-size: 15px; }
+.rangee a.lien { font-weight: 700; color: var(--encre); }
+.bande-img { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.bande-img button { flex: none; height: 220px; padding: 0; border: 0; border-radius: 8px; overflow: hidden; background: var(--releve); cursor: zoom-in; scroll-snap-align: start; }
+.bande-img img { height: 100%; width: auto; }
+@media (max-width: 800px) {
+	.rangee { grid-template-columns: 1fr; gap: 12px; }
+	.bande-img { margin: 0 calc(var(--marge) * -1); padding-left: var(--marge); }
+	.bande-img button { height: 180px; }
+}
+
+/* ===== C : Mur d'images ===== */
+.mur { columns: 4 260px; column-gap: 12px; }
+.mur figure { position: relative; margin: 0 0 12px; break-inside: avoid; border-radius: 8px; overflow: hidden; background: var(--releve); }
+.mur button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.mur img { width: 100%; height: auto; }
+.mur figcaption { position: absolute; left: 8px; bottom: 8px; opacity: 0; transition: opacity .15s var(--ease); }
+.mur figure:hover figcaption, .mur figure:focus-within figcaption { opacity: 1; }
+.mur figcaption a { display: inline-block; padding: 4px 10px; border-radius: 4px; background: rgba(17, 17, 17, .82); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+@media (hover: none) { .mur figcaption { opacity: 1; } }
+@media (max-width: 600px) { .mur { columns: 2; column-gap: 8px; } .mur figure { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>window.GB_DEMO = true;</script>
+<script src="assets/data.js"></script>
+<script src="assets/proto.js?v=7"></script>
+<script>
+(function () {
+	const { esc, metier, lienProjet, imgForme, theme, param } = Proto;
+	const cat = param('cat') === 'graphisme' ? 'graphisme' : 'photographie';
+	const projets = metier(cat);
+	const infos = {
+		photographie: { titre: 'Photographie', texte: 'Sport, hospitalité, entreprises, culture et mariage : des reportages pour faire vivre vos événements et vos savoir-faire.', autre: 'graphisme', lienAutre: 'Voir aussi les projets de graphiste' },
+		graphisme: { titre: 'Graphisme', texte: 'Affiches, supports d’événement, réseaux sociaux, magazine et illustrations, pensés pour la promotion.', autre: 'photographie', lienAutre: 'Voir aussi les reportages photo' },
+	}[cat];
+
+	// Filtres : regroupe Sport et Hospitalité, les autres projets ont chacun leur filtre.
+	const groupes = [];
+	['sport', 'hospitalite'].forEach((s) => {
+		const l = projets.filter((p) => p.sous.includes(s));
+		if (l.length) groupes.push({ cle: s, nom: Proto.nomSous(s), projets: l });
+	});
+	projets.filter((p) => !groupes.some((g) => g.projets.includes(p))).forEach((p) => groupes.push({ cle: p.slug, nom: p.sous.includes('illustration') ? 'Illustration' : p.title, projets: [p] }));
+
+	const tete = () => '<div class="wrap"><section class="tete"><div><h1 class="titre">' + infos.titre + '</h1><a class="autre" href="categorie.html?cat=' + infos.autre + (param('variant') ? '&variant=' + param('variant') : '') + '">' + infos.lienAutre + ' →</a></div><p>' + infos.texte
+		+ '<span class="compte">' + projets.length + ' projets · ' + projets.reduce((s, p) => s + p.n, 0) + ' images</span></p></section>';
+	const filtres = (compter) => '<div class="filtres" role="group" aria-label="Filtrer par thème"><button type="button" aria-pressed="true" data-f="">Tout</button>'
+		+ groupes.map((g) => '<button type="button" aria-pressed="false" data-f="' + g.cle + '">' + esc(g.nom) + (compter ? '<span>' + compter(g) + '</span>' : '') + '</button>').join('') + '</div>';
+	const groupeDe = (p) => groupes.find((g) => g.projets.includes(p)).cle;
+	function brancherFiltres(el, selecteur) {
+		const appliquer = (f) => {
+			el.querySelectorAll('.filtres button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.f === f));
+			el.querySelectorAll(selecteur).forEach((n) => (n.hidden = f && n.dataset.g !== f));
+		};
+		el.querySelectorAll('.filtres button').forEach((b) => (b.onclick = () => appliquer(b.dataset.f)));
+		if (param('f')) appliquer(param('f'));
+	}
+	const voir = (p, i) => Proto.visionneuse(p.img.map((x) => x[0]), i);
+
+	window.VARIANTES = [
+		{
+			cle: 'A', nom: 'Grille et filtres', note: 'un seul écran par métier, filtres sans recharger',
+			rendu: () => tete() + filtres((g) => g.projets.length) + '<div class="grille">'
+				+ projets.map((p) => '<a class="carte" data-g="' + groupeDe(p) + '" href="' + lienProjet(p) + '"><div class="vignette"><img src="' + imgForme(p, 'paysage') + '" alt="" loading="lazy"></div>'
+					+ '<h2>' + esc(p.title) + '</h2><p>' + esc(p.desc) + '</p><small>' + p.n + ' images</small></a>').join('')
+				+ '</div></div>',
+			apres: (el) => brancherFiltres(el, '.carte'),
+		},
+		{
+			cle: 'B', nom: 'Rangées d’images', note: 'les photos visibles sans ouvrir le projet',
+			rendu: () => {
+				const rangee = (p) => '<article class="rangee"><div><h3>' + esc(p.title) + '</h3><p>' + esc(p.desc) + '</p>'
+					+ '<a class="lien" href="' + lienProjet(p) + '">Voir les ' + p.n + ' images →</a></div>'
+					+ '<div class="bande-img">' + p.img.slice(0, 8).map((im, k) => '<button type="button" data-p="' + p.slug + '" data-i="' + k + '" aria-label="Agrandir l’image ' + (k + 1) + ' de ' + esc(p.title) + '"><img src="' + im[0] + '" alt="" loading="lazy" width="' + im[1] + '" height="' + im[2] + '"></button>').join('') + '</div></article>';
+				const section = (nom, l) => '<section class="groupe"><h2>' + esc(nom) + '</h2>' + l.map(rangee).join('') + '</section>';
+				const seuls = groupes.filter((g) => g.projets.length === 1).flatMap((g) => g.projets);
+				return tete() + groupes.filter((g) => g.projets.length > 1).map((g) => section(g.nom, g.projets)).join('')
+					+ (seuls.length ? section(seuls.length === projets.length ? 'Projets' : 'Autres reportages', seuls) : '') + '</div>';
+			},
+			apres: (el) => el.querySelectorAll('.bande-img button').forEach((b) => (b.onclick = () => voir(Proto.projet(b.dataset.p), +b.dataset.i))),
+		},
+		{
+			cle: 'C', nom: 'Mur d’images', note: 'toutes les photos d’un coup, visionneuse',
+			rendu: () => tete() + filtres((g) => g.projets.reduce((s, p) => s + p.img.length, 0)) + '<div class="mur">'
+				+ projets.flatMap((p) => p.img.map((im, k) => ({ p, im, k }))).sort((a, b) => (a.k - b.k) || (projets.indexOf(a.p) - projets.indexOf(b.p)))
+					.map(({ p, im, k }) => '<figure data-g="' + groupeDe(p) + '"><button type="button" data-p="' + p.slug + '" data-i="' + k + '" aria-label="Agrandir : ' + esc(p.title) + '"><img src="' + im[0] + '" alt="" loading="lazy" width="' + im[1] + '" height="' + im[2] + '"></button>'
+						+ '<figcaption><a href="' + lienProjet(p) + '">' + esc(p.title) + ' →</a></figcaption></figure>').join('')
+				+ '</div></div>',
+			apres: (el) => {
+				brancherFiltres(el, '.mur figure');
+				el.querySelectorAll('.mur button').forEach((b) => (b.onclick = () => voir(Proto.projet(b.dataset.p), +b.dataset.i)));
+			},
+		},
+	];
+	Proto.demarrer('categorie');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette contact</title>
+<!-- MAQUETTE jetable : deux variantes de la page contact, ?variant=A|B. Textes d'aujourd'hui. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=6">
+<style>
+/* ===== A : Coordonnées et formulaire ===== */
+.vA .cols { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; padding-top: 48px; }
+.vA h1 { font-size: clamp(32px, 4vw, 56px); }
+.vA .intro { margin: 16px 0 32px; color: var(--texte-2); font-size: 18px; }
+.coords { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.coords a, .coords div { display: grid; gap: 2px; padding: 16px 20px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); text-decoration: none; transition: background-color .15s var(--ease); }
+.coords a:hover { background: var(--releve); }
+.coords small { color: var(--texte-3); font-size: 13px; font-weight: 700; }
+.coords strong { font-size: 20px; color: var(--encre); }
+.vA .boite { padding: 32px; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); }
+@media (max-width: 900px) { .vA .cols { grid-template-columns: 1fr; gap: 32px; padding-top: 32px; } .vA .boite { padding: 20px; } }
+
+/* ===== B : En grand ===== */
+.vB .scene { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 72px - 24px); margin-top: 12px; padding: clamp(24px, 4vw, 56px); border-radius: 12px; overflow: hidden; color: #fff; }
+.vB .scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vB .scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.8), rgba(0,0,0,.15) 70%); }
+.vB .scene > * { position: relative; z-index: 1; }
+.vB h1 { margin-bottom: 32px; font-size: clamp(28px, 3.4vw, 48px); }
+.grands { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.grands a, .grands span { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; color: #fff; font-size: clamp(28px, 5vw, 72px); font-weight: 700; line-height: 1.1; text-decoration: none; overflow-wrap: anywhere; }
+.grands small { min-width: 120px; font-size: 16px; font-weight: 400; opacity: .8; }
+.grands a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.vB .message { display: grid; grid-template-columns: 1fr 1.6fr; gap: 48px; margin-top: 64px; }
+.vB .message h2 { margin: 0; font-size: 28px; text-transform: uppercase; }
+.vB .message p { color: var(--texte-2); }
+@media (max-width: 800px) { .vB .message { grid-template-columns: 1fr; gap: 16px; } .vB .scene { min-height: 70svh; } .grands small { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>window.GB_DEMO = true;</script>
+<script src="assets/data.js"></script>
+<script src="assets/proto.js?v=7"></script>
+<script>
+(function () {
+	const { esc, imgForme, projet } = Proto;
+	const c = window.GB.contact;
+	const telHref = 'tel:' + c.tel.replace(/\s/g, '');
+
+	window.VARIANTES = [
+		{
+			cle: 'A', nom: 'Coordonnées et formulaire', note: 'la page actuelle, plus lisible',
+			rendu: () => '<div class="wrap"><div class="cols"><section><h1 class="titre">Construisons votre projet ensemble</h1><p class="intro">Pour toute demande ou question, merci de me contacter via les coordonnées suivantes.</p>'
+				+ '<ul class="coords"><li><a href="' + telHref + '"><small>Appeler</small><strong>' + c.tel + '</strong></a></li><li><a href="mailto:' + c.mail + '"><small>Écrire</small><strong>' + c.mail + '</strong></a></li><li><div><small>Rencontrer</small><strong>' + esc(c.lieu.replace('à ', 'À ')) + '</strong></div></li></ul></section>'
+				+ '<section class="boite" aria-label="Formulaire de contact">' + Proto.formulaire() + '</section></div></div>',
+		},
+		{
+			cle: 'B', nom: 'En grand', note: 'téléphone et e-mail en premier, formulaire ensuite',
+			rendu: () => '<div class="wrap"><section class="scene"><img src="' + imgForme(projet('corporate'), 'paysage') + '" alt=""><h1 class="titre">Construisons votre projet ensemble</h1>'
+				+ '<ul class="grands"><li><a href="' + telHref + '"><small>Appeler</small>' + c.tel + '</a></li><li><a href="mailto:' + c.mail + '"><small>Écrire</small>' + c.mail + '</a></li><li><span><small>Rencontrer</small>' + esc(c.lieu.replace('à ', 'À ')) + '</span></li></ul></section>'
+				+ '<section class="message"><div><h2>Ou laissez un message</h2></div>' + Proto.formulaire() + '</section></div>',
+		},
+	];
+	Proto.demarrer('contact');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+/* MAQUETTE de refonte (jetable) : socle commun à toutes les pages et variantes.
+   Direction : terrain de course et affiche d'événement. Neutres chauds « papier »,
+   encre marine de la marque (#222e40), jaune du logo réservé à la signature (N° de dossard). */
+
+:root {
+	--fond: #f7f4ee;
+	--carte: #fdfbf7;
+	--releve: #efe9df;
+	--texte: #1f1b16;
+	--texte-2: #5e554a;
+	--texte-3: #7b7266;
+	--encre: #222e40;
+	--encre-2: #2f3e55;
+	--jaune: #f4a81d;
+	--filet: rgba(31, 27, 22, .1);
+	--ease: cubic-bezier(.22, 1, .36, 1);
+	--marge: clamp(16px, 4vw, 48px);
+	--max: 1440px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+	margin: 0;
+	background: var(--fond);
+	color: var(--texte);
+	font: 400 16px/1.6 "Lato", system-ui, sans-serif;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+
+:focus-visible { outline: 2px solid var(--encre); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 var(--marge); }
+
+/* Titres de la marque : capitales grasses, comme le logo et le site actuel. */
+.titre {
+	margin: 0;
+	font-weight: 700;
+	line-height: 1.05;
+	letter-spacing: -.01em;
+	text-transform: uppercase;
+}
+
+/* Signature : numéro de dossard, uniquement devant les projets. */
+.dossard {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 4px;
+	background: var(--jaune);
+	color: var(--texte);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 20px;
+	font-variant-numeric: tabular-nums;
+}
+
+.badge {
+	display: inline-block;
+	padding: 4px 10px;
+	border-radius: 4px;
+	background: var(--encre);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 16px;
+}
+
+.bouton {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 0 20px;
+	border: 1px solid var(--encre);
+	border-radius: 8px;
+	background: var(--encre);
+	color: #fff;
+	font-weight: 700;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color .15s var(--ease), color .15s var(--ease), transform .15s var(--ease);
+}
+.bouton:hover { background: var(--encre-2); }
+.bouton:active { transform: scale(.98); }
+.bouton--clair { background: transparent; color: var(--encre); }
+.bouton--clair:hover { background: var(--releve); }
+
+/* ---------- En-tête ---------- */
+.entete {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: rgba(247, 244, 238, .94);
+	border-bottom: 1px solid var(--filet);
+	backdrop-filter: saturate(1.2) blur(8px);
+}
+.entete__in {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 24px;
+	height: 72px;
+}
+/* Logo au centre : Photographie, Graphisme, Qui suis-je à gauche ; Galerie privée et Contact à droite. */
+.entete__logo { grid-column: 2; grid-row: 1; }
+.entete__nav { display: contents; }
+.entete__gauche, .entete__droite { display: flex; align-items: center; gap: 4px; grid-row: 1; }
+.entete__gauche { grid-column: 1; }
+.entete__droite { grid-column: 3; justify-content: flex-end; }
+.entete__logo img { height: 40px; width: auto; }
+.entete__nav a {
+	padding: 8px 12px;
+	border-radius: 8px;
+	color: var(--texte);
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+	transition: background-color .15s var(--ease);
+}
+.entete__nav a:hover { background: var(--releve); }
+.deroulant { position: relative; }
+.deroulant > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin: 0 0 3px 8px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.deroulant ul { position: absolute; top: 100%; left: 0; z-index: 60; min-width: 200px; margin: 0; padding: 8px; list-style: none; background: var(--carte); border: 1px solid var(--filet); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.06); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s var(--ease), transform .15s var(--ease), visibility .15s; }
+.deroulant::before { content: ""; position: absolute; top: 100%; left: 0; right: 0; height: 8px; }
+.deroulant:hover ul, .deroulant:focus-within ul { opacity: 1; visibility: visible; transform: none; }
+.deroulant ul a { display: block; font-weight: 400; }
+.entete__nav a[aria-current="page"] { background: var(--encre); color: #fff; }
+.entete__nav .prive { border: 1px solid var(--filet); display: inline-flex; gap: 6px; align-items: center; }
+.entete__nav .prive svg { width: 16px; height: 16px; }
+.entete__nav .contact { background: var(--encre); color: #fff; }
+.entete__nav .contact:hover { background: var(--encre-2); }
+.entete__burger { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; cursor: pointer; }
+.entete__burger span { display: block; width: 22px; height: 2px; margin: 5px auto; background: var(--texte); }
+
+@media (max-width: 900px) {
+	.entete__in { display: flex; height: 60px; gap: 12px; }
+	.entete__gauche, .entete__droite { flex-direction: column; align-items: stretch; gap: 4px; }
+	.entete__logo img { height: 32px; }
+	.entete__burger { display: block; }
+	.entete__nav {
+		position: absolute;
+		top: 60px;
+		left: 0;
+		right: 0;
+		display: none;
+		flex-direction: column;
+		align-items: stretch;
+		padding: 8px var(--marge) 16px;
+		background: var(--fond);
+		border-bottom: 1px solid var(--filet);
+	}
+	.entete.ouvert .entete__nav { display: flex; }
+	.entete__nav a { padding: 12px; font-size: 17px; }
+	.entete__droite { margin-top: 8px; }
+	.deroulant > a::after { display: none; }
+	.deroulant ul { position: static; min-width: 0; padding: 0 0 8px 16px; border: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; display: grid; grid-template-columns: 1fr 1fr; }
+	.deroulant ul a { padding: 8px 12px; font-size: 15px; }
+}
+
+/* ---------- Pied de page ---------- */
+.pied { margin-top: 96px; padding: 48px 0 112px; background: var(--encre); color: #dfe3ea; }
+.pied__in { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+.pied h2 { margin: 0 0 8px; color: #fff; font-size: 20px; }
+.pied p { margin: 0; color: #b9c0cc; }
+.pied a { color: #fff; text-decoration: none; }
+.pied a:hover { text-decoration: underline; }
+.pied ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+@media (max-width: 700px) { .pied__in { grid-template-columns: 1fr; } }
+
+/* ---------- Cartes d'image (communes) ---------- */
+.vignette { position: relative; overflow: hidden; border-radius: 12px; background: var(--releve); }
+.vignette img { width: 100%; height: 100%; object-fit: cover; transition: opacity .3s var(--ease); }
+.vignette:hover img { opacity: .9; }
+
+/* ---------- Visionneuse (lightbox) ---------- */
+.lb { position: fixed; inset: 0; z-index: 1000; display: none; background: rgba(15, 18, 24, .96); }
+.lb.ouvert { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.lb__img { box-sizing: border-box; width: 100%; height: 100%; min-height: 0; max-height: 100%; padding: 24px 72px 0; object-fit: contain; }
+.lb__barre { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; color: #dfe3ea; font-size: 14px; font-variant-numeric: tabular-nums; }
+.lb button { width: 48px; height: 48px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, .08); color: #fff; font-size: 22px; cursor: pointer; }
+.lb button:hover { background: rgba(255, 255, 255, .16); }
+.lb__prec, .lb__suiv { position: absolute; top: 50%; transform: translateY(-50%); }
+.lb__prec { left: 12px; }
+.lb__suiv { right: 12px; }
+@media (max-width: 700px) { .lb__img { padding: 12px 0 0; } .lb__prec, .lb__suiv { top: auto; bottom: 12px; transform: none; } .lb__prec { left: auto; right: 72px; } }
+
+/* ---------- Barre de bascule des variantes (maquette seulement) ---------- */
+.proto {
+	position: fixed;
+	left: 50%;
+	bottom: 16px;
+	z-index: 300;
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	padding: 6px;
+	border-radius: 999px;
+	background: #111;
+	color: #fff;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+	transform: translateX(-50%);
+	font: 700 14px/1 system-ui, sans-serif;
+	white-space: nowrap;
+}
+.proto button, .proto a {
+	display: grid;
+	place-items: center;
+	min-width: 36px;
+	height: 36px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: #fff;
+	text-decoration: none;
+	cursor: pointer;
+}
+.proto button:hover, .proto a:hover { background: #333; }
+.proto__nom { padding: 0 8px; min-width: 220px; text-align: center; }
+.proto__nom small { display: block; margin-top: 4px; color: #aaa; font-weight: 400; font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* ---------- Formulaire de contact (commun) ---------- */
+.form { display: grid; gap: 16px; }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
+.form input, .form textarea { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(31, 27, 22, .2); border-radius: 8px; background: var(--carte); font-weight: 400; font-size: 16px; }
+.form textarea { min-height: 140px; resize: vertical; }
+.form input:focus, .form textarea:focus { outline: 2px solid var(--encre); outline-offset: 1px; border-color: transparent; }
+.form fieldset { margin: 0; padding: 0; border: 0; }
+.form legend { margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.form .choix { display: flex; flex-wrap: wrap; gap: 6px; }
+.form .choix label { display: block; }
+.form .choix input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+.form .choix span { display: block; padding: 8px 14px; border: 1px solid rgba(31, 27, 22, .2); border-radius: 8px; background: var(--carte); font-weight: 700; cursor: pointer; }
+.form .choix input:checked + span { background: var(--encre); border-color: var(--encre); color: #fff; }
+.form .choix input:focus-visible + span { outline: 2px solid var(--encre); outline-offset: 2px; }
+.form .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form .note { margin: 0; color: var(--texte-3); font-size: 13px; }
+.form .bouton { justify-self: start; }
+@media (max-width: 600px) { .form .deux { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+	.proto { width: calc(100vw - 16px); bottom: 8px; }
+	.proto__nom { min-width: 0; flex: 1; overflow: hidden; }
+	.proto__nom small { overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* Mode démo : bandeau discret à la place de la barre des variantes. */
+.demo-bandeau { position: fixed; left: 50%; bottom: 12px; z-index: 300; margin: 0; padding: 6px 14px; border-radius: 8px; background: rgba(17, 17, 17, .86); color: #fff; font-size: 13px; font-weight: 700; transform: translateX(-50%); pointer-events: none; white-space: nowrap; }

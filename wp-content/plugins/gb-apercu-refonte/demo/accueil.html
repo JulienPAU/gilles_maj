@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maquette accueil</title>
+<!-- MAQUETTE jetable : trois variantes de l'accueil, ?variant=A|B|C, barre en bas de l'écran. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700&display=swap">
+<link rel="stylesheet" href="assets/base.css?v=6">
+<style>
+/* ===== A : Bento ===== */
+.bento {
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	grid-auto-rows: clamp(72px, 8.2vw, 124px);
+	gap: 12px;
+	margin-top: 24px;
+}
+.case { position: relative; overflow: hidden; border-radius: 12px; background: var(--releve); text-decoration: none; }
+.case > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.case:hover > img { transform: scale(1.02); }
+.case--photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.6), rgba(0,0,0,0) 55%); pointer-events: none; }
+.case__txt { position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 1; color: #fff; }
+.case__txt strong { display: block; margin-top: 8px; font-size: clamp(18px, 1.7vw, 26px); line-height: 1.1; text-transform: uppercase; }
+.case__txt small { display: block; margin-top: 4px; color: rgba(255,255,255,.85); font-size: 13px; }
+.case--pitch { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(20px, 2.4vw, 36px); background: var(--carte); border: 1px solid var(--filet); }
+.case--pitch h1 { font-size: clamp(28px, 3.3vw, 52px); }
+.case--pitch p { margin: 12px 0 0; max-width: 34ch; color: var(--texte-2); font-size: 17px; }
+.case--pitch .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.accroche { color: var(--texte-3); font-size: 14px; }
+.case--info { display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; background: var(--carte); border: 1px solid var(--filet); color: var(--texte); }
+.case--info h2 { margin: 0; font-size: 20px; }
+.case--info p { margin: 4px 0 0; color: var(--texte-2); font-size: 15px; }
+.case--info svg { width: 24px; height: 24px; margin-bottom: auto; color: var(--encre); }
+.bande-bas { margin-top: 80px; padding: 64px 0; background: var(--releve); border-top: 1px solid var(--filet); border-bottom: 1px solid var(--filet); }
+.bas { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+.carte-qsj { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid var(--filet); border-radius: 12px; background: var(--carte); color: var(--texte); text-decoration: none; }
+.carte-qsj img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; object-position: 30% 50%; }
+.carte-qsj__txt { display: flex; flex-direction: column; gap: 8px; padding: clamp(20px, 2.4vw, 36px); }
+.carte-qsj strong { font-size: clamp(20px, 1.9vw, 28px); line-height: 1.15; text-transform: uppercase; }
+.carte-qsj .extrait { color: var(--texte-2); font-size: 15px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.carte-qsj .lire { margin-top: auto; color: var(--encre); font-weight: 700; }
+.carte-qsj:hover .lire { text-decoration: underline; }
+.carte-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: clamp(20px, 2.4vw, 36px); border-radius: 12px; background: var(--encre); color: #fff; }
+.carte-contact h2 { margin: 0; font-size: clamp(24px, 2.2vw, 32px); text-transform: uppercase; }
+.carte-contact p { margin: 0 0 12px; color: rgba(255,255,255,.8); font-size: 15px; }
+.carte-contact .gros { color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+.carte-contact .gros:hover { text-decoration: underline; }
+.carte-contact .bouton { margin-top: auto; background: #fff; color: var(--encre); border-color: #fff; }
+.carte-contact .bouton:hover { background: var(--releve); }
+
+.tous { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 64px; }
+.tous h2 { margin: 0 0 12px; font-size: 14px; color: var(--texte-3); }
+.tous ul { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 32px; }
+.tous li { break-inside: avoid; border-top: 1px solid var(--filet); }
+.tous a { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; font-weight: 700; text-decoration: none; }
+.tous a > span { color: var(--texte-3); font-weight: 400; font-size: 14px; font-variant-numeric: tabular-nums; }
+.tous a:hover { color: var(--encre); text-decoration: underline; }
+
+@media (max-width: 800px) {
+	.bento { grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(42vw, auto); gap: 8px; }
+	.bento > * { grid-column: auto !important; grid-row: auto !important; }
+	.bento > .m2 { grid-column: span 2 !important; }
+	.bento > .mh { grid-row: span 2 !important; }
+	.bande-bas { margin-top: 48px; padding: 40px 0; }
+	.bas, .carte-qsj { grid-template-columns: 1fr; gap: 8px; }
+	.carte-qsj img { min-height: 0; aspect-ratio: 2 / 1; }
+	.carte-contact .bouton { margin-top: 16px; }
+	.case__txt { left: 12px; right: 12px; bottom: 12px; }
+	.case__txt strong { font-size: 17px; }
+	.tous { grid-template-columns: 1fr; gap: 32px; }
+	.tous ul { columns: 1; }
+}
+
+/* ===== B : Deux métiers ===== */
+.vB .ecran { display: flex; flex-direction: column; height: calc(100svh - 72px); min-height: 620px; padding-bottom: 16px; }
+.vB .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; padding: 24px 0 16px; }
+.vB .intro h1 { font-size: clamp(24px, 2.6vw, 40px); }
+.vB .intro p { margin: 0; color: var(--texte-2); font-size: 18px; max-width: 46ch; }
+.duo { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.moitie { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(20px, 3vw, 40px); border-radius: 12px; color: #fff; background: #111; }
+.moitie > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .35s var(--ease); }
+.moitie::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78), rgba(0,0,0,.1) 65%); }
+.moitie > div { position: relative; z-index: 1; }
+.moitie h2 { margin: 0 0 16px; font-size: clamp(32px, 4vw, 64px); }
+.moitie h2 a { text-decoration: none; }
+.moitie h2 a::after { content: " →"; font-weight: 400; }
+.moitie ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.moitie li a { display: block; padding: 6px 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 8px; color: #fff; font-size: 15px; font-weight: 700; text-decoration: none; transition: background-color .15s var(--ease), color .15s var(--ease); }
+.moitie li a:hover, .moitie li a:focus-visible { background: #fff; color: var(--texte); }
+.bande { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; margin-top: 96px; }
+.bande img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 12px; }
+.bande h2 { margin: 0 0 12px; font-size: clamp(24px, 2.4vw, 36px); }
+.bande p { margin: 0 0 20px; color: var(--texte-2); font-size: 17px; }
+@media (max-width: 800px) {
+	.vB .intro, .bande { grid-template-columns: 1fr; gap: 16px; }
+	.vB .ecran { display: block; height: auto; min-height: 0; }
+	.duo { grid-template-columns: 1fr; }
+	.moitie { min-height: 78vh; }
+	.bande { margin-top: 64px; }
+}
+
+/* ===== C : Index ===== */
+.vC .une { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; padding: 56px 0 40px; border-bottom: 1px solid var(--filet); }
+.vC .une h1 { font-size: clamp(40px, 6vw, 96px); letter-spacing: -.02em; }
+.vC .une p { margin: 0; color: var(--texte-2); font-size: 19px; }
+.onglets { display: flex; gap: 4px; margin: 32px 0 8px; }
+.onglets button { min-height: 40px; padding: 0 16px; border: 1px solid var(--filet); border-radius: 8px; background: none; font-weight: 700; cursor: pointer; }
+.onglets button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: #fff; }
+.index { margin: 0; padding: 0; list-style: none; }
+.index li { border-bottom: 1px solid var(--filet); }
+.index a { display: grid; grid-template-columns: 1.1fr 1.6fr 72px; gap: 24px; align-items: center; padding: 16px 0; text-decoration: none; transition: background-color .15s var(--ease); }
+.index a:hover { background: var(--releve); }
+.index h2 { margin: 0; font-size: clamp(20px, 2vw, 30px); text-transform: uppercase; line-height: 1.1; }
+.index .meta { display: block; margin-top: 6px; color: var(--texte-3); font-size: 14px; }
+.index .vues { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.index .vues img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.index .nb { color: var(--texte-3); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) {
+	.vC .une { grid-template-columns: 1fr; gap: 16px; padding-top: 32px; }
+	.index a { grid-template-columns: 1fr; gap: 12px; }
+	.index .vues { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
+	.index .vues img:nth-child(4) { display: none; }
+	.index .nb { display: none; }
+}
+
+/* ===== D et E : grande couverture ===== */
+.couv { position: relative; display: flex; flex-direction: column; justify-content: flex-end; height: calc(100svh - 72px); min-height: 520px; color: #fff; background: #111; }
+.couv > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); }
+.couv > img.actif { opacity: 1; }
+.couv::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.7), rgba(0,0,0,0) 55%); }
+.couv__txt { position: relative; z-index: 1; width: 100%; padding-bottom: 72px; }
+.couv__txt .accroche { color: rgba(255,255,255,.8); }
+.couv__txt h1 { max-width: 14ch; margin-top: 8px; font-size: clamp(36px, 5.5vw, 80px); }
+.couv__txt p { max-width: 40ch; margin: 12px 0 0; font-size: 19px; color: rgba(255,255,255,.88); }
+.couv__txt .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.bouton--blanc { background: #fff; border-color: #fff; color: var(--encre); }
+.bouton--blanc:hover { background: var(--releve); }
+.bouton--contour { background: transparent; border-color: rgba(255,255,255,.7); color: #fff; }
+.bouton--contour:hover { background: rgba(255,255,255,.12); }
+.couv__suite { position: absolute; z-index: 1; right: var(--marge); bottom: 28px; color: #fff; font-weight: 700; text-decoration: none; }
+.couv__suite:hover { text-decoration: underline; }
+.ouverture { position: fixed; inset: 0; z-index: 900; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; padding: 6px; background: var(--fond); cursor: pointer; transition: opacity .5s var(--ease); }
+.ouverture img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; opacity: 0; transform: scale(.96); animation: collage .5s var(--ease) forwards; }
+.ouverture .ouverture__logo { position: absolute; top: 50%; left: 50%; width: min(60vw, 380px); height: auto; padding: 20px 28px; border-radius: 12px; background: var(--fond); object-fit: contain; transform: translate(-50%, -50%); animation: none; opacity: 1; }
+.ouverture.attente img { animation-play-state: paused; }
+.ouverture.fini { opacity: 0; pointer-events: none; }
+@keyframes collage { to { opacity: 1; transform: none; } }
+@media (max-width: 800px) {
+	.couv { height: 78svh; }
+	.couv__txt { padding-bottom: 64px; }
+	.couv__suite { left: var(--marge); right: auto; bottom: 20px; }
+	.ouverture { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(5, 1fr); }
+}
+</style>
+</head>
+<body>
+<main id="page"></main>
+<script>window.GB_DEMO = true;</script>
+<script src="assets/data.js"></script>
+<script src="assets/proto.js?v=7"></script>
+<script>
+(function () {
+	const { esc, projet, metier, lienProjet, lienMetier, imgForme, etiquette, theme, P } = Proto;
+	const pitch = { titre: 'Photographe, graphiste et illustrateur', texte: 'Spécialisé dans la création de visuels destinés à la promotion.' };
+	const qsj = window.GB.qsj, c = window.GB.contact;
+	const cadenas = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+	function caseProjet(slug, zone, forme, mobile) {
+		const p = projet(slug);
+		return '<a class="case case--photo ' + (mobile || '') + '" style="grid-area:' + zone + '" href="' + lienProjet(p) + '">'
+			+ '<img src="' + imgForme(p, forme) + '" alt="" loading="lazy">'
+			+ '<span class="case__txt"><span class="badge">' + theme(p) + '</span><strong>' + esc(etiquette(p)) + '</strong>'
+			+ (etiquette(p) !== p.title ? '<small>' + esc(p.title) + ' · ' + p.n + ' images</small>' : '<small>' + p.n + ' images</small>') + '</span></a>';
+	}
+
+	function listeTous() {
+		const bloc = (m, nom) => '<div><h2>' + nom + '</h2><ul>' + metier(m).map((p) => '<li><a href="' + lienProjet(p) + '"><b>' + esc(p.title) + '</b><span title="images">' + p.n + '</span></a></li>').join('') + '</ul></div>';
+		return '<section class="tous" aria-label="Tous les projets">' + bloc('photographie', 'Tous les projets photo') + bloc('graphisme', 'Tous les projets graphisme et illustration') + '</section>';
+	}
+
+	// Bento : avec la case d'accroche (A), ou un projet de plus quand l'accroche est sur la couverture (D, E).
+	function bento(avecAccroche) {
+		return '<div class="wrap"><div class="bento">'
+			+ (avecAccroche ? '<section class="case case--pitch m2" style="grid-area:1/1/4/6"><div><span class="accroche">Images enthousiastes</span><h1 class="titre" style="margin-top:8px">' + pitch.titre + '</h1><p>' + pitch.texte + '</p></div>'
+				+ '<div class="actions"><a class="bouton" href="' + lienMetier('photographie') + '">Photographie</a><a class="bouton bouton--clair" href="' + lienMetier('graphisme') + '">Graphisme</a></div></section>'
+				: caseProjet('cyclisme', '1/1/4/6', 'paysage', 'm2'))
+			+ caseProjet('trail', '1/6/4/10', 'paysage', 'm2')
+			+ caseProjet('affiches', '1/10/5/13', 'portrait', 'mh')
+			+ caseProjet('culture', '4/1/7/4', 'portrait', '')
+			+ caseProjet('courir-en-alsace', '4/4/7/6', 'portrait', 'mh')
+			+ caseProjet('gastronomie', '4/6/7/10', 'paysage', '')
+			+ caseProjet('gribouillages', '5/10/7/13', 'paysage', 'm2')
+			+ caseProjet('corporate', '7/1/9/5', 'paysage', 'm2')
+			+ caseProjet('mariage', '7/5/9/8', 'portrait', 'mh')
+			+ caseProjet('reseaux-sociaux', '7/8/9/10', 'paysage', '')
+			+ '<a class="case case--info" style="grid-area:7/10/9/13" href="/galerie-privee/">' + cadenas + '<h2>Galerie privée</h2><p>Clients : vos photos avec votre code</p></a>'
+			+ '</div></div><section class="bande-bas"><div class="wrap bas">'
+			+ '<a class="carte-qsj" href="apropos.html"><img src="' + qsj.img1 + '" alt="Gilles Brayé" loading="lazy"><span class="carte-qsj__txt"><span class="accroche">Qui suis-je ?</span><strong>' + esc(qsj.titre) + '</strong><span class="extrait">' + esc(qsj.p1) + '</span><span class="lire">Lire la suite →</span></span></a>'
+			+ '<section class="carte-contact"><h2>Un projet ?</h2><p>Construisons votre projet ensemble, ' + esc(c.lieu) + '.</p><a class="gros" href="tel:' + c.tel.replace(/\s/g, '') + '">' + c.tel + '</a><a class="gros" href="mailto:' + c.mail + '">' + c.mail + '</a><a class="bouton" href="contact.html">Écrire un message</a></section>'
+			+ '</div></section><div class="wrap">' + listeTous() + '</div>';
+	}
+
+	// Les vraies photos de couverture du diaporama actuel (grand format).
+	const couvertures = ['/wp-content/uploads/2025/02/BUT24_GBraye_2706-054-2048x1366.jpg', '/wp-content/uploads/2023/05/GBraye_Web_Food-01-2048x1365.jpg', '/wp-content/uploads/2025/02/SN_Live_240928-26-2048x1366.jpg', '/wp-content/uploads/2025/02/SWGB_Homepage-RS-1-2048x1024.jpg', '/wp-content/uploads/2025/02/SWGB_SN_Coliombe-2048x1024.jpg'];
+	const collage = ['/wp-content/uploads/2023/05/GBraye_Web_Ei-43-683x1024.jpg', '/wp-content/uploads/2025/02/BUT24_GBraye_2706-054-768x512.jpg', '/wp-content/uploads/2023/05/GBraye_Web_Mariage-01-683x1024.jpg', '/wp-content/uploads/2025/02/SWGB_SN_Coliombe-768x384.jpg', '/wp-content/uploads/2023/11/GB-Burn24-724x1024.jpg', '/wp-content/uploads/2023/05/GBraye_Web_Food-01-768x512.jpg', '/wp-content/uploads/2025/02/SN_Live_240928-26-768x512.jpg', '/wp-content/uploads/2023/06/Al18_Boutique_EnsembleHomme-768x530.jpg', '/wp-content/uploads/2025/02/SWGB_Homepage-RS-1-768x384.jpg', '/wp-content/uploads/2025/02/SWGB_CEA7_FB-768x292.jpg'];
+	function couverture() {
+		const depart = Math.floor(Math.random() * couvertures.length);
+		const imgs = couvertures.map((_, k) => couvertures[(depart + k) % couvertures.length]);
+		return '<section class="couv">' + imgs.map((src, k) => '<img src="' + src + '" alt=""' + (k === 0 ? ' class="actif"' : '') + '>').join('')
+			+ '<div class="wrap couv__txt"><span class="accroche">Images enthousiastes</span><h1 class="titre">' + pitch.titre + '</h1><p>' + pitch.texte + '</p>'
+			+ '<div class="actions"><a class="bouton bouton--blanc" href="' + lienMetier('photographie') + '">Photographie</a><a class="bouton bouton--contour" href="' + lienMetier('graphisme') + '">Graphisme</a></div></div>'
+			+ '<a class="couv__suite" href="#projets">Voir les projets ↓</a></section><div id="projets"></div>';
+	}
+	// Les photos de couverture se remplacent en fondu toutes les 5 s ; arrêt si « réduire les animations ».
+	let minuterie;
+	function defiler(el) {
+		clearInterval(minuterie);
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const imgs = [...el.querySelectorAll('.couv > img')];
+		let i = 0;
+		minuterie = setInterval(() => {
+			if (!document.body.contains(imgs[0])) return clearInterval(minuterie);
+			imgs[i].classList.remove('actif');
+			i = (i + 1) % imgs.length;
+			imgs[i].classList.add('actif');
+		}, 5000);
+	}
+	// Ouverture : collage des photos du diaporama, 2 s maximum, un clic le passe. En production : une fois par visite, rien si « réduire les animations ».
+	function ouverture() {
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		const o = document.createElement('div');
+		o.className = 'ouverture';
+		o.innerHTML = collage.map((src, k) => '<img src="' + src + '" alt="" style="animation-delay:' + (k * 70) + 'ms">').join('') + '<img class="ouverture__logo" src="/wp-content/uploads/2025/02/SWGB_logotype-3.png" alt="">';
+		document.body.appendChild(o);
+		const fin = () => { o.classList.add('fini'); setTimeout(() => o.remove(), 500); };
+		o.onclick = fin;
+		// Le collage démarre quand les photos sont chargées (au plus 1,2 s d'attente), puis dure 1,6 s.
+		o.classList.add('attente');
+		const imgs = [...o.querySelectorAll('img')];
+		let parti = false;
+		const partir = () => { if (parti) return; parti = true; o.classList.remove('attente'); setTimeout(fin, 1600); };
+		Promise.all(imgs.map((i) => i.decode().catch(() => {}))).then(partir);
+		setTimeout(partir, 1200);
+	}
+
+	window.VARIANTES = [
+		{
+			cle: 'A', nom: 'Bento', note: 'les projets en cases, 1 clic',
+			rendu: () => bento(true),
+		},
+		{
+			cle: 'B', nom: 'Deux métiers', note: 'photo et graphisme côte à côte',
+			rendu: () => {
+				const moitie = (m, nom, depart) => '<section class="moitie" data-m="' + m + '"><img src="' + imgForme(projet(depart), 'paysage') + '" alt=""><div>'
+					+ '<h2 class="titre"><a href="' + lienMetier(m) + '">' + nom + '</a></h2><ul>'
+					+ metier(m).map((p) => '<li><a href="' + lienProjet(p) + '" data-img="' + imgForme(p, 'paysage') + '">' + esc(p.title) + '</a></li>').join('')
+					+ '</ul></div></section>';
+				return '<div class="wrap"><div class="ecran"><div class="intro"><h1 class="titre">' + pitch.titre + '</h1><p>' + pitch.texte + ' ' + esc(c.lieu.replace('à ', 'À ')) + '.</p></div>'
+					+ '<div class="duo">' + moitie('photographie', 'Photographie', 'trail') + moitie('graphisme', 'Graphisme', 'affiches') + '</div></div>'
+					+ '<section class="bande"><img src="' + qsj.img1 + '" alt="Gilles Brayé" loading="lazy"><div><h2 class="titre">' + esc(qsj.titre) + '</h2><p>' + esc(qsj.p1) + '</p><a class="bouton bouton--clair" href="apropos.html">Qui suis-je ?</a> <a class="bouton" href="contact.html">Me contacter</a></div></section></div>';
+			},
+			apres: (el) => el.querySelectorAll('.moitie li a').forEach((a) => {
+				const img = a.closest('.moitie').querySelector('img');
+				const montrer = () => { img.src = a.dataset.img; };
+				a.addEventListener('mouseenter', montrer);
+				a.addEventListener('focus', montrer);
+			}),
+		},
+		{
+			cle: 'C', nom: 'Index', note: 'tous les projets en liste, 1 clic',
+			rendu: () => '<div class="wrap"><section class="une"><h1 class="titre">' + pitch.titre + '</h1><p>' + pitch.texte + ' Sport, hospitalité, entreprises, culture, affiches et illustrations : ' + P.length + ' projets, ' + P.reduce((s, p) => s + p.n, 0) + ' images.</p></section>'
+				+ '<div class="onglets" role="group" aria-label="Filtrer"><button type="button" aria-pressed="true" data-f="">Tout</button><button type="button" aria-pressed="false" data-f="photographie">Photographie</button><button type="button" aria-pressed="false" data-f="graphisme">Graphisme</button></div>'
+				+ '<ul class="index">' + P.map((p) => '<li data-m="' + p.metier + '"><a href="' + lienProjet(p) + '">'
+					+ '<span><h2>' + esc(p.title) + '</h2><span class="meta">' + theme(p) + (p.sous.length ? ' · ' + p.sous.filter((s) => s !== 'illustration').map(Proto.nomSous).join(', ') : '') + '</span></span>'
+					+ '<span class="vues">' + p.img.slice(0, 4).map((im) => '<img src="' + im[0] + '" alt="" loading="lazy">').join('') + '</span>'
+					+ '<span class="nb">' + p.n + ' images</span></a></li>').join('') + '</ul></div>',
+			apres: (el) => el.querySelectorAll('.onglets button').forEach((b) => (b.onclick = () => {
+				el.querySelectorAll('.onglets button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+				el.querySelectorAll('.index li').forEach((li) => (li.hidden = b.dataset.f && li.dataset.m !== b.dataset.f));
+			})),
+		},
+		{
+			cle: 'D', nom: 'Couverture + Bento', note: 'grandes photos qui défilent, le Bento dessous',
+			rendu: () => couverture() + bento(false),
+			apres: (el) => defiler(el),
+		},
+		{
+			cle: 'E', nom: 'Collage puis couverture', note: 'ouverture en collage (2 s, un clic le passe)',
+			rendu: () => couverture() + bento(false),
+			apres: (el) => { ouverture(); defiler(el); },
+		},
+	];
+	Proto.demarrer('accueil');
+})();
+</script>
+</body>
+</html>
