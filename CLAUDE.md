@@ -59,6 +59,15 @@ Branche `fix/php-fluxus` :
 
 **Couleur d'accent** : le CSS de production (`wp-content/uploads/fluxus-customize.css`, généré le 28/09/2021) utilise `#222e40`, alors que le réglage enregistré est `#001849`. Le changement n'a jamais été appliqué à cause de l'erreur PHP 8. **Décision (13/12/2026) : on garde la couleur actuelle `#222e40`.** En production, avant tout clic sur Publier dans Apparence > Personnaliser, remettre « Couleur d'accent » à `#222e40` (fait en local : le CSS régénéré est alors identique octet pour octet à celui de la production).
 
+## Tri des extensions (13/12/2026, branche `chore/extensions`, partie de `fix/php-fluxus`)
+
+- **Gardées et mises à jour** : Contact Form 7 6.2.6, Solid Security 10.0.8, UpdraftPlus 1.26.17, To Top 3.3 (bouton « remonter en haut »).
+- **Supprimées** : Catch Instagram Feed (retirée de WordPress.org, widget placé nulle part), Wordfence (inactive), `ionos-assistant-disabled`, WordPress Importer, Catch IDs, Catch Infinite Scroll, Catch Web Tools (aucun réglage), Essential Widgets (aucun widget placé), Essential Content Types (0 contenu), Catch Gallery (la galerie de « Les martmots » s'affiche avec la mise en page standard de WordPress).
+- **Contact Form 7 6.2.6 exige PHP 8.3** : en production, passer PHP en 8.4 **avant** de mettre CF7 à jour.
+- Solid Security 10.0.8 génère encore des dépréciations PHP 8.4 (paramètres implicitement nullables), sans effet sur le fonctionnement ; attendre une prochaine version.
+- Contenus mis à la corbeille en local (à refaire en production depuis l'administration) : les pages de démonstration Features et ses 12 sous-pages, Video Slideshow, le brouillon Hello, le contenu « tiroir » sans titre (type `portfolio` de l'ancienne extension Visual Portfolio). La page Blog est gardée : elle est déclarée comme page des articles.
+- Ordre de mise en production : PHP 8.4 → branche `fix/php-fluxus` → suppressions et mises à jour des extensions → couleur d'accent `#222e40` avant tout clic sur Publier → résiliation du support prolongé.
+
 ## Besoin
 
 1. Remplacer WeTransfer pour livrer les photos aux clients (image peu pro, liens qui expirent vite). Certains clients partagent tout en bloc avec des partenaires.
