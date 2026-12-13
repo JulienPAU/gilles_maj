@@ -3,6 +3,8 @@
 class MediaMetaBox {
   protected $namespace = '';
   protected $post_id = null;
+  public $meta_box_screen = 'page';
+  public $meta_box_title = '';
 
   function __construct( $post_id, $namespace ) {
     $this->post_id = $post_id;

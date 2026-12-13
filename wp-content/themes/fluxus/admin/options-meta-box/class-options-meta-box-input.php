@@ -1,6 +1,15 @@
 <?php
 
 class OptionsMetaBoxInput {
+	public $post_id;
+	public $id;
+	public $name;
+	public $value;
+	public $label;
+	public $hint;
+	public $type;
+	public $options;
+
 	function __construct( $post_id, $id, $options = array( 'label' => '', 'hint' => '' ) ) {
 		$this->post_id   = $post_id;
 		$this->id        = $id;
@@ -29,11 +38,7 @@ class OptionsMetaBoxInput {
 			<div class="field">
 				<select id="<?php echo esc_attr( $this->id ); ?>" name="<?php echo esc_attr( $this->name ); ?>">
 					<?php foreach ( $this->options as $value => $label ): ?>
-						<?php if ( $value = $this->value ): ?>
-							<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
-						<?php else: ?>
-							<option value="<?php echo esc_attr( $value ); ?>" selected><?php echo esc_html( $label ); ?></option>
-						<?php endif; ?>
+						<option value="<?php echo esc_attr( $value ); ?>"<?php selected( (string) $value, (string) $this->value ); ?>><?php echo esc_html( $label ); ?></option>
 					<?php endforeach; ?>
 				</select>
 			</div>

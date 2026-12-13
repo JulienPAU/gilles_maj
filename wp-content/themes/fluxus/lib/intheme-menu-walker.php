@@ -114,7 +114,7 @@ class Intheme_Menu_Walker extends Walker_Nav_Menu {
 		return parent::walk( $elements, $max_depth, $args );
 	}
 
-	function display_element( $element, &$children_elements, $max_depth, $depth=0, $args, &$output ) {
+	function display_element( $element, &$children_elements, $max_depth, $depth, $args, &$output ) {
 		if ( !$element ) {
 			return;
 		}

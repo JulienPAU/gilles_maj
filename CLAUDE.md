@@ -40,6 +40,25 @@ Sources : ce dépôt et l'export SQL du 12/12/2026 (hors dépôt, préfixe des t
 - **À nettoyer** : 12 pages de démonstration du thème publiées et indexables (Features, Accordion, Alerts, Buttons, Columns, Full Width, Gallery, Lists, Services, Social Icons, Table, Tabs, Typography), plus Video Slideshow, une page Blog vide, « Les martmots » et un contenu « tiroir » sans titre (Essential Content Types). Réglages de 5 anciens thèmes restés en base, sans conséquence.
 - Contrat séparé « IONOS MyWebsite Now Plus » (108481274) depuis le 30/09/2025, renouvellement le 28/09/2027 : doublon probable avec WordPress, à vérifier avec Gilles.
 
+## Environnement local
+
+- Site Local « Gilles » : http://gilles.local, PHP 8.4.28, Apache, MariaDB 10.11 (port 10010, base `local`, root/root). Dossier : `F:\local_sites\gilles`.
+- `app/public` est un clone de ce dépôt. `wp-config.php` est celui de Local (préfixe `EXmtdzeF`, `WP_DEBUG_LOG` activé, journal dans `wp-content/debug.log`). Les fichiers d'origine de Local sont gardés dans `app/public-local-origine`.
+- Base : export de production du 12/12/2026, avec l'adresse remplacée par `http://gilles.local`. UpdraftPlus est désactivée en local (pour qu'elle n'envoie rien au stockage distant).
+- Le `.htaccess` de production empêche l'Apache de Local d'exécuter PHP. En local, il est remplacé par le `.htaccess` WordPress standard, avec `git update-index --skip-worktree .htaccess` : ne jamais committer ce fichier depuis le local.
+- WordPress a été mis à jour en 7.2 en local (fichiers du cœur modifiés, thème `ipsum` ajouté) : ne pas committer ces fichiers, la production se met à jour depuis son administration.
+- Pas de WP-CLI. Le PHP de Local est `C:\Users\W10-PC\AppData\Roaming\Local\lightning-services\php-8.4.28+4\bin\win64\php.exe`, à lancer avec `-c C:\Users\W10-PC\AppData\Roaming\Local\run\Nf2l9DZYV\conf\php\php.ini` pour qu'il trouve la base.
+
+## Correctifs appliqués à Fluxus (à refaire si le thème est mis à jour)
+
+Branche `fix/php-fluxus` :
+- `lib/lessc.inc.php` : `{0}` → `[0]` (4 fois, erreur fatale en PHP 8), `${var}` → `{$var}` (2 fois), `#[\AllowDynamicProperties]` sur `lessc`, `lessc_parser` et `lessc_formatter_classic`, `preg_match(..., 0, ...)` au lieu de `null`, division entière explicite dans `coerceColor()`. Le CSS produit est identique.
+- `admin/media-meta-box/class-media-meta-box.php` et `admin/options-meta-box/class-options-meta-box-input.php` : propriétés déclarées.
+- `admin/options-meta-box/class-options-meta-box-input.php` : la liste déroulante utilise `selected()` (avant, `if ( $value = $this->value )` donnait la même valeur à toutes les options, donc le choix n'était jamais enregistré).
+- `lib/intheme-menu-walker.php` : `display_element()` sans valeur par défaut pour `$depth`, comme la méthode parente.
+
+**Couleur d'accent** : le CSS de production (`wp-content/uploads/fluxus-customize.css`, généré le 28/09/2021) utilise `#222e40`, alors que le réglage enregistré est `#001849`. Le changement n'a jamais été appliqué à cause de l'erreur PHP 8. Au prochain enregistrement dans Apparence > Personnaliser après le correctif, la couleur passera à `#001849` : à valider avec Gilles.
+
 ## Besoin
 
 1. Remplacer WeTransfer pour livrer les photos aux clients (image peu pro, liens qui expirent vite). Certains clients partagent tout en bloc avec des partenaires.
