@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Habillage Gilles Brayé
- * Description: Retouches de l'accueil et du menu : accroche permanente sur le diaporama, repère « Photographie » / « Graphisme » sur chaque diapositive, menu plus visible (Galerie privée et Contact en boutons).
- * Version: 1.0.0
+ * Description: Retouches de l'accueil et du menu : accroche permanente sur le diaporama, étiquette des diapositives en haut à gauche avec un badge de thème (Photographie, Graphisme, Illustration), menu plus visible (Galerie privée et Contact en boutons).
+ * Version: 1.1.0
  * Requires PHP: 7.4
  * Author: Julien Paulus
  */
@@ -17,11 +17,11 @@ function gbh_pitch() {
 	) );
 }
 
-/** « graphisme » ou « photographie » d'après l'adresse vers laquelle pointe une diapositive. */
+/** « photographie », « graphisme » ou « illustration » d'après l'adresse vers laquelle pointe une diapositive. */
 function gbh_slide_kind( $url ) {
 	$path = (string) wp_parse_url( (string) $url, PHP_URL_PATH );
-	if ( preg_match( '#/portfolios/(graphisme|illustration)(/|$)#i', $path ) ) {
-		return 'graphisme';
+	if ( preg_match( '#/portfolios/(graphisme|illustration)(/|$)#i', $path, $m ) ) {
+		return strtolower( $m[1] );
 	}
 	if ( false !== strpos( $path, '/portfolios/' ) ) {
 		return 'photographie';
@@ -29,7 +29,7 @@ function gbh_slide_kind( $url ) {
 	return '';
 }
 
-/** Repère au-dessus de l'étiquette de chaque diapositive (le texte est ajouté en CSS). */
+/** Badge du thème au-dessus de l'étiquette de chaque diapositive, en haut à gauche (le texte du badge est ajouté en CSS). */
 add_filter( 'fluxus_slider_slide_content_attributes', function ( $attrs, $slide ) {
 	$kind = gbh_slide_kind( isset( $slide['url'] ) ? $slide['url'] : '' );
 	if ( $kind ) {
@@ -52,7 +52,7 @@ add_filter( 'nav_menu_css_class', function ( $classes, $item ) {
 }, 10, 2 );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'gb-habillage', plugins_url( 'assets/habillage.css', __FILE__ ), array(), '1.0.1' );
+	wp_enqueue_style( 'gb-habillage', plugins_url( 'assets/habillage.css', __FILE__ ), array(), '1.1.2' );
 }, 20 );
 
 /** Accroche : sur la page d'accueil (diaporama Fluxus), placée dans le diaporama par un court script. */

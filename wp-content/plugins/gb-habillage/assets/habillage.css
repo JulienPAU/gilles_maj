@@ -169,17 +169,55 @@
 }
 
 /* ---------------------------------------------------------------
- * Repère « Photographie » / « Graphisme » au-dessus de l'étiquette
+ * Étiquette des diapositives : en haut à gauche, badge du thème
+ * puis les mots de Gilles (au lieu de la bulle au centre).
  * ------------------------------------------------------------ */
+/* Sélecteur renforcé : sur petit écran, le script de Fluxus recolle la bulle au bord
+   (classes out-of-bounds--* avec !important). */
+.swiper-slide .content-box.gbh-kind.gbh-kind {
+	top: 36px !important;
+	left: 44px !important;
+	right: auto !important;
+	bottom: auto !important;
+	width: auto;
+	max-width: 60%;
+	transform: none !important;
+	text-align: left;
+	isolation: isolate;
+}
+
+/* Léger assombrissement du coin, pour que le texte se lise sur toutes les photos. */
+.content-box.gbh-kind::before {
+	content: "";
+	position: absolute;
+	top: -200px;
+	left: -260px;
+	z-index: -1;
+	width: 900px;
+	height: 460px;
+	background: radial-gradient(ellipse at 30% 45%, rgba(0, 0, 0, .45), transparent 62%);
+	pointer-events: none;
+}
+
+.gbh-kind .content-box__contents {
+	padding: 0;
+}
+
+.gbh-kind .content-box__decoration {
+	display: none;
+}
+
 .gbh-kind .content-box__buttons::before {
-	display: block;
-	margin-bottom: 8px;
+	display: inline-block;
+	margin-bottom: 12px;
+	padding: 6px 12px;
+	background: #222e40;
 	color: #fff;
 	font-size: 11px;
 	font-weight: 700;
+	line-height: 1.2;
 	letter-spacing: .2em;
 	text-transform: uppercase;
-	text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
 }
 
 .gbh-kind--photographie .content-box__buttons::before {
@@ -188,4 +226,62 @@
 
 .gbh-kind--graphisme .content-box__buttons::before {
 	content: "Graphisme";
+}
+
+.gbh-kind--illustration .content-box__buttons::before {
+	content: "Illustration";
+}
+
+.gbh-kind .content-box__buttons .button {
+	display: block;
+	width: max-content;
+	max-width: 100%;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: #fff;
+	font-size: clamp(24px, 2.6vw, 40px);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: .04em;
+	text-align: left;
+	text-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+	white-space: normal;
+}
+
+/* Petite flèche : l'étiquette mène au projet. */
+.gbh-kind .content-box__buttons .button::after {
+	content: "→";
+	display: inline-block;
+	margin-left: .35em;
+	font-weight: 400;
+	transition: transform .2s;
+}
+
+.gbh-kind .content-box__buttons .button:hover,
+.gbh-kind .content-box__buttons .button:focus {
+	background: none;
+	color: #fff;
+}
+
+.gbh-kind .content-box__buttons .button:hover::after,
+.gbh-kind .content-box__buttons .button:focus::after {
+	transform: translateX(6px);
+}
+
+@media screen and (max-width: 768px) {
+	/* Fluxus étire la bulle d'un bord à l'autre sur petit écran : la marge se met à l'intérieur. */
+	.swiper-slide .content-box.gbh-kind.gbh-kind {
+		top: 18px !important;
+		max-width: none;
+	}
+
+	.gbh-kind .content-box__contents {
+		padding: 0 18px;
+	}
+
+	.gbh-kind .content-box__buttons .button {
+		font-size: 22px;
+	}
 }
