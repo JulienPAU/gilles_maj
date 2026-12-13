@@ -253,4 +253,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 }
 
 /* Mode démo : bandeau discret à la place de la barre des variantes. */
-.demo-bandeau { position: fixed; left: 50%; bottom: 12px; z-index: 300; margin: 0; padding: 6px 14px; border-radius: 8px; background: rgba(17, 17, 17, .86); color: #fff; font-size: 13px; font-weight: 700; transform: translateX(-50%); pointer-events: none; white-space: nowrap; }
+.demo-bandeau { position: fixed; left: 50%; bottom: 12px; z-index: 300; display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 14px; border-radius: 8px; background: rgba(17, 17, 17, .86); color: #fff; font-size: 13px; font-weight: 700; transform: translateX(-50%); white-space: nowrap; }
+.demo-bandeau a { padding: 6px 12px; border-radius: 6px; background: #fff; color: var(--encre); text-decoration: none; }
+.demo-bandeau a:hover { background: var(--releve); }
+@media (max-width: 600px) { .demo-bandeau span { display: none; } .demo-bandeau { padding: 6px; } }

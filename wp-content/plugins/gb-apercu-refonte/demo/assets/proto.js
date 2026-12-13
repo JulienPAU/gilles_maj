@@ -122,7 +122,8 @@
 		const barre = document.createElement('div');
 		barre.className = 'proto';
 		barre.innerHTML = '<a href="index.html" title="Sommaire des maquettes">☰</a><button type="button" data-d="-1" aria-label="Variante précédente">←</button><span class="proto__nom" aria-live="polite"></span><button type="button" data-d="1" aria-label="Variante suivante">→</button>';
-		if (demo) document.body.insertAdjacentHTML('beforeend', '<p class="demo-bandeau">Maquette de refonte · aperçu, non fonctionnel</p>');
+		// target="_top" : quitte aussi le cadre de la page d'admin quand la démo y est affichée.
+		if (demo) document.body.insertAdjacentHTML('beforeend', '<div class="demo-bandeau"><span>Maquette de refonte · aperçu, non fonctionnel</span><a href="/wp-admin/" target="_top">← Retour à l’admin</a></div>');
 		else document.body.appendChild(barre);
 
 		const burger = document.querySelector('.entete__burger');
