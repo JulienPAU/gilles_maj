@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Galeries privées
  * Description: Galeries clients protégées par code et mot de passe, avec lien de téléchargement du ZIP HD (HiDrive) et date d'expiration.
- * Version: 1.1.0
+ * Version: 1.2.0
  * Requires PHP: 7.4
  * Author: Julien Paulus
  * Text Domain: gb-galeries-privees
@@ -18,6 +18,8 @@ const GBGP_LOCK_TIME   = 15 * MINUTE_IN_SECONDS; // ...pendant 15 minutes après
 const GBGP_META_ZIP    = '_gbgp_zip_url';
 const GBGP_META_EXPIRE = '_gbgp_expire';   // Date Y-m-d, dernier jour de disponibilité.
 const GBGP_META_PHOTOS = '_gbgp_photos';   // Identifiants des photos, dans l'ordre d'affichage.
+const GBGP_META_EMAILS = '_gbgp_emails';   // Adresse(s) du client, séparées par des virgules.
+const GBGP_META_SENT   = '_gbgp_sent';     // Envois de l'e-mail : liste de array( 'time' => …, 'to' => … ).
 const GBGP_PASS_CHARS  = 'abcdefghjkmnpqrstuvwxyz23456789'; // Sans o/0, i/l/1.
 
 /* -------------------------------------------------------------------------
@@ -148,7 +150,7 @@ function gbgp_email_template( $post ) {
 		. get_permalink( $post ) . "\n\n"
 		. 'Mot de passe : ' . $post->post_password . "\n"
 		. '(Vous pouvez aussi passer par le menu « Galerie privée » du site avec le code ' . gbgp_format_code( $post->post_name ) . ".)\n\n"
-		. "Le bouton « Télécharger tout (ZIP) » permet de récupérer toutes les photos en haute définition.\n"
+		. "Le bouton « Télécharger toutes les photos (ZIP) » permet de les récupérer en haute définition.\n"
 		. 'La galerie reste disponible jusqu’au ' . $expire . " : pensez à télécharger vos photos d’ici là.\n\n"
 		. "À bientôt,\nGilles Brayé";
 }
@@ -156,7 +158,7 @@ function gbgp_email_template( $post ) {
 function gbgp_render_photos_box( $post ) {
 	$ids = gbgp_photo_ids( $post->ID );
 	?>
-	<p class="description">Cliquez sur « Ajouter des photos », puis glissez vos fichiers dans la fenêtre (ou choisissez-les dans la médiathèque) et validez. Faites glisser les vignettes pour changer l’ordre : la première sert de couverture.</p>
+	<p class="description">Cliquez sur « Ajouter des photos », puis glissez vos fichiers dans la fenêtre (ou choisissez-les dans la médiathèque) et validez. Faites glisser les vignettes pour changer l’ordre : la première s’affiche en premier. Conseillé : une sélection d’environ 40 photos au maximum en taille web (le ZIP contient tout).</p>
 	<ul id="gbgp-photos-list" class="gbgp-admin-photos">
 		<?php foreach ( $ids as $id ) : ?>
 			<li data-id="<?php echo (int) $id; ?>"><?php echo wp_get_attachment_image( $id, 'thumbnail' ); ?><button type="button" class="gbgp-remove" aria-label="Retirer cette photo">×</button></li>
@@ -172,6 +174,7 @@ function gbgp_render_photos_box( $post ) {
 
 function gbgp_render_meta_box( $post ) {
 	wp_nonce_field( 'gbgp_save', 'gbgp_nonce' );
+	echo '<input type="hidden" id="gbgp-send-now" name="gbgp_send_now" value="">';
 	$zip      = get_post_meta( $post->ID, GBGP_META_ZIP, true );
 	$expire   = gbgp_expire_date( $post->ID );
 	$password = '' !== $post->post_password ? $post->post_password : gbgp_new_password();
@@ -180,7 +183,12 @@ function gbgp_render_meta_box( $post ) {
 	<p>
 		<label for="gbgp_zip"><strong>Lien du ZIP HiDrive</strong></label><br>
 		<input type="url" id="gbgp_zip" name="gbgp_zip" value="<?php echo esc_attr( $zip ); ?>" class="widefat" placeholder="https://my.hidrive.com/share/…">
-		<span class="description">Dans HiDrive : clic droit sur le ZIP → « Partager » → copier le lien de partage, puis le coller ici. Il devient le bouton « Télécharger tout (ZIP) » de la galerie.</span>
+		<span class="description">Dans HiDrive : clic droit sur le ZIP → « Partager » → copier le lien de partage, puis le coller ici. Il devient le bouton « Télécharger toutes les photos (ZIP) » de la galerie.</span>
+	</p>
+	<p>
+		<label for="gbgp_emails"><strong>E-mail du client</strong></label><br>
+		<input type="text" id="gbgp_emails" name="gbgp_emails" value="<?php echo esc_attr( get_post_meta( $post->ID, GBGP_META_EMAILS, true ) ); ?>" class="widefat" placeholder="client@exemple.fr" autocomplete="off" spellcheck="false">
+		<span class="description">Plusieurs adresses possibles, séparées par des virgules. Chacun reçoit son propre e-mail.</span>
 	</p>
 	<p>
 		<label for="gbgp_password"><strong>Mot de passe du client</strong></label><br>
@@ -200,12 +208,24 @@ function gbgp_render_meta_box( $post ) {
 			<strong>Adresse :</strong> <a href="<?php echo esc_url( get_permalink( $post ) ); ?>" target="_blank" rel="noopener"><?php echo esc_html( get_permalink( $post ) ); ?></a>
 		</p>
 		<p>
-			<label for="gbgp_email"><strong>E-mail à envoyer au client</strong></label>
+			<label for="gbgp_email"><strong>E-mail envoyé au client</strong></label>
 			<textarea id="gbgp_email" class="widefat" rows="14" readonly><?php echo esc_textarea( gbgp_email_template( $post ) ); ?></textarea>
+		</p>
+		<p class="gbgp-send">
+			<button type="submit" name="gbgp_send" value="1" class="button button-primary" id="gbgp-send">Envoyer l’e-mail au client</button>
 			<button type="button" class="button" onclick="navigator.clipboard.writeText(document.getElementById('gbgp_email').value).then(()=>{this.textContent='Copié !'})">Copier l’e-mail</button>
 		</p>
+		<?php
+		$sent = get_post_meta( $post->ID, GBGP_META_SENT, true );
+		if ( is_array( $sent ) && $sent ) :
+			$last = end( $sent );
+			?>
+			<p class="description">Dernier envoi : le <?php echo esc_html( wp_date( 'j F Y à H\hi', $last['time'] ) ); ?> à <?php echo esc_html( $last['to'] ); ?><?php echo count( $sent ) > 1 ? ' (' . (int) count( $sent ) . ' envois au total)' : ''; ?>.</p>
+		<?php else : ?>
+			<p class="description">L’e-mail n’a pas encore été envoyé.</p>
+		<?php endif; ?>
 	<?php else : ?>
-		<p class="description">Après « Publier », le code de la galerie et l’e-mail prêt à envoyer au client apparaissent ici.</p>
+		<p class="description">En cliquant sur « Publier », vous pourrez envoyer tout de suite l’e-mail au client. Ensuite, le code de la galerie, l’e-mail et un bouton pour l’envoyer (ou le renvoyer) apparaissent ici.</p>
 	<?php endif;
 }
 
@@ -215,8 +235,8 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		return;
 	}
 	wp_enqueue_media( array( 'post' => get_the_ID() ) ); // Les photos téléversées ici sont rattachées à la galerie.
-	wp_enqueue_script( 'gb-galeries-privees-admin', plugins_url( 'assets/admin.js', __FILE__ ), array( 'jquery', 'jquery-ui-sortable' ), '1.1.0', true );
-	wp_enqueue_style( 'gb-galeries-privees-admin', plugins_url( 'assets/admin.css', __FILE__ ), array(), '1.1.0' );
+	wp_enqueue_script( 'gb-galeries-privees-admin', plugins_url( 'assets/admin.js', __FILE__ ), array( 'jquery', 'jquery-ui-sortable' ), '1.2.0', true );
+	wp_enqueue_style( 'gb-galeries-privees-admin', plugins_url( 'assets/admin.css', __FILE__ ), array(), '1.2.0' );
 } );
 
 add_action( 'save_post_' . GBGP_TYPE, 'gbgp_save_meta_box' );
@@ -236,6 +256,9 @@ function gbgp_save_meta_box( $post_id ) {
 		update_post_meta( $post_id, GBGP_META_EXPIRE, $expire );
 	}
 
+	$emails = isset( $_POST['gbgp_emails'] ) ? gbgp_clean_emails( wp_unslash( $_POST['gbgp_emails'] ) ) : array();
+	update_post_meta( $post_id, GBGP_META_EMAILS, implode( ', ', $emails ) );
+
 	$raw = isset( $_POST['gbgp_photos'] ) ? sanitize_text_field( wp_unslash( $_POST['gbgp_photos'] ) ) : '';
 	$ids = array_values( array_unique( array_filter( array_map( 'intval', explode( ',', $raw ) ), 'wp_attachment_is_image' ) ) );
 	update_post_meta( $post_id, GBGP_META_PHOTOS, $ids );
@@ -247,7 +270,88 @@ function gbgp_save_meta_box( $post_id ) {
 			wp_update_post( array( 'ID' => $id, 'post_parent' => $post_id ) );
 		}
 	}
+
+	if ( ! empty( $_POST['gbgp_send'] ) || ! empty( $_POST['gbgp_send_now'] ) ) {
+		$GLOBALS['gbgp_mail_result'] = gbgp_send_email( $post_id );
+	}
 }
+
+/** Garde les adresses valides d'une liste tapée à la main (virgules, points-virgules ou espaces). */
+function gbgp_clean_emails( $raw ) {
+	$out = array();
+	foreach ( preg_split( '/[\s,;]+/', (string) $raw, -1, PREG_SPLIT_NO_EMPTY ) as $email ) {
+		$email = sanitize_email( $email );
+		if ( is_email( $email ) ) {
+			$out[] = strtolower( $email );
+		}
+	}
+	return array_values( array_unique( $out ) );
+}
+
+/**
+ * Envoie l'e-mail de livraison à chaque adresse du client (un e-mail chacun).
+ * Expéditeur : « Gilles Brayé » avec l'adresse d'envoi du site (wordpress@domaine, comme le
+ * formulaire de contact) ; les réponses vont à l'e-mail d'administration du site.
+ *
+ * @return string sent | failed | noemail | notpublished
+ */
+function gbgp_send_email( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post || 'publish' !== $post->post_status || ! gbgp_is_code_slug( $post->post_name ) ) {
+		return 'notpublished';
+	}
+	$emails = gbgp_clean_emails( get_post_meta( $post_id, GBGP_META_EMAILS, true ) );
+	if ( ! $emails ) {
+		return 'noemail';
+	}
+
+	$host    = preg_replace( '/^www\./', '', (string) wp_parse_url( network_home_url(), PHP_URL_HOST ) );
+	$headers = array(
+		'From: Gilles Brayé <wordpress@' . $host . '>',
+		'Reply-To: Gilles Brayé <' . get_option( 'admin_email' ) . '>',
+	);
+	$subject = 'Vos photos : ' . wp_specialchars_decode( get_the_title( $post ), ENT_QUOTES );
+	$body    = gbgp_email_template( $post );
+
+	$sent = array();
+	foreach ( $emails as $email ) {
+		if ( wp_mail( $email, $subject, $body, $headers ) ) {
+			$sent[] = $email;
+		}
+	}
+	if ( ! $sent ) {
+		return 'failed';
+	}
+
+	$log   = get_post_meta( $post_id, GBGP_META_SENT, true );
+	$log   = is_array( $log ) ? $log : array();
+	$log[] = array( 'time' => time(), 'to' => implode( ', ', $sent ) );
+	update_post_meta( $post_id, GBGP_META_SENT, $log );
+	return count( $sent ) === count( $emails ) ? 'sent' : 'partial';
+}
+
+/** Après l'enregistrement : message « e-mail envoyé » (ou l'erreur) en haut de l'écran. */
+add_filter( 'redirect_post_location', function ( $location ) {
+	return empty( $GLOBALS['gbgp_mail_result'] ) ? $location : add_query_arg( 'gbgp_mail', $GLOBALS['gbgp_mail_result'], $location );
+} );
+
+add_action( 'admin_notices', function () {
+	$screen = get_current_screen();
+	if ( ! $screen || GBGP_TYPE !== $screen->post_type || empty( $_GET['gbgp_mail'] ) ) {
+		return;
+	}
+	$messages = array(
+		'sent'         => array( 'success', 'L’e-mail a été envoyé au client.' ),
+		'partial'      => array( 'warning', 'L’e-mail n’a pas pu être envoyé à toutes les adresses : voir « Dernier envoi » dans la boîte Livraison.' ),
+		'failed'       => array( 'error', 'L’e-mail n’a pas pu être envoyé. Réessayez plus tard, ou copiez-le et envoyez-le depuis votre messagerie.' ),
+		'noemail'      => array( 'warning', 'Aucun e-mail envoyé : renseignez l’e-mail du client dans la boîte Livraison.' ),
+		'notpublished' => array( 'warning', 'Aucun e-mail envoyé : la galerie doit d’abord être publiée.' ),
+	);
+	$key = sanitize_key( $_GET['gbgp_mail'] );
+	if ( isset( $messages[ $key ] ) ) {
+		printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $messages[ $key ][0] ), esc_html( $messages[ $key ][1] ) );
+	}
+} );
 
 /** Colonnes Code et Expiration dans la liste des galeries. */
 add_filter( 'manage_' . GBGP_TYPE . '_posts_columns', function ( $cols ) {
@@ -430,14 +534,14 @@ function gbgp_password_form( $output, $post = null ) {
 	return ob_get_clean();
 }
 
-/** Bouton de téléchargement du ZIP, affiché sous les photos. */
+/** Bouton de téléchargement du ZIP, en haut de la galerie. */
 function gbgp_download_box( $post ) {
 	$zip    = get_post_meta( $post->ID, GBGP_META_ZIP, true );
 	$expire = date_i18n( 'j F Y', strtotime( gbgp_expire_date( $post->ID ) ) );
 	$box    = '<div class="gbgp-download">';
 	if ( $zip ) {
-		$box .= '<a class="gbgp-button" href="' . esc_url( $zip ) . '" target="_blank" rel="noopener nofollow">Télécharger tout (ZIP)</a>';
-		$box .= '<p>Toutes les photos en haute définition, disponibles jusqu’au ' . esc_html( $expire ) . '.</p>';
+		$box .= '<a class="gbgp-button gbgp-button--big" href="' . esc_url( $zip ) . '" target="_blank" rel="noopener nofollow">Télécharger toutes les photos (ZIP)</a>';
+		$box .= '<p>En haute définition · disponible jusqu’au ' . esc_html( $expire ) . '</p>';
 	} else {
 		$box .= '<p>Le téléchargement des photos en haute définition sera bientôt disponible.</p>';
 	}
@@ -455,7 +559,10 @@ function gbgp_is_code_page() {
 
 add_action( 'wp_enqueue_scripts', function () {
 	if ( is_singular( GBGP_TYPE ) || gbgp_is_code_page() ) {
-		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.1.0' );
+		wp_enqueue_style( 'gb-galeries-privees', plugins_url( 'assets/galeries-privees.css', __FILE__ ), array(), '1.2.0' );
+	}
+	if ( is_singular( GBGP_TYPE ) && ! post_password_required( get_queried_object() ) ) {
+		wp_enqueue_script( 'gb-galeries-privees', plugins_url( 'assets/galerie.js', __FILE__ ), array(), '1.2.0', true );
 	}
 } );
 

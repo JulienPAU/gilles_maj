@@ -5,6 +5,34 @@
 	display: none;
 }
 
+/* « Enregistrer le brouillon » et « Prévisualiser » sur une même ligne (boutons plus larges depuis WordPress 7.2). */
+#minor-publishing-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+}
+
+#minor-publishing-actions #save-action,
+#minor-publishing-actions #preview-action {
+	float: none;
+	margin: 0;
+	text-align: left;
+}
+
+#minor-publishing-actions .clear {
+	display: none;
+}
+
+.gbgp-warning {
+	color: #b32d2e;
+}
+
+.gbgp-send .button {
+	margin-right: 6px;
+}
+
 .gbgp-admin-photos {
 	display: flex;
 	flex-wrap: wrap;

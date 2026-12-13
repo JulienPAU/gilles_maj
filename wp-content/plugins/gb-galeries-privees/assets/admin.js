@@ -7,7 +7,11 @@ jQuery( function ( $ ) {
 	function sync() {
 		var ids = $list.children().map( function () { return $( this ).data( 'id' ); } ).get();
 		$input.val( ids.join( ',' ) );
-		$( '#gbgp-photos-count' ).text( ids.length ? ids.length + ' photo' + ( ids.length > 1 ? 's' : '' ) : 'Aucune photo pour l’instant.' );
+		var text = ids.length ? ids.length + ' photo' + ( ids.length > 1 ? 's' : '' ) : 'Aucune photo pour l’instant.';
+		if ( ids.length > 40 ) {
+			text += ' : c’est beaucoup pour une sélection, le chargement sera plus long pour le client.';
+		}
+		$( '#gbgp-photos-count' ).text( text ).toggleClass( 'gbgp-warning', ids.length > 40 );
 	}
 
 	$list.sortable( { update: sync } );
@@ -53,6 +57,29 @@ jQuery( function ( $ ) {
 			out += chars[ bytes[ i ] % chars.length ];
 		}
 		$( '#gbgp_password' ).val( out );
+	} );
+
+	// À la première publication : proposer d'envoyer tout de suite l'e-mail au client.
+	$( '#publish' ).on( 'click', function () {
+		var emails = $.trim( $( '#gbgp_emails' ).val() || '' );
+		if ( 'publish' === $( '#original_post_status' ).val() || ! emails ) {
+			return;
+		}
+		$( '#gbgp-send-now' ).val( window.confirm( 'Envoyer maintenant l’e-mail avec le lien et le mot de passe à :\n' + emails + ' ?\n\n« Annuler » publie la galerie sans envoyer l’e-mail (vous pourrez l’envoyer plus tard depuis la boîte Livraison).' ) ? '1' : '' );
+	} );
+
+	// Renvoi : demander confirmation, l'e-mail part tout de suite.
+	$( '#gbgp-send' ).on( 'click', function ( e ) {
+		var emails = $.trim( $( '#gbgp_emails' ).val() || '' );
+		if ( ! emails ) {
+			e.preventDefault();
+			window.alert( 'Renseignez d’abord l’e-mail du client.' );
+			$( '#gbgp_emails' ).trigger( 'focus' );
+			return;
+		}
+		if ( ! window.confirm( 'Envoyer l’e-mail à :\n' + emails + ' ?' ) ) {
+			e.preventDefault();
+		}
 	} );
 
 	sync();
