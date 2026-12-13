@@ -1,0 +1,77 @@
+/* Galeries privées : formulaires (code, mot de passe) et bouton de téléchargement. */
+
+.gbgp-form {
+	max-width: 32rem;
+}
+
+.gbgp-form label {
+	display: block;
+	margin-bottom: .4em;
+	font-weight: bold;
+}
+
+.gbgp-form input[type="text"],
+.gbgp-form input[type="password"] {
+	width: 100%;
+	max-width: 20rem;
+	margin-bottom: .8em;
+	padding: .6em .8em;
+	font-size: 1rem;
+}
+
+.gbgp-form input[type="text"] {
+	text-transform: uppercase;
+	letter-spacing: .1em;
+}
+
+.gbgp-form input[type="submit"],
+.gbgp-button {
+	display: inline-block;
+	padding: .8em 1.6em;
+	border: 0;
+	background: #222e40;
+	color: #fff;
+	font-size: 1rem;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.gbgp-form input[type="submit"]:hover,
+.gbgp-button:hover,
+.gbgp-button:focus {
+	background: #10161f;
+	color: #fff;
+}
+
+.gbgp-error {
+	color: #b3261e;
+}
+
+.gbgp-download {
+	margin: 2.5em 0 1em;
+	text-align: center;
+}
+
+.gbgp-download p {
+	margin-top: .8em;
+	opacity: .75;
+}
+
+/* Le thème date d'avant l'éditeur de blocs : grille minimale pour le bloc Galerie. */
+.gbgp-galerie .wp-block-gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 8px;
+}
+
+.gbgp-galerie .wp-block-gallery .wp-block-image {
+	width: auto !important;
+	margin: 0;
+}
+
+.gbgp-galerie .wp-block-gallery img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}

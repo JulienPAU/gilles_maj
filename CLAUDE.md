@@ -68,6 +68,19 @@ Branche `fix/php-fluxus` :
 - Contenus mis à la corbeille en local (à refaire en production depuis l'administration) : les pages de démonstration Features et ses 12 sous-pages, Video Slideshow, le brouillon Hello, le contenu « tiroir » sans titre (type `portfolio` de l'ancienne extension Visual Portfolio). La page Blog est gardée : elle est déclarée comme page des articles.
 - Ordre de mise en production : PHP 8.4 → branche `fix/php-fluxus` → suppressions et mises à jour des extensions → couleur d'accent `#222e40` avant tout clic sur Publier → résiliation du support prolongé.
 
+## Module « Galerie privée » (branche `feat/galerie-privee`, partie de `chore/extensions`)
+
+Extension maison `wp-content/plugins/gb-galeries-privees/` (indépendante du thème) :
+- Type de contenu `galerie_privee` (menu « Galeries privées »), adresse `/galerie/<code>/`. Le code (8 caractères sans 0/O/1/I/L, affiché `K7M2-XQ9P`) est l'identifiant de l'adresse, attribué au premier enregistrement et jamais dérivé du titre. Mot de passe obligatoire (protection native de WordPress), généré s'il est vide à la publication.
+- Boîte « Livraison » : lien du ZIP HiDrive (https uniquement), date « Disponible jusqu'au » (6 mois par défaut), et une fois publiée : code, mot de passe, adresse et modèle d'e-mail avec bouton « Copier ».
+- Affichage : modèle propre (`templates/galerie.php`, pleine largeur Fluxus). Avant le mot de passe : titre générique « Galerie privée », ni couverture ni photos, `og:image` de Fluxus coupé. Après : couverture (image mise en avant), photos (bloc Galerie), bouton « Télécharger tout (ZIP) ».
+- Page « Galerie privée » (`/galerie-privee/`, créée à l'activation) avec le shortcode `[gb_code_galerie]` : code → redirection vers la galerie. **Elle reste à ajouter au menu.**
+- Limite de tentatives : 5 échecs (mot de passe ou code) par adresse IP → blocage 15 minutes (réponse 429). Les échecs sont comptés côté galerie (cookie de mot de passe faux), ce qui couvre aussi les cookies forgés sans passer par le formulaire. Les simples rechargements ne comptent pas.
+- Expiration : 404 dès le lendemain de la date, et une tâche quotidienne (3 h) repasse la galerie en brouillon.
+- Discrétion : `noindex`, hors sitemap, hors recherche et hors flux. API REST des galeries réservée aux personnes qui peuvent modifier le site. Photos des galeries exclues de l'API médias (y compris `?parent=`, `?include=`, `?search=`). Pages de pièce jointe des photos en 404.
+- **Limite connue** : l'adresse directe d'un fichier image (`/wp-content/uploads/AAAA/MM/fichier.jpg`) reste accessible à qui la connaît, comme pour tout WordPress. Ce sont des photos en taille web, et le ZIP HD reste sur HiDrive.
+- En local : une galerie de test « Mariage Test & Exemple » (#2052) avec 6 photos `galerie-test-*.jpg` dans `uploads/2026/12/`, à supprimer quand on n'en a plus besoin.
+
 ## Besoin
 
 1. Remplacer WeTransfer pour livrer les photos aux clients (image peu pro, liens qui expirent vite). Certains clients partagent tout en bloc avec des partenaires.
