@@ -1,0 +1,191 @@
+/* Habillage Gilles Brayé : menu plus visible, accroche et repères du diaporama. */
+
+/* ---------------------------------------------------------------
+ * Menu (ordinateur ; sur mobile, le menu de Fluxus reste tel quel)
+ * ------------------------------------------------------------ */
+@media screen and (min-width: 1025px) {
+	.site-header .primary-navigation > ul > li > a {
+		position: relative;
+		color: #111116;
+		font-size: 14px;
+		font-weight: 700;
+		letter-spacing: .1em;
+	}
+
+	/* Trait de la couleur du site sous la rubrique survolée ou en cours (::after sert déjà à la flèche des sous-menus de Fluxus). */
+	.site-header .primary-navigation > ul > li > a::before {
+		content: "";
+		position: absolute;
+		left: 6px;
+		right: 15px;
+		bottom: 0;
+		height: 2px;
+		background: #222e40;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform .25s;
+	}
+
+	.site-header .primary-navigation > ul > li:hover > a::before {
+		transform: scaleX(1);
+	}
+
+	/* Rubrique en cours : on garde le repère de Fluxus (fond bleu foncé, texte blanc), sans trait. */
+	.site-header .primary-navigation > ul > li.current-menu-item > a,
+	.site-header .primary-navigation > ul > li.current-menu-ancestor > a,
+	.site-header .primary-navigation > ul > li.current-menu-parent > a,
+	.site-header .primary-navigation > ul > li.active > a {
+		color: #fff;
+	}
+
+	.site-header .primary-navigation > ul > li.current-menu-item > a::before,
+	.site-header .primary-navigation > ul > li.current-menu-ancestor > a::before,
+	.site-header .primary-navigation > ul > li.current-menu-parent > a::before,
+	.site-header .primary-navigation > ul > li.active > a::before {
+		display: none;
+	}
+
+	.site-header .primary-navigation > ul > li.has-children > a::after {
+		color: #222e40;
+	}
+
+	.site-header .primary-navigation > ul > li.current-menu-item > a::after,
+	.site-header .primary-navigation > ul > li.current-menu-ancestor > a::after,
+	.site-header .primary-navigation > ul > li.current-menu-parent > a::after,
+	.site-header .primary-navigation > ul > li.active > a::after {
+		color: #fff;
+	}
+
+.site-header .secondary-navigation .gbh-nav-private > a,
+	.site-header .secondary-navigation .gbh-nav-contact > a {
+		margin-left: 10px;
+		padding: 10px 18px;
+		font-size: 13px;
+		font-weight: 700;
+		letter-spacing: .1em;
+		transition: background .2s, color .2s, box-shadow .2s;
+	}
+
+	.site-header .secondary-navigation .gbh-nav-private > a {
+		border: 1px solid #222e40;
+		color: #222e40;
+	}
+
+	/* Cadenas devant « Galerie privée ». */
+	.site-header .secondary-navigation .gbh-nav-private > a::before {
+		content: "";
+		display: inline-block;
+		width: 12px;
+		height: 12px;
+		margin-right: 7px;
+		vertical-align: -1px;
+		background: currentColor;
+		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z' fill='none' stroke='black' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+
+	.site-header .secondary-navigation .gbh-nav-private > a:hover,
+	.site-header .secondary-navigation .gbh-nav-private.current-menu-item > a {
+		background: #222e40;
+		color: #fff;
+	}
+
+	.site-header .secondary-navigation .gbh-nav-contact > a {
+		background: #222e40;
+		color: #fff;
+		box-shadow: 0 4px 12px rgba(34, 46, 64, .25);
+	}
+
+	.site-header .secondary-navigation .gbh-nav-contact > a:hover {
+		background: #10161f;
+		color: #fff;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Accroche permanente en bas du diaporama de l'accueil
+ * ------------------------------------------------------------ */
+.gbh-pitch {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 20;
+	margin: 0;
+	padding: 90px 48px 38px;
+	background: linear-gradient(transparent, rgba(0, 0, 0, .6));
+	color: #fff;
+	pointer-events: none;
+}
+
+.gbh-pitch p {
+	margin: 0;
+	color: #fff;
+}
+
+.gbh-pitch__title {
+	font-size: clamp(24px, 3vw, 44px);
+	font-weight: 700;
+	line-height: 1.1;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+.gbh-pitch__text {
+	margin-top: 10px !important;
+	max-width: 40em;
+	font-size: clamp(15px, 1.25vw, 19px);
+	font-weight: 300;
+}
+
+.gbh-pitch__tags {
+	display: flex;
+	gap: 10px;
+	margin-top: 16px !important;
+}
+
+.gbh-pitch__tags a {
+	padding: 5px 12px;
+	border: 1px solid rgba(255, 255, 255, .75);
+	color: #fff;
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .12em;
+	text-decoration: none;
+	text-transform: uppercase;
+	pointer-events: auto;
+	transition: background .2s, color .2s;
+}
+
+.gbh-pitch__tags a:hover {
+	background: #fff;
+	color: #222e40;
+}
+
+@media screen and (max-width: 768px) {
+	.gbh-pitch {
+		padding: 60px 20px 22px;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Repère « Photographie » / « Graphisme » au-dessus de l'étiquette
+ * ------------------------------------------------------------ */
+.gbh-kind .content-box__buttons::before {
+	display: block;
+	margin-bottom: 8px;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .2em;
+	text-transform: uppercase;
+	text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
+}
+
+.gbh-kind--photographie .content-box__buttons::before {
+	content: "Photographie";
+}
+
+.gbh-kind--graphisme .content-box__buttons::before {
+	content: "Graphisme";
+}
